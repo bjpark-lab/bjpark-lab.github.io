@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>비트코인과 금가격이 떨어지는 비밀 · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 피드메이커4기(경제)</p>
+      <h1>비트코인과 금가격이 떨어지는 비밀</h1>
+      <p class="date">2026.11.20 00:10</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjExMTlfMTgz/MDAxNzk1MDcwNzM3MzUz.aDFm5LoA7Xekc1_G02lry_f9APbPkxeJmJTLkzxVrCYg.DrTSOtd5fOANs-Zhp9kcKU_guBNctVDl0A_7uxZLchkg.JPEG/1511889.jpg?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">이 글은 미국 금융시장의 유동성 상황을 분석하고 있습니다. 미국 재무부는 10월 말 기준 TGA(수시입출금 통장) 잔액을 계획보다 많은 1조 400억 달러까지 쌓아두었는데, 이는 국채를 선제적으로 발행한 영향으로 풀이됩니다. 재무부가 시장의 자금을 흡수하는 가운데, 빅테크 기업들 역시 회사채 발행을 대폭 늘리며 시중 자금을 끌어당기고 있습니다.
+
+정부와 빅테크가 동시에 채권을 발행하면서 시장에는 돈이 귀해지고 금리가 상승하는 현상이 나타나고 있습니다. 단기국채가 4%대 이자를 제공함에 따라, 이자가 없는 금이나 암호화폐, 스테이블코인 대신 국채로 자금이 이동하는 흐름이 확인됩니다. 실제로 11월 10일까지 한 달간 스테이블코인 총량은 142억 달러 감소했습니다.
+
+또한, 앤트로픽의 대규모 IPO 추진이 시장 자금 흐름에 변수로 작용하고 있습니다. 미국은 대형 IPO 과정에서 개인 청약자들의 신청 금액 전체가 며칠간 묶이는 구조를 가지고 있으며, 이번 앤트로픽의 경우 개인 배정 비중이 20%로 높아 자금 동결 효과가 나타나고 있습니다. 이러한 정부의 국채 발행과 기업들의 자금 조달 활동이 결합되어 현재 금융시장의 유동성이 긴축되는 상황이 설명되고 있습니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">유동성 상황을 간단하게 체크해 봅니다. 미국 금융시장의 돈은 수영장의 물과 비슷함. 수영장의 물을 빼내는 곳으로 미국 재무부의 TGA가 있음. TGA는 미국 재무부가 굴리는 수시입출금 통장임.</p><p class="summary-paragraph">TGA를 채우면 수영장의 물(유동성)이 그만큼 줄어들게 됨. 재무부는 7월중순 7,562억달러 였던 TGA를 10월 29일에 1조400억달러까지 채웠음. 재무부의 12월 말 잔고 계획은 8,500억달러인데, 10월말경에 그보다 1,900억달러나 많은 돈을 통장에 쌓아둔 것임. 11월 들어서 조금씩 쓰기 시작했지만, 아직도 9,143억달러를 쌓아두고 있음.</p><p class="summary-paragraph">돈을 안썼다기 보다, 국채를 미리 판것이 영향을 미친것 같음. 재무부는 10월에 단기국채 발행을 늘리겠다고 예고함. 국채를 판 돈은 먼저 들어오고, 지출은 나중에 나가니 10월에 통장잔액이 늘어난 것으로 볼 수 있음. 수영장에 물을 재무부가 빼가는데, 연준은 두달 연속 단기국채 매입(RMP)을 하지 않았음.</p><p class="summary-paragraph">수영장에 물을 끌어가는 선수로는 빅테크들이 있음. TGA처럼 수영장에서 물을 빼는 것은 아닌데, 물을 한쪽으로 끌어가다보니 다른쪽에서 물 부족이 나타나게 됨. 미국 기업들은 2026년 1월부터 11월 4일까지 투자등급 회사채를 1조 8800억달러 발행함. 아마존,알파벳,메타,MS,오라클 같은 하이퍼스케일러들이 회사채 발행을 주도함.</p><p class="summary-paragraph">하이퍼스케일러들의 회사채 발행은 연평균(20~24년) 280억달러에 불과한데, 올해는 현재까지 3,707억달러를 찍어대고 있음. 연기금,보험사,자산운용사등의 돈은 정해져 있는데, 정부와 빅테크가 동시에 채권을 발행하면 돈 가뭄이 드는 것임. 흔싸귀비의 원리가 작동됨. 국채와 회사채가 쏟아지면, 그만큼 돈은 귀해지고 돈의 값인 금리는 올라가게 됨.</p><p class="summary-paragraph">단기국채만 들고 있어도 4%대 이자를 주는데, 이자가 한 푼도 없는 자산을 들고 있으면 그만큼 손해를 입게 됨. 이자가 없는 자산중에 금과 비트코인등 암호화폐, 스테이블 코인이 있음. 거래소에서 비트코인을 사고팔 때 쓰는 돈은 대부분 USDT·USDC 같은 스테이블코인으로 되어 있음. 달러를 맡기면 발행사가 코인을 새로 찍고, 코인을 반납하면 달러를 돌려주고 코인을 없앰.</p><p class="summary-paragraph">스테이블코인 총량의 상당부분은 비트코인등 암호화폐를 사려고 대기중인 매수 실탄으로 볼 수가 있음. 11월 10일까지 한달동안 스테이블 코인 총량이 142억달러가 줄어들었음. 스테이블코인을 들고 있으면 사용자들은 이자를 거의 받지 못하고, 이자는 단기국채에 투자하는 발행사가 가져가게 됨. 당장 암호화폐 투자를 할게 아니라면, 돈을 빼서 MMF나 단기국채로 옮기는게 합리적인 선택임.</p><p class="summary-paragraph">이런 상황에서 앤트로픽 상장이 진행됨. 이번에 앤트로픽은 IPO등으로 904억달러를 조달할 계획임. 보유현금이나 다른 주식을 팔아서 자금을 마련했을 수도 있지만, 스테이블 코인에 넣어둔 돈도 일부 빠져나갔다고 볼 수 있음. 다만, 미국의 개인청약은 한국과 다른점이 있음.</p><p class="summary-paragraph">개인은 신청 금액 전체를 미리 묶어두는 곳이 많아서, 증거금 50%인 한국보다 더 많이 묶는 셈임. 미국 대형 IPO에서 개인 몫은 5~10%인데, 앤트로픽은 개인 몫이 20%라서 배정비중이 높음. 기관 쪽 돈은 실제 배정 규모(1배)만 움직이지만, 개인은 신청 금액 전체가 며칠간 묶이게 됨.</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjExMTlfMjYg/MDAxNzk1MDY2NTA1NzM0.ZHJpSv-5wQ9IwH5CF0MsH0swDEythXlxCmkUY5Q9hlsg.LtdckWd0nSyNdALrMYE3LOewVNb2HC7Fc515w0LpzGog.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjExMTlfNzEg/MDAxNzk1MDcwOTIwMjY4.uEQ27NA4yAigTJQQrDzmH1s8P_-vTyVWcAABGTK_NcAg.-LAgx34KMDyEzcZm5cNMne-nzUnCG_-WdmU01BZ-NC8g.JPEG/boia2ida.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjExMTlfMjU3/MDAxNzk1MDcxOTI3MzAy.7s3ii3qXfE4wQjlGtfcYGIlj5b0TekA3GP1RhOAzCzQg.qzxy4fVencJv-p5is7rMEumr7UOnw54upMrw-1gQ828g.JPEG/rq0hhzlh.jpeg?type=w800" alt="원문 이미지"></figure></section>
+    <section class="final-comment" aria-labelledby="comment-title"><p class="summary-label">AUTHOR COMMENT</p><h2 id="comment-title">한줄 코멘트</h2><p>한줄 코멘트. 재무부는 돈을 쌓아두고, 빅테크는 AI 투자자금을 마련하기 위해 채권을 발행하고, 스테이블코인 시장에서는 자금이 빠져나가고 있음.이런 일시적인 보릿고개 상황에서 금리와 유동성에 민감한 금, 비트코인 등이 영향을 받는 것 같음.</p></section>
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224483550023" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
