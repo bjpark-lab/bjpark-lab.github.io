@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>일론 머스크는 데이터센터에 태세전환을 했나? · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 피드메이커4기(경제)</p>
+      <h1>일론 머스크는 데이터센터에 태세전환을 했나?</h1>
+      <p class="date">2026.12.02 00:10</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fblogthumb.pstatic.net%2FMjAyNjA2MTJfNTkg%2FMDAxNzgxMTk2MDcyMjQ4.Nd1R2N2opqK-2N3ceH4Bs3AkcAENSlR7xnOz9OzZUXAg.z_1-erJkHeh4F3Twt2Je47vAPklOMlcDP6htsdIkBA0g.PNG%2FGemini_Generated_Image_auyis2auyis2auyi.png%3Ftype%3Dw2%22&amp;type=ff500_300" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">일론 머스크가 이끄는 xAI의 콜로서스 데이터센터는 기존 상식과 달리 122일이라는 기록적인 기간 내에 구축되었습니다. 이처럼 빠른 건설이 가능했던 핵심 전략은 전력망 연결을 기다리지 않고 현장에 가스터빈을 직접 설치하여 전력을 공급하는 방식이었습니다. 특히 xAI는 트레일러를 이용한 임시 설비 규정 등 법적 빈틈을 활용하거나, 여러 주의 규제를 분산시키는 교묘한 방식을 동원했습니다. 환경 관련 소송 등 법적 리스크가 발생하더라도, 대규모 GPU를 경쟁사보다 먼저 가동해 얻는 수익이 벌금이나 소송 비용보다 월등히 크다는 계산입니다.
+
+한편, 데이터센터 사업자들은 주민 반발과 인허가 지연을 해결하기 위해 최근 고체산화물 연료전지(SOFC) 도입을 늘리고 있습니다. 연료전지는 기존 가스터빈 대비 소음과 대기오염물질 배출이 적고 물 사용량도 거의 없어 인허가 과정에서 유리합니다. 비록 연료전지의 초기 설치 비용은 높지만, 고가의 GPU를 보유하고도 전력 부족으로 가동하지 못하는 손실을 방지할 수 있어 경제적으로 타당한 선택으로 평가받습니다. 최근 스페이스X 또한 텍사스주 스타베이스에 대규모 연료전지를 기반으로 한 AI 데이터센터 구축을 추진 중입니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">일론 머스크가 만드는 데이터센터가 기적적인 속.. : 네이버블로그 일론 머스크가 만드는 데이터센터에 변화가 있어서 정리해 봅니다. 1~31번은 이해를 돕기위한 설명입니다. 아는 내용이면 32번으로 바로 가시면 됩니다.</p><p class="summary-paragraph">일론 머스크의 xAI가 테네시주 멤피스에 건설한 xAI의 콜로서스 데이터센터는 122일의 기적이라고 부르고 있음. 구글이나 MS등이 몇년에 걸쳐서 만드는 AI데이터센터를 122일만에 건설했기때문임. 데이터센터를 지으려면, 설계, 허가, 전력망 확보, 건물 건축, 장비 반입까지 빨라도 3~4년은 걸리는 것이 상식임. 일론 머스크는 건물을 짓는 대신, 테네시주 멤피스에 있는 거대한 가전제품 제조공장을 임차해서 데이터센터를 만들기 시작함.</p><p class="summary-paragraph">2024년 봄에 프로젝트를 발표하고, 122일 만인 2024년 9월초에 10만 개의 H100 GPU를 가동함. 인근 부지와 건물을 추가 매입해서 콜로서스2, 콜로서스3등으로 확장하는 중이고, 100만개의 GPU를 넣는 것이 목표임. xAI의 데이터센터 건설이 속도가 생명인 한국인들 시각에 그렇게 대단해 보이지 않을 수 있음. 한국 건설사들은 더 빠르게 건설할수도 있어보이고, 구글이나 MS등도 비슷하게 건설하면 되지 않겠냐고 할 수 있음.</p><p class="summary-paragraph">다른 기업들이 따라하기 힘든 비밀은 전력에 있음. 데이터센터에서 가장 시간이 많이 걸리는 일은 발전소로부터 송전선을 설치해서 전력을 연결하는 일임. 데이터센터가 빠른 속도로 건설된다고 하더라도, 전력연결이 오래 걸리다보니 일정에 맞춰서 건설을 진행하게 되는 것임. 일론 머스크는 전력 연결을 기다리지 않고, 현장에 가스터빈을 깔아버렸음.</p><p class="summary-paragraph">콜로서스 1에 35기의 가스터빈을 설치해서 421MW의 전력을 생산한 것임. 문제는 가스터빈을 설치하고 가동하는 것을 무허가로 진행한 것임. 남부환경법센터(SELC)가 청정대기법 위반으로 소송의향을 통보하자, 35기중 20기를 철거하고 15기는 허가를 받음. 기존 전력망에 15기의 가스터빈을 합치면 콜로서스 1을 정상가동할 수 있는 전력이 생산된다고 함.</p><p class="summary-paragraph">콜로서스2는 1보다 더 교묘한 방법을 사용함. 데이터센터는 테네시주 멤피스에 있지만, 전력 공급용 가스터빈 단지는 주 경계를 넘어 미시시피주 사우스헤이븐에 건설함. 일론 머스크가 노린것은 규제가 테네시와 미시시피 2개 주로 분산되는 효과임. 발전기의 설치 및 확보방법도 교묘했음.</p><p class="summary-paragraph">터빈들을 바퀴달린 트레일러에 얹어서 임시 발전기라고 주장했고, 발전기를 구입하지 않고 렌탈을 한 것임. 발전기를 트레일러에 얹어 놓으면, 12개월까지는 인허가가 필요없는 &#x27;이동식 임시 설비&#x27;가 된다는 법률을 끌어다 쓴 것임. NAACP가 4월에 소송을 제기했지만, 일론 머스크는 27기였던 가스터빈을 5월에 46기로 늘림. NAACP(흑인인권단체)의 소송에도 시설확장을 강행한 것임 .</p><p class="summary-paragraph">환경법 변호사들은 소송에서 xAI의 승소 가능성이 있다고 보고 있음. 현행법상 임시 설비에 적용되는 허가요건이 없기때문임. 법의 빈틈을 잘 파고들었다는 말임. 재판에서 패소를 해도 큰 문제가 없음.</p><p class="summary-paragraph">청정대기법 위반 벌금은 위반건당 수천달러에서 수십만달러 정도의 상한이 있음. GPU 수십만장짜리 데이터센터를 경쟁사보다 1년 먼저 가동했을때 가치는 수백억달러 단위임. 소송비용을 내고, 벌금을 내더라도 비교가 안되는 이익이라는 계산이 나옴. -----------------------------------------------------------------------------------------------------------------------------------</p><p class="summary-paragraph">중간선거, 특히 텍사스에서 민주당이 압승을 했고, 일론 머스크의 태도변화가 관전포인트가 됨. 일론 머스크는 연료전지를 좋아하지 않았음. 머스크는 수소자동차에 들어가는 연료전지(Fuel Cell)를 바보 전지(Fool Cell)라고 부르며 비판해 왔음. .</p><p class="summary-paragraph">수소를 생산하고, 압축해서 운반한 뒤, 다시 전기로 바꾸느니 처음부터 전기를 배터리에 충전하는 것이 효율적이라는 논리였음. 머스크가 지금까지 발언과 다르게 대규모 연료전지를 도입하려는 움직임이 확인되고 있음. 데이터센터 사업자와 지역 주민의 입장은 상당히 다름. 데이터센터 사업자에게는 수십조 원을 투자하는 첨단산업이지만, 주민 입장에서는 혜택은 없고 피해만 생기는 일이 될 수 있음.</p><p class="summary-paragraph">데이터센터는 건설할 때는 많은 인력이 필요하지만, 건설이 끝나면 투자 규모에 비해 상시 고용인원이 많지 않은 시설임. 데이터센터 건설로 전력 수요가 급증하면 발전소와 송전망을 증설해야 하고, 비용의 일부가 주민들의 전기요금에 반영될 수 있음. 송전망 대신에 자체 발전설비를 설치하면 대기오염과 소음문제가 발생할 수 있고, 물이 부족해질 가능성도 생기게 됨. 주민들의 반발이 심해지면 인허가가 늦어지고, 비싼 GPU를 확보해 놓고도 돈을 벌지 못하는 상황이 생기게 됨.</p><p class="summary-paragraph">텍사스와 같이 주지사가 민주당이 되면, 데이터센터 건설이 훨씬 까다로워 질 수 있음. 이런 상황에서 주목받기 시작한 것이 연료전지임. 일반적인 가스터빈은 천연가스를 태워서 발생하는 고온·고압의 가스로 터빈을 돌리고, 터빈에 연결된 발전기가 전기를 만들게 됨. SOFC(고체산화물 연료전지)는 방식이 다름.</p><p class="summary-paragraph">천연가스에서 수소와 일산화탄소 등을 만들어 공기 중의 산소와 반응을 시켜서 전기를 생산함. SOFC는 대형 터빈을 회전시키는 과정이 필요하지 않고, 천연가스를 직접 태우는 방식도 아님. 질소산화물 같은 대기오염물질과 소음 발생이 적고, 발전 과정에서 외부의 물을 거의 사용하지 않는 장점이 있음. 이산화탄소는 배출되기 때문에 완전한 친환경 발전설비는 아니지만 주민들의 불만을 상당부분 해소할 수 있는 것임.</p><p class="summary-paragraph">가스터빈과 디젤 발전기를 연료전지로 바꾼 선두주자는 오라클과 오픈AI가 진행하는 프로젝트 주피터임. 프로젝트 주피터는 미국 뉴멕시코주에 AI데이터센터를 건설하는 사업인데 지역 주민들의 반발과 인허가등에 곤란을 겪었음. 2026년 4월 27일, 기존 발전설비 대신에 2.45GW 규모의 연료전지로 발전방식을 바꾸게 됨. 발전방식 변경으로 질소 산화물이 92% 감소하고, 일산화탄소도 67%가 감소하는 효과를 기대하고 있음.</p><p class="summary-paragraph">2.45GW면 한국의 신형 원전인 APR1400 두 기에 가까운 발전용량임. 초대형 발전설비를 설치하는데도 수정된 환경허가 신청서에는 대기오염물질 소규모 배출원(Minor Source)으로 기술됨. 인허가 부담이 크게 줄어들게 된 것임. 네비우스의 미국 뉴저지주 데이터센터도 비슷한 상황임.</p><p class="summary-paragraph">가스엔진 32기와 비상용 디젤 발전기 6기를 설치할 계획이었는데, 인허가 과정에서 문제가 되자 연료전지를 도입하기로 방향을 바꿈. 2026년 11월 30일, 블룸버그는 스페이스X가 미국 텍사스주 스타베이스에 건설할 데이터센터에 연료전지를 설치한다고 보도함. 스페이스X가 텍사스 환경품질위원회에 제출한 대기환경 허가 신청서에서 확인된 내용임. 연료전지 발전설비 규모는 4.3GW로, 한국의 신형 원전인 APR1400 3기보다 더 큰 발전용량을 연료전지로 확보하려는 것임.</p><p class="summary-paragraph">스타베이스에 건설할 데이터센터는 우주 데이터센터 사업인 스타마인드(Starmind)에 활용할 AI 모델을 학습시키는 시설임. 연료전지에도 단점이 있음. 대표적인 단점은 초기 설치비용이 비싼 점임. AI 데이터센터 사업자 입장에서는 초기 설치비용 보다 더 중요한 것이 있음.</p><p class="summary-paragraph">수조 원어치의 GPU를 구입해 놓고 전기가 없어서 가동하지 못하는 것은 재앙이기 때문임. . 비싼 연료전지를 설치하더라도 데이터센터를 빨리 가동해서 버는 돈이 더 크다면, 연료전지가 경제적인 선택이 되는 것임.</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://postfiles.pstatic.net/MjAyNjA1MjZfMTQz/MDAxNzc5NzUzNDU2ODgy.xeYsmw-wNQHjZBcPhoPaP-MY7cYgoWgF52mSVbAIu1Ig.EaOWEtHFTMSuaOMAHkUrnh1xwx3t1O9cbQP2hKmy9CAg.PNG/image.png?type=w966" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://postfiles.pstatic.net/MjAyNjA1MjZfMTY3/MDAxNzc5NzUzMzM1MDQ1.mdIOAX2QtmyCc5wV7Mh45ApNLMz4vcGU-k2yCq0zvmUg.smfLAGphN1B2U8VWQyhLT_rvYEkR2naIPQ09NsG32yUg.PNG/image.png?type=w966" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://postfiles.pstatic.net/MjAyNjA2MTJfNDkg/MDAxNzgxMTk1NTI2NTUw.q1Dxev-r2_R-F9X8i_kvyzZ_zkrOtfG3N4PGK09Xc_sg.37otUUfm72Cbwxf5Kns_aNtRryTEVjGDweksqtJZ-y0g.JPEG/1507721.jpg?type=w966" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://postfiles.pstatic.net/MjAyNjA2MTJfMTM3/MDAxNzgxMTk2OTM3OTI0.j4QF8sbPHNFyZjPqCzeR_iM6nH9yQdMTLlxKnFH7NCAg.6YWEJrWgAUpw3RXT3lu05bxENlB47tW9RiO22NssnvYg.PNG/Gemini_Generated_Image_lfiv9plfiv9plfiv.png?type=w966" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://postfiles.pstatic.net/MjAyNjA2MTJfNTkg/MDAxNzgxMTk2MDcyMjQ4.Nd1R2N2opqK-2N3ceH4Bs3AkcAENSlR7xnOz9OzZUXAg.z_1-erJkHeh4F3Twt2Je47vAPklOMlcDP6htsdIkBA0g.PNG/Gemini_Generated_Image_auyis2auyis2auyi.png?type=w966" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://postfiles.pstatic.net/MjAyNjA2MTJfMjU1/MDAxNzgxMTk3NDY3MDY5.51rqqC_Uj24gn1rs6_ww9DS23l23iDow9i1t8evzhIkg.XXqUaReOr-DRnjMkwDlq3KQSRzrgGYeXulmGFG8_8ikg.JPEG/6dlb5zsv.jpg?type=w966" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDFfMTIy/MDAxNzk2MDk5MDYxOTE0.mRPI-fso8FxG48b4F1EeOo8EtlfgrJzDz3HIrnY8hXAg.zw1VSkQtHw_LRcLcwjSmMiURB8jK8MwMJvjBfJnA1zgg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDFfOCAg/MDAxNzk2MDk5MTIxMjAy.u6nZIv-yRO46v9s2yal0swWMzqF1OxqP_QBt6Sy00rog.TJGxPc28JhOqQMIOIilJ94mqC_QAGYpY8gGjLOpjU-Qg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDFfMjYx/MDAxNzk2MDk5MTk2NTkw.fEYkyR2nX0EGVPJz_d_M-_Ymcy30DRy91mcE4VUY1uMg.bXlMXRvRdzr__1WGCBOIVrO3G-oGuQsZcFaSCMzDNDEg.PNG/image.png?type=w800" alt="원문 이미지"></figure></section>
+    <section class="final-comment" aria-labelledby="comment-title"><p class="summary-label">AUTHOR COMMENT</p><h2 id="comment-title">한줄 코멘트</h2><p>한줄 코멘트. 다소 비싸더라도 주민들이 덜 반대하고, 인허가가 쉬운 연료전지의 선호도가 높아지고 있음. 데이터센터 건설 규제가 강화되는 것이 연료전지 업계에는 기회가 되는 상황으로 보임. 일론 머스크는 빛의 속도로 태세전환에 나서는 모습임.</p></section>
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224499688303" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
