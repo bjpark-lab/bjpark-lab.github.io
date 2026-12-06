@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>오픈AI에 무슨 일이 생긴 걸까? · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 피드메이커4기(경제)</p>
+      <h1>오픈AI에 무슨 일이 생긴 걸까?</h1>
+      <p class="date">2026.12.07 07:24</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDdfNCAg/MDAxNzk2NTk0OTc4MTYx.iuCyCtd5QFlyUsDjhXmtpyduhfpQ3gGRXmIJ9Ln1E8Ag.NQ4f3IANoHSJhwPU59OSK9BCKvzlqCxhBSlY_nPFQWgg.JPEG/ei6nrsoc.jpg?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">월스트리트저널 등 주요 외신에 따르면, 오픈AI의 최근 연환산 매출이 500억 달러 수준에 머물며 당초 연말 목표였던 700억 달러를 크게 밑돌고 있습니다. 매출 성장세가 둔화된 원인으로는 기대에 미치지 못한 신규 모델 GPT-6.2의 성능과 이에 따른 사용료 인하 등이 지목됩니다.
+
+투자 환경 또한 과거와 달리 매우 냉랭해졌습니다. 오픈AI는 200억 달러 조달을 목표로 투자 유치를 진행 중이나, 최근 1차 납입 금액이 110억 달러에 그쳐 마감 기한을 연장하는 등 어려움을 겪고 있습니다. 경쟁사인 앤트로픽이 상장하며 비교 가능한 수익성 지표가 공개된 점도 투자자들이 오픈AI의 높은 기업 가치에 의문을 갖게 된 배경입니다.
+
+재무적인 측면에서 오픈AI는 심각한 현금 소진 문제에 직면해 있습니다. 2030년까지 예정된 컴퓨팅 인프라 투자 비용만 7,500억 달러 규모에 달하며, 예상 매출을 모두 투입하더라도 약 2,780억 달러의 현금이 부족할 것으로 분석됩니다. 현재 매달 약 38억 달러의 현금이 소진되고 있어, 이번에 추진 중인 투자금 200억 달러조차 5개월치 운영 비용에 불과한 상황입니다.
+
+상장 계획이 2027년으로 미뤄진 가운데, 수익성 개선을 위해 광고 사업 등을 도입하고 있으나 그 성과는 아직 미미한 수준입니다. 사업을 통한 자금 확보가 더디고 투자 유치마저 여의치 않은 상황에서, 오픈AI는 높은 비용 부담과 낮은 현금 흐름이라는 이중고를 겪고 있습니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">오픈AI 상황을 정리해 봅니다. 12월 4일, WSJ(월스트리트저널)에서 오픈AI의 매출이 내부 목표에 크게 미달하고 있다는 기사가 나옴. 오픈AI의 11월말 연환산 매출이 500억달러로, 9월 말과 거의 같은 숫자라는 것임. 연환산 매출은 최근의 매출이 1년간 지속된다고 가정해서 계산한 숫자임.</p><p class="summary-paragraph">11월까지 500억달러를 벌었다는 것이 아니라, 현재 매출 규모를 1년치로 환산하면 500억달러 수준이라는 의미임. 10월만 해도 오픈AI는 연말까지 연환산 매출이 700억달러 이상으로 올라갈 것으로 예상하고 있었음. WSJ는 매출 성장이 주춤한 이유 중 하나로 GPT-6.2의 기대에 못 미치는 흥행을 들고 있음. 11월 17일에 출시된 GPT-6.2의 최고 성능 모델인 Astra는 종합 지능지수에서 기존 모델보다 5점 상승한 결과가 나옴.</p><p class="summary-paragraph">세부항목을 보면, 기업 고객들이 중요하게 생각하는 코딩 성능은 이전 모델과 같은 점수를 받았음. 성능향상이 미미한 상황에서 신 모델인 Astra의 사용료를 20% 낮춘 것임. 사용료를 20% 낮추면, 사용량이 25% 늘어나야 기존 매출을 유지할 수 있음. 모델 성능은 후속 모델 성능이 좋아지면 해결되는 문제임.</p><p class="summary-paragraph">신경이 쓰이는 부분은 오픈AI의 자금조달 상황임. 2026년 3월 31일, 오픈AI는 1,220억달러의 투자약정을 확보함. 올해 3월만해도 오픈AI는 투자자들이 돈을 넣게 해달라고 찾아오는 기업에 가까웠음. 몇 달 사이에 분위기가 바뀜.</p><p class="summary-paragraph">2026년 9월, 오픈AI는 1.4조달러의 기업가치로 300억달러 이상을 조달하기 시작함. 10월 23일, 조달 목표는 300억달러로 유지하면서 기업가치를 1.25조달러로 낮췄다는 보도가 나옴. 몸값을 낮췄는데도 돈이 모이지 않자, 10월 30일에는 조달 목표 금액까지 200억달러로 낮췄음. 11월 6일, 1차 투자금 납입을 마감해 보니 110억달러가 모였다고 함.</p><p class="summary-paragraph">12월 1일, FT는 오픈AI가 200억달러를 채우기 위해 투자자들의 참여기한을 연장했다고 보도함. 현재 투자를 결정한 곳은 UAE 국부자본이 참여하는 MGX와 코투, 파운더스펀드, 소프트뱅크, 세쿼이아, a16z 등으로 알려짐. 투자자들이 망설이게 된 이유 중 하나는 앤트로픽임. 상장된 경쟁기업이 생기면서 오픈AI의 적정 몸값을 비교할 수 있는 기준이 생기게 됨.</p><p class="summary-paragraph">아파트를 팔려고 하는데, 옆집이 매매되면서 실거래 가격이 공개된 것과 비슷함. 앤트로픽은 1.5조달러의 기업가치로 상장함. 앤트로픽이 상장으로 세부 정보들이 공개되면서, 투자자들은 두 회사의 수익성을 비교하기 시작함. 2026년 3분기 오픈AI의 영업손실은 135억달러였고, 앤트로픽은 5억6,700만달러였음.</p><p class="summary-paragraph">오픈AI가 3개월 동안 기록한 영업손실이 앤트로픽이 기업을 설립한 이후 기록한 누적 영업손실보다 많았음. 두 회사의 사업전략이 다르기는 하지만, 투자자 입장에서 기업가치를 계산하는데 고민이 시작된 것임. 상장된 앤트로픽은 미장에 팔아서 투자금을 회수할 수 있지만, 비상장기업인 오픈AI는 투자금을 회수하기가 상대적으로 어려움. 수익성은 떨어지고, 환금성도 떨어지는 기업에 경쟁사와 비슷한 몸값을 인정해 주기가 부담스러워진 것임.</p><p class="summary-paragraph">오픈AI에 돈이 필요한 이유는 이미 벌여놓은 일이 너무 많기 때문임. WSJ에 따르면, 오픈AI가 2030년까지 확보하기로 한 컴퓨팅 자원의 약정 규모가 7,500억달러에 달함. 돈을 버는 속도와 돈을 쓰기로 약속한 속도가 다르다는 것이 문제임. FT는 오픈AI의 내부 사업계획을 입수해서 보도함.</p><p class="summary-paragraph">오픈AI는 2026년부터 2030년까지 5년간 8,400억달러의 매출을 올릴 것으로 예상하고 있었음. 컴퓨팅과 관련 인프라에 들어갈 돈은 같은 기간 8,560억달러로 추정됨. 예상대로 매출이 늘어나도, 벌어들인 매출 전체가 컴퓨팅과 인프라 비용으로 들어가야 함. 직원들의 인건비, 연구개발비, 마케팅 등 다른 비용에 들어갈 돈이 없다는 말임.</p><p class="summary-paragraph">오픈AI는 매출이 예상대로 나와도 2030년까지 2,780억달러의 현금흐름이 부족한 상황임. 2,780억달러는 매출을 예상대로 벌어들인다는 전제하에서도 추가로 감당해야 할 현금 부족 규모임. 이런 상황에서 매출 증가 속도까지 예상보다 느려지기 시작한 것임. 오픈AI는 매달 평균적으로 현금이 38억달러씩 줄어들고 있음.</p><p class="summary-paragraph">이번에 모집하고 있는 200억달러도 현금소진속도를 감안하면 5개월치에 불과함. 기업이 이 정도 돈을 확보하는 방법은 크게 세 가지가 있음. 첫 번째는 사업을 해서 돈을 버는 것인데, 아직은 버는 돈보다 쓰는 돈이 많고 매출 증가세도 주춤하고 있음. 두 번째는 투자유치를 하거나 상장하는 것임.</p><p class="summary-paragraph">오픈AI는 올해 6월 비공개로 상장 신청을 했지만, 상장 계획을 2027년 상반기로 미룬 상태고, 200억달러 투자유치도 힘든 상황임. 빚을 더 내는 방법만 남게 되는데, 이것도 점점 힘들어지고 있음. 주식 투자자와 채권 투자자는 기업을 보는 관점이 다름. 주식 투자자는 회사가 지금 적자를 내더라도 미래에 크게 성장하면 보상을 받을 수 있음.</p><p class="summary-paragraph">채권 투자자는 회사의 가치가 10배 올라가더라도 약속된 이자와 원금만 받음. 채권 투자자는 기업이 얼마나 크게 성장할 수 있는지보다, 약속한 날짜에 이자와 원금을 갚을 수 있는지를 중요하게 생각함. 오픈AI가 새로운 수익원으로 기대하고 있는 것이 광고임. 12월 3일, 오픈AI의 CFO 사라 프라이어는 사이버먼데이 하루의 광고 매출을 연간으로 환산하면 30억달러 수준이었다고 밝힘.</p><p class="summary-paragraph">어떻게 보면 짠한 발표임. 1년중 가장 매출이 많은 사이버먼데이 하루의 광고매출에 365를 곱해서 30억달러가 나온다는 말이기 때문임.</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDdfMTY1/MDAxNzk2NTk1MDI5NTI0.SOSQ1_RtfiEpOVYNFNConglhqOyrS37Gz-VuQqW_Srsg.iaNZqxwOT6xPCTLIgo1qyCJvEcHCxi31Rd4z7RV_400g.PNG/kgazyxoz.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDdfMTE2/MDAxNzk2NTk1MDUxMDYy.fYy290ZY3gBjE8kfiq6m5cA6IAwCqgRhRsAiITlxREYg.Gc6M2HDukhJOcbiLRMRzQknt2E28jVMhEXiosG_0Cj8g.JPEG/l2v8xgtp.JPG?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDdfMjE5/MDAxNzk2NTk1MDc3NjA1.hoyssBPl7s2BFWs_O-xX1e3EaF-wwufrgHZz6symss0g.fiHmX8tJeYdrpfvlVNddkWO5KSVR4KEKYqwiAlYPPRYg.JPEG/pgvylmyl.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDdfMjE1/MDAxNzk2NTk1MzM0Mjk2.aitleOaaezjsCdQ_3f59EJr2RGyKWuHb_NIXj2k6DC4g.Z9ZaXAcBzp7lGuDandn82aeZcjJKAs_i48_boNzGSEEg.PNG/image.png?type=w800" alt="원문 이미지"></figure></section>
+    <section class="final-comment" aria-labelledby="comment-title"><p class="summary-label">AUTHOR COMMENT</p><h2 id="comment-title">한줄 코멘트</h2><p>한줄 코멘트. 오픈AI는 세 가지를 지켜볼 필요가 있음. 200억달러로 낮춘 투자라도 채울 수 있는지, 매출이 다시 증가하는지, 빚을 조달할 수 있는지임. AI의 기술 경쟁은 끝나지 않았지만, 돈 걱정 없이 기술 경쟁을 할 수 있던 시절은 지나가고 있는 것 같음.</p></section>
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224506722778" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
