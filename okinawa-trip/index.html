@@ -174,7 +174,12 @@ html[data-view="mobile"] .wx { grid-template-columns: repeat(2, minmax(0,1fr)); 
 .food { display: grid; gap: 10px; }
 .food-item { padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13px; }
 .food-item b { font-size: 14px; }
-.food-item .tag { font-size: 11px; color: var(--muted); margin-left: 6px; }
+.food-item .drive { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--sea); margin-left: 8px; white-space: nowrap; }
+.food-day { display: grid; gap: 8px; }
+.food-day + .food-day { margin-top: 10px; }
+.food-day-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 4px; }
+.food-day-head b { font-size: 14px; }
+.food-day-head span { font-size: 12px; color: var(--muted); }
 .pack { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 18px; }
 @media (max-width: 600px) { .pack { grid-template-columns: 1fr; } }
 html[data-view="mobile"] .pack { grid-template-columns: 1fr; }
@@ -216,7 +221,7 @@ footer a { color: var(--faint); }
       <span>차탄 2박 → 모토부 2박</span>
     </div>
     <div class="assume">
-      <b>아직 정해지지 않은 것 (가정으로 작성):</b> 출산 예정일 2027.5.25 기준 <b>출국 21주 2일 ~ 귀국 21주 6일 (임신 중기)</b>입니다. 아들과 함께하는 첫 여행입니다. 동탄에서 출발해 인천공항으로 갑니다. 가는 편은 정오 무렵(11:25~11:50 출발) 검토 중이고, 오전 09:20 출발편과 오후 15:10 출발편도 옵션으로 열어두었습니다. 오는 편은 11:35~15:25 출발 시간대를 검토 중입니다. 항공·숙소·렌터카는 모두 미예약 상태입니다.
+      <b>아직 정해지지 않은 것 (가정으로 작성):</b> 출산 예정일 2027.5.25 기준 <b>출국 21주 2일 ~ 귀국 21주 6일 (임신 중기)</b>입니다. 아들과 함께하는 첫 여행입니다. 동탄에서 출발해 인천공항으로 갑니다. <span id="flightNote">현재 기본 후보는 티웨이 왕복(가는 편 11:50 → 14:25, 오는 편 15:25 → 17:55)이고, 귀국편은 모토부에서 이동하는 날이라 오후편을 우선합니다.</span> 항공·숙소·렌터카는 모두 미예약 상태입니다.
     </div>
     <div class="summary">
       <div class="stat"><div class="k">기간</div><div class="v">4박 5일 <small>21주 2일~6일</small></div></div>
@@ -385,7 +390,7 @@ footer a { color: var(--faint); }
 
   <section class="extra" id="food">
     <h3>맛집·카페 후보</h3>
-    <p class="lead">모두 후보이며 예약하지 않았습니다. 영업일·시간은 방문 직전에 구글 지도에서 다시 확인하세요.</p>
+    <p class="lead">날짜별로 묶고, 그날 묵는 숙소에서 차로 걸리는 대략적인 시간을 붙였습니다(차탄은 아메리칸 빌리지, 모토부는 츄라우미 수족관 부근 숙소 기준, 교통 상황에 따라 달라짐). 모두 후보이며 예약하지 않았습니다. 영업일·시간은 방문 직전에 구글 지도에서 다시 확인하세요.</p>
     <div class="food" id="foodList"></div>
   </section>
 
@@ -560,21 +565,28 @@ footer a { color: var(--faint); }
       ], stay: "귀국" }
   ];
 
+  var FOOD_DAYS = [
+    ["d1", "Day 1 · 1.14 목", "차탄 도착 저녁", "차탄 숙소 기준"],
+    ["d2", "Day 2 · 1.15 금", "슈리·우라소에·차탄", "차탄 숙소 기준"],
+    ["d3", "Day 3 · 1.16 토", "북부로 이동하는 날", "모토부 숙소 기준"],
+    ["d4", "Day 4 · 1.17 일", "고우리섬·모토부", "모토부 숙소 기준"],
+    ["d5", "Day 5 · 1.18 월", "공항 가는 길", "모토부 숙소 출발 기준"]
+  ];
   var FOOD = [
-    ["키시모토 식당", "Kishimoto Shokudo Motobu", "모토부 · Day 3", "100년 넘은 오키나와 소바 노포. 장작불로 끓인 국물."],
-    ["슈리사보 미사토우둔", "Shuri Sabo Misato Udun", "슈리 · Day 2", "2025년 7월 옛 아시비우나 자리에 열린 오키나와 소바집. 정원 보이는 좌석에서 소바를 먹습니다. 점심 시간엔 대기 있을 수 있음."],
-    ["Transit Café", "Transit Cafe Chatan", "차탄 · Day 1", "선셋 비치 쪽 바다 전망 카페 레스토랑."],
-    ["하마야 소바", "浜屋そば 北谷", "차탄 · Day 1~2", "현지인이 많이 가는 소바집. 짧은 영업시간 확인."],
-    ["얏빠리 스테이크", "やっぱりステーキ 北谷", "차탄·나하 · Day 2", "오키나와식 스테이크 체인. 굽기는 웰던으로."],
-    ["Kouri Shrimp", "Kouri Shrimp", "고우리섬 · Day 4", "갈릭 새우 플레이트. 익힌 요리라 무난."],
-    ["카진호우", "Cafe Kajinhou Motobu", "모토부 · Day 4", "언덕 위 바다 전망 피자 카페. 영업일 확인."],
-    ["킹 타코스", "King Tacos Kin", "킨·여러 지점", "타코라이스 원조로 알려진 집. 이동 중 대안."],
-    ["블루씰 마키미나토 본점", "Blue Seal Makiminato", "우라소에 · Day 2", "오키나와 아이스크림. 자색고구마·염화 맛."],
-    ["포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 · Day 5", "스팸 달걀 주먹밥. 공항 지점에서 마지막 간식. 달걀 완전히 익힌 메뉴."],
-    ["Seaside Cafe Hanon", "Seaside Cafe Hanon Chatan", "차탄 · Day 1~2", "바다 전망 팬케이크 브런치. 영업시간·대기 확인. 계란은 완전히 익혀 주문."],
-    ["CLIMAX COFFEE", "Climax Coffee Chatan Depot Island", "차탄 · Day 1~2", "아메리칸빌리지 바닷가 카페. 디카페인 여부 확인."],
-    ["GOOD DAY COFFEE", "Good Day Coffee Chatan", "스나베 · Day 2 대안", "로컬 주택가 브런치. 슈리성 대신 느긋하게 동네 산책할 때 추천."],
-    ["오키나와 소바 EIBUN", "Okinawa Soba EIBUN Naha", "나하 · Day 2 대안", "국제거리 대신 츠보야 도자기 골목과 함께. 대기 길면 생략."]
+    ["d1", "CLIMAX COFFEE", "Climax Coffee Chatan Depot Island", "도보 약 3분", "아메리칸빌리지 바닷가 카페. 디카페인 여부 확인."],
+    ["d1", "Transit Café", "Transit Cafe Chatan", "차 약 7분", "선셋 비치 쪽 바다 전망 카페 레스토랑. 첫날 저녁 추천."],
+    ["d1", "Seaside Cafe Hanon", "Seaside Cafe Hanon Chatan", "차 약 7분", "바다 전망 팬케이크 브런치. 영업시간·대기 확인. 계란은 완전히 익혀 주문. Day 2 아침 대안."],
+    ["d2", "슈리사보 미사토우둔", "Shuri Sabo Misato Udun", "차 약 40분 · 슈리성에서 걸어서", "2025년 7월 옛 아시비우나 자리에 열린 오키나와 소바집. 정원 보이는 좌석에서 소바를 먹습니다. 점심 시간엔 대기 있을 수 있음."],
+    ["d2", "오키나와 소바 EIBUN", "Okinawa Soba EIBUN Naha", "차 약 35분", "점심 대안. 국제거리 대신 츠보야 도자기 골목과 함께. 대기 길면 생략."],
+    ["d2", "블루씰 마키미나토 본점", "Blue Seal Makiminato", "차 약 15분", "오키나와 아이스크림. 자색고구마·염화 맛. 아카짱혼포(PARCO CITY) 가는 길."],
+    ["d2", "GOOD DAY COFFEE", "Good Day Coffee Chatan", "차 약 8분", "로컬 주택가 브런치. 슈리성 대신 느긋하게 동네 산책할 때 추천."],
+    ["d2", "하마야 소바", "浜屋そば 北谷", "차 약 7분", "현지인이 많이 가는 소바집. 짧은 영업시간 확인."],
+    ["d2", "얏빠리 스테이크", "やっぱりステーキ 北谷", "차 약 10분", "저녁 후보. 오키나와식 스테이크 체인. 굽기는 웰던으로."],
+    ["d3", "키시모토 식당", "Kishimoto Shokudo Motobu", "차탄에서 약 1시간 20분 · 모토부 숙소에서 약 15분", "100년 넘은 오키나와 소바 노포. 장작불로 끓인 국물."],
+    ["d4", "카진호우", "Cafe Kajinhou Motobu", "차 약 20분", "언덕 위 바다 전망 피자 카페. 영업일 확인."],
+    ["d4", "Kouri Shrimp", "Kouri Shrimp", "차 약 30분", "갈릭 새우 플레이트. 익힌 요리라 무난."],
+    ["d5", "킹 타코스", "King Tacos Kin", "차 약 50분 · 킨 IC 부근", "타코라이스 원조로 알려진 집. 공항 가는 길 점심 대안."],
+    ["d5", "포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 안", "스팸 달걀 주먹밥. 출국 전 마지막 간식. 달걀 완전히 익힌 메뉴."]
   ];
 
   var PREP = [
@@ -744,8 +756,11 @@ footer a { color: var(--faint); }
   ].map(function (c) { return '<span class="chip"><span class="dot ' + c[0] + '"></span>' + c[1] + "</span>"; }).join("");
 
   /* food */
-  document.getElementById("foodList").innerHTML = FOOD.map(function (f) {
-    return '<div class="food-item"><b>' + link(f[0], f[1]) + '</b><span class="tag">' + f[2] + "</span><div class=\"desc\">" + f[3] + "</div></div>";
+  document.getElementById("foodList").innerHTML = FOOD_DAYS.map(function (d) {
+    var rows = FOOD.filter(function (f) { return f[0] === d[0]; });
+    return '<div class="food-day"><div class="food-day-head"><b>' + d[1] + '</b><span>' + d[2] + ' · ' + d[3] + '</span></div>' + rows.map(function (f) {
+      return '<div class="food-item"><b>' + link(f[1], f[2]) + '</b><span class="drive">' + f[3] + '</span><div class="desc">' + f[4] + '</div></div>';
+    }).join("") + '</div>';
   }).join("");
 
   /* prep with deadlines (local date) */
@@ -783,6 +798,7 @@ footer a { color: var(--faint); }
     var total=budget.reduce(function(sum,b){return sum+b[1];},0);
     document.getElementById("budgetBox").innerHTML=budget.map(function(b){return '<div class="budget-row"><span>'+b[0]+'<small>'+b[2]+'</small></span><span class="amt">'+won(b[1])+'</span></div>';}).join("")+'<div class="budget-row total"><span>총 예상 비용</span><span class="amt">'+won(total)+'</span></div>';
     document.getElementById("totalStat").innerHTML=won(total)+"<small>선택 연동 · 추정</small>";
+    document.getElementById("flightNote").textContent="지금 선택한 항공 후보는 "+f[0].replace(/ \(추천\)/,"")+"("+f[6]+")이고, 가는 편 "+f[2]+" → "+f[3]+", 오는 편 "+f[4]+" → "+f[5]+"입니다. "+(minutes(f[4])<780?"오전 귀국은 모토부에서 새벽에 출발해야 해서 오후 귀국편을 권합니다.":"귀국편은 모토부에서 이동하는 날이라 오후편을 우선합니다.");
     document.getElementById("pickSummary").textContent="항공 + 숙소 "+won(fixed)+" / 전체 "+won(total)+" · "+(total>5000000?"예산 상한 초과":total<3000000?"예산 하한 미만":"목표 300~500만원 범위")+" · "+(minutes(f[4])<780?"오전 귀국: 북부 출발이 매우 이릅니다. 오후편 권장.":"오후 귀국: 북부 이동 여유 확보.");
     showDay(store.get("oki-trip-day-v1","d1"));
   }
