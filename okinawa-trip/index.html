@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오키나와 태교여행 4박 5일</title>
+<meta name="claude:search" content="오키나와 4박 5일 태교여행 인터랙티브 일정표. 날짜별 탭에서 시간대별 일정 카드를 체크하고 상세 설명과 구글 지도 경로를 열 수 있다. 임신부 항공 탑승 규정, 여행자 보험, 날씨, 숙소 지역, 맛집, 준비물 체크리스트, 응급 병원 연락처를 함께 담은 여행 준비 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 차분한 태교여행 수첩 — 이전 선전·홍콩 일정표와 같은 틀
+   IDEA: 손에 들고 다니는 여행 일정 수첩 (날짜 탭 + 시간표 + 체크)
+   PICTURE: 오키나와 바다 수평선 띠 + 날짜별 타임라인
+   COLOUR and TYPE: 모래빛 바탕, 바다 청록, 산호, 모래 금빛 / 나눔명조 제목 + 나눔고딕 본문
+   LAYOUT: 헤더 요약 → 날짜 탭 타임라인 → 태교 안전 → 날씨·숙소·맛집 → 준비 → 비상정보 */
+:root {
+  --bg: #faf7f1; --surface: #ffffff; --surface-2: #f1ede4;
+  --ink: #24211c; --muted: #7d7467; --faint: #aaa192;
+  --border: #e4ddd0; --border-strong: #d0c7b6;
+  --sea: #0d7480; --coral: #d4513f; --sand: #a77a2f;
+  --done: #0d7480;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(36,33,28,.05), 0 8px 24px rgba(36,33,28,.06);
+  --font-head: 'Nanum Myeongjo', 'Nanum Gothic', serif;
+  --font-body: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14191b; --surface: #1c2326; --surface-2: #253033;
+    --ink: #e8ece9; --muted: #9aa7a6; --faint: #66746f;
+    --border: #2d3a3d; --border-strong: #3c4c50;
+    --sea: #4fc1c9; --coral: #f08070; --sand: #d6aa5c; --done: #4fc1c9;
+    --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+html[data-theme="dark"] {
+  --bg: #14191b; --surface: #1c2326; --surface-2: #253033;
+  --ink: #e8ece9; --muted: #9aa7a6; --faint: #66746f;
+  --border: #2d3a3d; --border-strong: #3c4c50;
+  --sea: #4fc1c9; --coral: #f08070; --sand: #d6aa5c; --done: #4fc1c9;
+  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+a { color: var(--sea); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* view switch */
+.view-switch { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+.view-switch button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; padding: 6px 13px; border-radius: 999px; min-height: 32px; }
+.view-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+html[data-view="mobile"] body { background: var(--surface-2); }
+html[data-view="mobile"] .wrap { max-width: 430px; padding: 0 14px 64px; margin: 18px auto; background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 20px 44px rgba(0,0,0,.14); border: 1px solid var(--border); }
+html[data-view="mobile"] h1 { font-size: 22px; }
+html[data-view="mobile"] .summary { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+html[data-view="mobile"] .grid2, html[data-view="mobile"] .grid3 { grid-template-columns: 1fr; }
+html[data-view="mobile"] .tl::before { left: 7px; }
+html[data-view="mobile"] .slot { grid-template-columns: 1fr; gap: 4px 0; padding-left: 22px; }
+html[data-view="mobile"] .slot .time { text-align: left; padding-top: 0; }
+html[data-view="mobile"] .slot::before { content: ""; position: absolute; left: 3px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); border: 2px solid var(--bg); }
+@media (max-width: 480px) { html[data-view="mobile"] .wrap { margin: 0 auto; border-radius: 0; box-shadow: none; border: 0; } }
+
+/* header */
+header { padding: 44px 0 8px; }
+.horizon { height: 64px; margin: 0 -20px 22px; position: relative; overflow: hidden; border-radius: 0 0 22px 22px; background: linear-gradient(180deg, #f6d9b8 0%, #f3c9a5 38%, #7cc6c9 39%, #2a9aa3 70%, #0d7480 100%); }
+.horizon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+html[data-view="mobile"] .horizon { margin: 0 -14px 18px; }
+.eyebrow { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(26px, 4.5vw, 38px); line-height: 1.25; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--sea); }
+.trip-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; color: var(--muted); font-size: 13.5px; }
+.trip-meta b { color: var(--ink); }
+.assume { margin-top: 14px; padding: 11px 14px; border-radius: 10px; border: 1px dashed var(--sand); background: color-mix(in srgb, var(--sand) 8%, var(--surface)); font-size: 13px; }
+.assume b { color: var(--sand); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0 6px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.stat .k { font-size: 12px; color: var(--muted); }
+.stat .v { font-size: 17px; font-weight: 800; margin-top: 3px; }
+.stat .v small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.stat.warn .v { color: var(--coral); }
+.bookings { margin: 14px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.dot.ok { background: var(--done); } .dot.hold { background: var(--sand); } .dot.todo { background: var(--coral); }
+.global-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.jump a { font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); color: var(--ink); background: var(--surface); }
+.jump a:hover { border-color: var(--sea); color: var(--sea); }
+
+/* day tabs */
+nav.days { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; margin: 18px 0 6px; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+nav.days::-webkit-scrollbar { display: none; }
+.tab { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 15px; border-radius: 11px; border: 1px solid transparent; background: transparent; cursor: pointer; font-family: var(--font-body); color: var(--muted); text-align: left; min-height: 48px; justify-content: center; }
+.tab .d { font-size: 12px; } .tab .t { font-size: 14px; font-weight: 800; } .tab .prog { font-size: 10.5px; opacity: .85; }
+.tab:hover { background: var(--surface); border-color: var(--border); color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.day-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 24px 4px 4px; }
+.day-head h2 { font-family: var(--font-head); font-size: 24px; font-weight: 800; }
+.day-head .sub { color: var(--muted); font-size: 13.5px; }
+.area-tag { font-size: 11px; font-weight: 800; color: #fff; padding: 3px 9px; border-radius: 6px; background: var(--sea); }
+.day-note { margin: 10px 4px 14px; padding: 10px 14px; font-size: 13px; background: var(--surface-2); border-radius: 10px; color: var(--muted); }
+.day-note b { color: var(--ink); }
+.route { margin: 4px 4px 10px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; font-size: 13px; }
+.r-label { font-size: 11px; font-weight: 800; color: var(--muted); margin-right: 8px; }
+.r-point { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+.r-arrow { color: var(--faint); padding: 0 2px; font-weight: 800; }
+.day-tools { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 4px 14px; }
+.utility-btn, .place-link { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--ink); padding: 7px 11px; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.3; cursor: pointer; text-decoration: none; min-height: 34px; display: inline-flex; align-items: center; }
+.utility-btn:hover, .place-link:hover { border-color: var(--sea); color: var(--sea); }
+
+/* timeline */
+.tl { list-style: none; position: relative; }
+.tl::before { content: ""; position: absolute; left: 86px; top: 14px; bottom: 14px; width: 2px; background: var(--border); }
+.slot { position: relative; display: grid; grid-template-columns: 72px minmax(0,1fr); gap: 0 28px; padding: 0 0 12px; }
+.slot .time { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); padding-top: 14px; font-weight: 800; white-space: nowrap; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow); transition: border-color .18s, opacity .18s; }
+.act { display: flex; gap: 12px; align-items: flex-start; }
+.check { flex: none; width: 22px; height: 22px; margin-top: 3px; border: 2px solid var(--border-strong); border-radius: 7px; background: var(--surface); cursor: pointer; position: relative; }
+.check[aria-checked="true"] { background: var(--done); border-color: var(--done); }
+.check[aria-checked="true"]::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.body { flex: 1; min-width: 0; }
+.title { font-weight: 800; font-size: 15px; }
+.desc { color: var(--muted); font-size: 13px; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.badge { font-size: 11px; padding: 2.5px 8px; border-radius: 999px; font-weight: 700; border: 1px solid var(--border); color: var(--muted); background: var(--surface-2); }
+.badge.todo { color: var(--coral); border-color: color-mix(in srgb, var(--coral) 45%, var(--border)); }
+.badge.mom { color: var(--sea); border-color: color-mix(in srgb, var(--sea) 45%, var(--border)); }
+.badge.money { color: var(--sand); }
+.detail-toggle { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; padding: 0; border: 0; background: transparent; color: var(--sea); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; min-height: 28px; }
+.detail-toggle::after { content: "⌄"; font-size: 15px; line-height: 1; transition: transform .18s; }
+.detail-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.details { margin-top: 7px; padding: 11px 13px; border-left: 3px solid color-mix(in srgb, var(--sea) 45%, var(--border)); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.75; }
+.details strong { color: var(--sea); font-size: 12px; }
+.slot.done .card { opacity: .55; } .slot.done .title { text-decoration: line-through; text-decoration-color: var(--faint); }
+.slot.current .card { border-color: var(--coral); box-shadow: 0 0 0 2px color-mix(in srgb, var(--coral) 18%, transparent), var(--shadow); }
+.slot.next .card { border-color: var(--sea); }
+.state { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 99px; color: #fff; font-size: 10px; }
+.state.current { background: var(--coral); } .state.next { background: var(--sea); }
+.stay { margin: 4px 4px 0; padding: 11px 16px; border-radius: 10px; border: 1px dashed var(--border-strong); color: var(--muted); font-size: 13px; }
+.stay b { color: var(--ink); }
+
+/* sections */
+section.extra { margin-top: 44px; }
+section.extra h3 { font-family: var(--font-head); font-size: 20px; font-weight: 800; margin: 0 4px 6px; }
+section.extra .lead { margin: 0 4px 14px; color: var(--muted); font-size: 13.5px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+@media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.panel h4 { font-size: 14px; margin-bottom: 10px; color: var(--ink); }
+.panel p, .panel li { font-size: 13.5px; }
+.panel ul.dots { padding-left: 18px; } .panel ul.dots li { margin: 3px 0; }
+.panel.alert { border-color: color-mix(in srgb, var(--coral) 50%, var(--border)); }
+.panel.alert h4 { color: var(--coral); }
+ul.plain { list-style: none; }
+ul.plain li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+ul.plain li:last-child { border-bottom: 0; }
+.when { flex: none; width: 88px; font-size: 12px; color: var(--muted); font-weight: 800; padding-top: 1px; }
+.deadline { display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 800; }
+.deadline.soon { background: color-mix(in srgb, var(--sand) 16%, var(--surface)); color: var(--sand); }
+.deadline.overdue { background: color-mix(in srgb, var(--coral) 16%, var(--surface)); color: var(--coral); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); }
+.wx { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 600px) { .wx { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+html[data-view="mobile"] .wx { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.wx div { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.wx b { display: block; font-size: 22px; font-weight: 800; color: var(--sea); white-space: nowrap; }
+.wx span { font-size: 12px; color: var(--muted); }
+.food { display: grid; gap: 10px; }
+.food-item { padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13px; }
+.food-item b { font-size: 14px; }
+.food-item .tag { font-size: 11px; color: var(--muted); margin-left: 6px; }
+.pack { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 18px; }
+@media (max-width: 600px) { .pack { grid-template-columns: 1fr; } }
+html[data-view="mobile"] .pack { grid-template-columns: 1fr; }
+.pack-item { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; font-size: 13.5px; cursor: pointer; }
+.pack-item.on span { color: var(--faint); text-decoration: line-through; }
+.budget-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.budget-row small { display: block; color: var(--muted); font-size: 11.5px; }
+.budget-row .amt { font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+.budget-row.total { border-top: 2px solid var(--border-strong); border-bottom: 0; margin-top: 4px; padding-top: 9px; font-weight: 800; }
+.emergency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.emergency-item { padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); font-size: 13px; }
+.emergency-item b { display: block; margin-bottom: 2px; }
+.emergency-item .number { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.emergency-item.ob { border-color: color-mix(in srgb, var(--sea) 50%, var(--border)); }
+.copy-status { color: var(--done); font-size: 12px; align-self: center; }
+footer { margin-top: 44px; color: var(--faint); font-size: 12px; text-align: center; }
+footer a { color: var(--faint); }
+.sources { margin-top: 10px; text-align: left; font-size: 11.5px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="horizon" aria-hidden="true">
+      <svg viewBox="0 0 980 64" preserveAspectRatio="none">
+        <circle cx="760" cy="25" r="13" fill="#fff4dc" opacity=".9"/>
+        <path d="M0 40 Q 60 34 120 40 T 240 40 T 360 40 T 480 40 T 600 40 T 720 40 T 840 40 T 980 40 V64 H0Z" fill="#fff" opacity=".18"/>
+        <path d="M0 50 Q 70 44 140 50 T 280 50 T 420 50 T 560 50 T 700 50 T 840 50 T 980 50 V64 H0Z" fill="#fff" opacity=".22"/>
+        <path d="M150 25 q 6 -5 12 0 q 6 -5 12 0" stroke="#5a5048" stroke-width="1.4" fill="none" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="eyebrow">Okinawa — 셋이 함께하는 첫 여행</div>
+    <h1>오키나와 태교여행 <em>4박 5일</em> 일정표</h1>
+    <div class="trip-meta">
+      <span><b>2027.1.14 목 — 1.18 월</b></span>
+      <span>2인 (임신 중인 아내와)</span>
+      <span>인천 ↔ 나하 왕복 + 렌터카</span>
+      <span>차탄 2박 → 모토부 2박</span>
+    </div>
+    <div class="assume">
+      <b>아직 정해지지 않은 것 (가정으로 작성):</b> 임신 주수는 <b>중기(16~28주)</b>로 가정했습니다. 출발 공항은 인천, 가는 편은 오전(09:20 출발 시간대), 오는 편은 오후(16:45 나하 출발 시간대)로 가정했고 항공·숙소·렌터카는 모두 미예약 상태로 두었습니다. 정해지면 알려주세요.
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="k">기간</div><div class="v">4박 5일 <small>1월 중순 · 비성수기</small></div></div>
+      <div class="stat"><div class="k">1월 날씨</div><div class="v">14.6 ~ 19.5℃ <small>평균 최저 ~ 최고 · 북풍</small></div></div>
+      <div class="stat"><div class="k">이동</div><div class="v">렌터카 <small>하루 운전 2시간 이내 목표</small></div></div>
+      <div class="stat warn"><div class="k">총 예상 (2인, 추정)</div><div class="v" id="totalStat">—<small>예약 전 대략치</small></div></div>
+    </div>
+    <div class="bookings" id="bookings"></div>
+    <div class="global-tools">
+      <div class="view-switch" role="group" aria-label="화면 보기 전환">
+        <button type="button" id="viewPc" aria-pressed="true">PC 화면</button>
+        <button type="button" id="viewMobile" aria-pressed="false">모바일 화면</button>
+      </div>
+      <div class="view-switch" role="group" aria-label="밝기 전환">
+        <button type="button" id="themeLight" aria-pressed="false">밝은 화면</button>
+        <button type="button" id="themeDark" aria-pressed="false">어두운 화면</button>
+      </div>
+    </div>
+    <nav class="jump" aria-label="섹션 바로가기">
+      <a href="#mom">태교 안전</a><a href="#weather">날씨·옷차림</a><a href="#stay">숙소 지역</a><a href="#food">맛집</a><a href="#prep">출발 전 준비</a><a href="#pack">준비물</a><a href="#emergency">비상정보</a>
+    </nav>
+  </header>
+
+  <nav class="days" role="tablist" aria-label="여행 날짜" id="tabs"></nav>
+  <main id="main"></main>
+
+  <section class="extra" id="mom">
+    <h3>태교여행 안전 수칙</h3>
+    <p class="lead">출발 전에 산부인과 담당의에게 여행 일정과 비행 시간을 보여 주고 괜찮다는 확인을 먼저 받으세요.</p>
+    <div class="grid2">
+      <div class="panel">
+        <h4>항공 탑승 규정 (국내 항공사 공통 흐름)</h4>
+        <table>
+          <thead><tr><th>임신 주수</th><th>탑승</th></tr></thead>
+          <tbody>
+            <tr><td>32주 미만</td><td>서류 없이 일반 탑승</td></tr>
+            <tr><td>32~36주 (단태)</td><td>항공사별 서약서 또는 의사 소견서 필요. 소견서는 <b>탑승일 기준 7일 이내</b> 발급분만 인정</td></tr>
+            <tr><td>37주 이상</td><td>탑승 불가</td></tr>
+            <tr><td>다태 33주 이상</td><td>탑승 불가</td></tr>
+          </tbody>
+        </table>
+        <p class="desc" style="margin-top:8px">임신성 고혈압·당뇨·조산 위험이 있으면 주수와 관계없이 소견서와 서약서가 필요할 수 있습니다. 아시아나는 2026.12.17 출발편부터 대한항공 편명으로 운항해 대한항공 기준이 적용됩니다. 티웨이·이스타 등은 예약 전 직접 확인하세요.</p>
+      </div>
+      <div class="panel">
+        <h4>여행자 보험</h4>
+        <ul class="dots">
+          <li>해외여행자보험은 <b>임신·출산 관련 의료비를 원칙적으로 보장하지 않습니다(면책).</b> 임신과 무관한 질병·상해는 보장됩니다.</li>
+          <li>가입할 때 임신 사실을 정확히 고지하고, 조산·임신 합병증 보장 여부를 약관에서 확인하세요. 보험사마다 가입 가능 주수와 특약이 다릅니다.</li>
+          <li>렌터카 사고·휴대품·항공 지연 보장도 함께 보고, 남편도 같이 가입합니다.</li>
+          <li>일본 병원은 외국인에게 진료비를 전액 청구합니다. 영수증·진단서(영문)를 꼭 받아 두세요.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>운전·이동</h4>
+        <ul class="dots">
+          <li>1시간마다 휴게소(미치노에키)에서 쉬고 걷기. 다리 붓기·혈전 예방에 압박스타킹이 도움이 됩니다.</li>
+          <li>안전벨트는 어깨끈을 가슴 사이로, 허리끈은 <b>배 아래 골반</b>에 걸칩니다.</li>
+          <li>렌터카는 면책 보상(CDW)과 영업손실(NOC)까지 포함하는 풀커버로. 일본은 좌측통행입니다.</li>
+          <li>나하 시내·58번 국도는 출퇴근 시간(07:30~09:00, 17:00~19:00)에 막힙니다.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>음식</h4>
+        <ul class="dots">
+          <li>익힌 음식 위주로. 회·초밥·덜 익힌 고기·날달걀·비살균 유제품은 피하는 편이 안전합니다.</li>
+          <li>참치·청새치 같은 대형 어종은 수은 때문에 양을 줄이세요. 아와모리 등 술은 금지.</li>
+          <li>커피는 하루 1~2잔 이내. 오키나와 소바, 타코라이스, 고야찬푸루, 아구 돼지 샤브샤브는 익힌 메뉴라 무난합니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel alert" style="margin-top:16px">
+      <h4>이럴 땐 일정 멈추고 바로 병원</h4>
+      <p>질 출혈, 규칙적인 배 뭉침·복통, 양수가 새는 느낌, 태동이 확실히 줄어듦, 심한 두통·시야 흐림·갑작스러운 부종, 38℃ 이상 발열. 먼저 <b>관광객 의료 상담 0570-050-235 (24시간, 한국어)</b>에 전화하거나, 위급하면 <b>119</b>. 아래 비상정보의 산부인과가 있는 병원으로 갑니다.</p>
+    </div>
+  </section>
+
+  <section class="extra" id="weather">
+    <h3>1월 중순 날씨·옷차림</h3>
+    <div class="panel">
+      <div class="wx">
+        <div><b>19.5℃</b><span>평균 최고</span></div>
+        <div><b>14.6℃</b><span>평균 최저</span></div>
+        <div><b>약 21℃</b><span>바다 수온 (물놀이 불가)</span></div>
+        <div><b>약 18시</b><span>일몰</span></div>
+      </div>
+      <ul class="dots">
+        <li>낮엔 긴팔 한 장, 아침저녁과 바닷가는 북풍이 강해 체감온도가 더 낮습니다. 얇은 긴팔 + 가디건 + 바람막이로 겹쳐 입고, 바람 센 날엔 두꺼운 재킷.</li>
+        <li>12월보다 비가 잦습니다. 접이식 우산과 실내 일정(수족관, 리조트) 대안을 둡니다. 12~3월은 태풍이 거의 없는 시기입니다.</li>
+        <li>벚꽃(히칸자쿠라)은 1월 중순부터 피기 시작합니다. 나고 벚꽃축제는 매년 1월 마지막 주말이라 2027년은 1/30~31로 예상돼 여행 기간보다 늦습니다. 모토부 야에다케는 일찍 핀 벚꽃을 볼 수도 있습니다.</li>
+        <li>1~3월은 고래 관찰 시즌이지만 배가 많이 흔들려 임신 중에는 추천하지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="extra" id="stay">
+    <h3>숙소 지역</h3>
+    <p class="lead">짐을 자주 옮기지 않도록 두 곳에 나눠 2박씩 묵는 안을 기본으로 잡았습니다. 숙소는 아직 미예약으로 가정했습니다.</p>
+    <div class="grid3">
+      <div class="panel"><h4>차탄 (1~2박) · 기본안</h4><p>공항에서 차로 약 40~60분. 아메리칸 빌리지에 식당·카페·편의점이 몰려 있어 걷는 거리가 짧고, 바다 쪽으로 해가 집니다. 가까운 큰 병원: 나카가미 병원(오키나와시, 산부인과·24시간 응급).</p></div>
+      <div class="panel"><h4>모토부·나고 (3~4박) · 기본안</h4><p>츄라우미 수족관·고우리섬·야에다케가 차로 15~30분. 바다 전망 리조트가 많아 오후 휴식에 좋습니다. 공항까지는 약 1시간 30분~1시간 40분(고속도로)이라 마지막 날은 여유 있게 출발합니다.</p></div>
+      <div class="panel"><h4>대안: 온나 4박 한 곳</h4><p>짐 이동이 없는 게 가장 편하다면 중간 지점인 온나 리조트에 4박. 공항 약 1시간, 수족관 약 50분. 대신 북부 일정 날의 왕복 운전이 깁니다.</p></div>
+    </div>
+  </section>
+
+  <section class="extra" id="food">
+    <h3>맛집 후보</h3>
+    <p class="lead">모두 후보이며 예약하지 않았습니다. 영업일·시간은 방문 직전에 구글 지도에서 다시 확인하세요.</p>
+    <div class="food" id="foodList"></div>
+  </section>
+
+  <section class="extra" id="prep">
+    <h3>출발 전 준비</h3>
+    <div class="grid2">
+      <div class="panel"><h4>예약·서류 (마감 기준일)</h4><ul class="plain" id="prepList"></ul></div>
+      <div class="panel"><h4>예산 (2인, 추정)</h4><div id="budgetBox"></div><p class="desc" style="margin-top:8px">예약 전 대략치입니다. 예약이 끝나면 실제 금액으로 바꾸겠습니다.</p></div>
+    </div>
+  </section>
+
+  <section class="extra" id="pack">
+    <h3>준비물 체크리스트</h3>
+    <div class="panel"><div class="pack" id="packList"></div></div>
+  </section>
+
+  <section class="extra" id="emergency">
+    <h3>비상정보 · 현지 제시용</h3>
+    <p class="lead">아래 병원은 오키나와현 외국인 환자 수용 의료기관 목록에서 한국어 통역이 되는 곳 위주로 골랐습니다. 가기 전에 전화로 진료 가능 여부를 확인하세요.</p>
+    <div class="panel">
+      <div class="emergency-grid" id="emergencyGrid"></div>
+      <div class="day-tools" style="margin:12px 0 0">
+        <button class="utility-btn" type="button" id="copyJa">일본어 도움 문장 복사</button>
+        <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+      </div>
+      <p class="desc" id="jaText" style="margin-top:6px">私は妊娠中です（妊娠__週）。韓国からの旅行者です。産婦人科のある病院を教えてください。韓国語の通訳をお願いします。</p>
+    </div>
+  </section>
+
+  <footer>
+    체크 상태는 이 브라우저에만 저장됩니다. 예약번호·카드정보 같은 민감정보는 적지 않습니다.<br>
+    기준일 2026-12-10. 운영시간·요금·규정은 바뀔 수 있으니 출발 전 공식 채널에서 다시 확인하세요.
+    <div class="sources">
+      출처:
+      <a href="https://www.jeju.com/blog/flight-pregnant-infant-wheelchair-guide">항공사 임신부 탑승 규정 정리</a> ·
+      <a href="https://glasswallet.com/calculate/travel-insurance/abroad-guide/">여행자보험 면책 안내</a> ·
+      <a href="https://www.okinawaobaksa.com/info/?p=114">1월 오키나와 날씨</a> ·
+      <a href="https://www.okinawaobaksa.com/info/?p=6917">일본 렌터카 국제운전면허증</a> ·
+      <a href="https://www.okinawaobaksa.com/info/?p=4741">인천-나하 직항 시간대</a> ·
+      <a href="https://churaumi.okinawa/en/guide/hour/">츄라우미 수족관 운영시간</a> ·
+      <a href="https://travel.watch.impress.co.jp/docs/news/2133105.html">슈리성 정전 공개·요금</a> ·
+      <a href="https://visitokinawajapan.com/?p=18945">슈리성 정전 예약 안내</a> ·
+      <a href="https://www.pref.okinawa.jp/site/bunka-sports/kankoshinko/ukeire/iryoutuyakukorusentar.html">오키나와현 다국어 의료 콜센터</a> ·
+      <a href="https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/006/367/251225gaikokujin_ukeire_list.pdf">외국인 환자 수용 의료기관 목록</a> ·
+      <a href="https://zhtw.jal.japantravel.com/okinawa/nago-cherry-blossom-festival/60938">나고 벚꽃축제</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+{
+  "use strict";
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var root = document.documentElement;
+
+  /* view switch */
+  var btnPc = document.getElementById("viewPc"), btnMobile = document.getElementById("viewMobile");
+  function applyView(v) {
+    if (v === "mobile") root.setAttribute("data-view", "mobile"); else root.removeAttribute("data-view");
+    btnPc.setAttribute("aria-pressed", v !== "mobile"); btnMobile.setAttribute("aria-pressed", v === "mobile");
+    store.set("oki-trip-view-v1", v);
+  }
+  applyView(store.get("oki-trip-view-v1", matchMedia("(max-width: 600px)").matches ? "mobile" : "pc"));
+  btnPc.addEventListener("click", function () { applyView("pc"); });
+  btnMobile.addEventListener("click", function () { applyView("mobile"); });
+
+  /* theme */
+  var btnLight = document.getElementById("themeLight"), btnDark = document.getElementById("themeDark");
+  function applyTheme(t) {
+    if (t === "light" || t === "dark") root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    btnLight.setAttribute("aria-pressed", t === "light"); btnDark.setAttribute("aria-pressed", t === "dark");
+    store.set("oki-trip-theme-v1", t);
+  }
+  applyTheme(store.get("oki-trip-theme-v1", "system"));
+  btnLight.addEventListener("click", function () { applyTheme(root.getAttribute("data-theme") === "light" ? "system" : "light"); });
+  btnDark.addEventListener("click", function () { applyTheme(root.getAttribute("data-theme") === "dark" ? "system" : "dark"); });
+
+  function gmap(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+  function link(label, q) { return '<a href="' + gmap(q) + '" target="_blank" rel="noopener">' + label + "</a>"; }
+  function dirUrl(points) {
+    var o = points[0], d = points[points.length - 1], w = points.slice(1, -1);
+    return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + encodeURIComponent(o) + "&destination=" + encodeURIComponent(d) + (w.length ? "&waypoints=" + encodeURIComponent(w.join("|")) : "");
+  }
+
+  var DAYS = [
+    { id: "d1", date: "2027-01-14", tab: "Day 1", tabSub: "1.14 목", title: "입국 · 남부 바다 · 차탄", area: "남부→중부",
+      note: "<b>가정:</b> 인천 09:20 → 나하 11:50 시간대. 첫날은 이동만으로 피곤하니 들르는 곳을 두 곳으로 줄였습니다.",
+      route: ["인천공항", "나하공항", "렌터카 영업소", "세나가지마", "차탄 숙소", "아메리칸 빌리지"],
+      map: ["Naha Airport", "Senagajima Umikaji Terrace", "American Village Chatan"],
+      items: [
+        { id: "to-icn", time: "06:30", title: "집 → 인천공항", desc: "출발 2시간 30분 전 도착 목표. 임신부는 교통약자 우대출구 대상인지와 필요 서류(산모수첩 등)를 공항 안내에서 확인하세요.", badges: [["mom", "우대출국 확인"]] },
+        { id: "flight-out", time: "09:20", title: "인천 출발 → 나하 (약 2시간 30분)", desc: "통로 쪽 좌석을 잡아 1시간마다 일어나 걷기. 물 자주 마시기.", badges: [["todo", "항공 미예약"]],
+          detail: "<strong>오전 출발 직항 시간대</strong><br>대한항공 09:20, 진에어 09:45 출발 시간대가 오전편입니다. 티웨이 11:00, 이스타 11:30, 제주항공 13:15, 아시아나 14:45 출발도 있습니다. 32주 이상이면 서약서·소견서를 챙깁니다." },
+        { id: "arrive", time: "11:50", title: "나하공항 도착 · 입국", desc: "Visit Japan Web QR로 입국·세관 심사." },
+        { id: "rentacar", time: "12:40", title: "렌터카 픽업", desc: "공항 셔틀로 영업소 이동. 대기 포함 30분~1시간 걸릴 수 있습니다. 국제운전면허증 + 한국 면허증 원본 + 여권.", badges: [["todo", "렌터카 미예약"]] },
+        { id: "senaga", time: "13:30", title: "세나가지마 우미카지테라스 · 늦은 점심", desc: "공항에서 차로 약 15분. 바다를 내려다보는 하얀 상점가. " + link("구글 지도", "Senagajima Umikaji Terrace"),
+          detail: "<strong>임신부 팁</strong><br>언덕을 따라 계단식으로 상점이 이어집니다. 아래쪽 주차장에 세우고 위층까지 무리해서 오르지 마세요. 비행기 이착륙이 바로 보이는 자리가 많습니다." },
+        { id: "chatan-in", time: "15:30", title: "차탄 숙소 체크인 · 휴식", desc: "공항 쪽에서 약 40분. 낮잠 한 번.", badges: [["todo", "숙소 미예약"]] },
+        { id: "sunset", time: "17:30", title: "아메리칸 빌리지 · 선셋비치 일몰", desc: "1월 일몰은 18시 무렵. 바닷바람이 차니 겉옷 필수. " + link("구글 지도", "American Village Chatan") },
+        { id: "dinner1", time: "18:30", title: "저녁 — 아메리칸 빌리지", desc: "후보: " + link("Transit Café", "Transit Cafe Chatan") + "(바다 전망), " + link("하마야 소바", "浜屋そば 北谷") + "(오키나와 소바, 영업시간 확인)." }
+      ], stay: "차탄 1박차 (미예약 · 가정)" },
+    { id: "d2", date: "2027-01-15", tab: "Day 2", tabSub: "1.15 금", title: "슈리성 정전 · 나하 반나절", area: "나하",
+      note: "슈리성 정전은 <b>2026.11.23 재공개</b>됐고 30분 단위 사전예약제입니다. 오전 늦게 시작하고 오후는 숙소에서 쉽니다.",
+      route: ["차탄 숙소", "슈리성 공원", "아시비우나", "(국제거리)", "차탄 숙소"],
+      map: ["Chatan", "Shurijo Castle Park", "Ryukyu Sabo Ashibiuna", "Chatan"],
+      items: [
+        { id: "breakfast2", time: "09:00", title: "느긋한 조식" },
+        { id: "to-shuri", time: "10:00", title: "슈리성으로 이동 (약 40분)", desc: "금요일 오전 58번 국도 정체 감안." },
+        { id: "shurijo", time: "10:45", title: "슈리성 정전 관람 (예약 시간)", desc: "대인 1,000엔. 정전 내부는 날짜·시간 지정 예약, 그 외 구역은 예약 없이 입장. " + link("구글 지도", "Shurijo Castle Park"), badges: [["todo", "정전 관람 예약"], ["mom", "돌계단·경사 많음"]],
+          detail: "<strong>예약</strong><br>공식 홈페이지에서 방문일 2개월 전부터 예약이 열려 지금 예약할 수 있습니다. 남은 자리가 있으면 당일 입장 15분 전까지 고후쿠몬 매표소에서도 살 수 있습니다.<br><strong>임신부 팁</strong><br>성으로 오르는 길이 언덕과 돌계단입니다. 가까운 주차장(슈리성 공원 주차장)을 쓰고, 중간 휴게소에서 쉬어 가세요. 운영시간은 공식 사이트에서 확인합니다." },
+        { id: "lunch2", time: "12:30", title: "점심 — 류큐사보 아시비우나", desc: "슈리성 근처 옛 가옥 정원에서 먹는 류큐 요리. " + link("구글 지도", "Ryukyu Sabo Ashibiuna") },
+        { id: "kokusai", time: "14:00", title: "(선택) 국제거리 짧게", desc: "컨디션이 좋으면 1시간만. 피곤하면 바로 숙소로. " + link("구글 지도", "Kokusai Street Naha") },
+        { id: "rest2", time: "15:30", title: "숙소 휴식" },
+        { id: "dinner2", time: "18:30", title: "저녁 — 차탄·우라소에", desc: "후보: " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던으로 주문), 디저트는 " + link("블루씰 마키미나토 본점", "Blue Seal Makiminato") + "." }
+      ], stay: "차탄 2박차" },
+    { id: "d3", date: "2027-01-16", tab: "Day 3", tabSub: "1.16 토", title: "북부로 · 츄라우미 수족관", area: "북부",
+      note: "차탄 → 모토부 약 1시간 30분(오키나와 자동차도, 허가 IC). 중간 휴게소에서 한 번 쉽니다. 토요일이라 수족관은 오후가 비교적 덜 붐빕니다.",
+      route: ["차탄 숙소", "미치노에키 교다", "키시모토 식당", "츄라우미 수족관", "비세 후쿠기 가로수길", "모토부 숙소"],
+      map: ["Chatan", "Michi-no-Eki Kyoda", "Kishimoto Shokudo Motobu", "Okinawa Churaumi Aquarium", "Bise Fukugi Tree Road", "Motobu"],
+      items: [
+        { id: "checkout3", time: "09:30", title: "체크아웃 · 북부로 출발" },
+        { id: "kyoda", time: "10:30", title: "미치노에키 교다 휴게", desc: "고속도로 끝 허가 IC 바로 앞 휴게소. 화장실·간식. " + link("구글 지도", "Michi-no-Eki Kyoda") },
+        { id: "kishimoto", time: "11:30", title: "점심 — 키시모토 식당 (모토부 본점)", desc: "100년 넘은 오키나와 소바 노포. 줄이 있으면 남편이 줄 서고 아내는 차에서 쉬기. " + link("구글 지도", "Kishimoto Shokudo Motobu") },
+        { id: "churaumi", time: "13:00", title: "츄라우미 수족관", desc: "1월 08:30~18:30, 최종입장 17:30, 휴관일 없음. 쿠로시오 대수조 앞 의자에서 쉬어 가기. " + link("구글 지도", "Okinawa Churaumi Aquarium"), badges: [["mom", "실내·의자 많음"], ["money", "요금 공식 확인"]],
+          detail: "<strong>관람 포인트</strong><br>고래상어와 만타가 있는 쿠로시오 대수조가 중심입니다. 수조 옆 카페 '오션 블루'에서 앉아서 볼 수 있습니다. 돌고래 쇼(오키짱 극장)는 야외 관람석이라 바람막이를 챙기세요.<br><strong>표</strong><br>요금은 공식 사이트에서 확인하고, 온라인·편의점 사전 구매 할인이 있는지 봅니다." },
+        { id: "bise", time: "15:45", title: "비세 후쿠기 가로수길 산책 (30분)", desc: "평탄한 나무 터널 길. 짧게 걷고 돌아옵니다. " + link("구글 지도", "Bise Fukugi Tree Road") },
+        { id: "motobu-in", time: "16:30", title: "모토부·나고 리조트 체크인 · 휴식", badges: [["todo", "숙소 미예약"]] },
+        { id: "dinner3", time: "18:30", title: "저녁 — 리조트 또는 나고", desc: "아구 돼지 샤브샤브처럼 익힌 메뉴 추천. 피곤하면 리조트 안에서." }
+      ], stay: "모토부·나고 1박차 (미예약 · 가정)" },
+    { id: "d4", date: "2027-01-17", tab: "Day 4", tabSub: "1.17 일", title: "고우리섬 · 벚꽃 · 리조트 휴식", area: "북부",
+      note: "이번 여행에서 가장 느린 날. 오전에 짧게 드라이브하고 오후는 통째로 쉽니다.",
+      route: ["모토부 숙소", "야에다케 벚꽃길", "고우리 대교", "고우리섬", "모토부 숙소"],
+      map: ["Motobu", "Yaedake Sakura Road", "Kouri Bridge", "Kouri Island", "Motobu"],
+      items: [
+        { id: "breakfast4", time: "09:30", title: "느긋한 조식" },
+        { id: "yaedake", time: "10:30", title: "야에다케 벚꽃길 드라이브", desc: "차로 오르는 산길 양옆 벚꽃. 1월 중순은 개화 초입이라 꽃이 적을 수 있습니다. 걷지 않고 차창으로 봐도 충분. " + link("구글 지도", "Yaedake Sakura no Mori Park") },
+        { id: "kouri", time: "11:30", title: "고우리 대교 · 고우리섬", desc: "에메랄드빛 바다를 가로지르는 2km 다리. 하트록(티누하마)은 모래길이 있어 컨디션 보고 짧게. " + link("구글 지도", "Kouri Island") },
+        { id: "lunch4", time: "12:30", title: "점심 — 고우리섬", desc: "후보: " + link("Kouri Shrimp", "Kouri Shrimp") + "(익힌 새우 요리). 또는 모토부 언덕의 " + link("카진호우 피자", "Cafe Kajinhou Motobu") + "(영업시간 확인)." },
+        { id: "rest4", time: "14:00", title: "리조트 휴식", desc: "임신부가 받을 수 있는 스파·마사지인지 예약 전에 꼭 물어보세요. 수영장은 수온·실내 여부 확인." },
+        { id: "sunset4", time: "17:30", title: "리조트 해변 일몰 산책" },
+        { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", desc: "조금 특별한 저녁을 리조트 레스토랑에서. 미리 예약." }
+      ], stay: "모토부·나고 2박차" },
+    { id: "d5", date: "2027-01-18", tab: "Day 5", tabSub: "1.18 월", title: "만좌모 → 공항 → 귀국", area: "중부→나하",
+      note: "<b>가정:</b> 나하 16:45 → 인천 19:05 시간대(오후편). 렌터카는 출발 2시간 30분 전까지 반납합니다.",
+      route: ["모토부 숙소", "만좌모", "온나노에키", "렌터카 반납", "나하공항", "인천공항"],
+      map: ["Motobu", "Cape Manzamo", "Onna no Eki", "Naha Airport"],
+      items: [
+        { id: "checkout5", time: "09:00", title: "조식 · 체크아웃" },
+        { id: "manzamo", time: "10:00", title: "만좌모", desc: "코끼리 코 모양 절벽. 주차장에서 평지로 10분 산책. " + link("구글 지도", "Cape Manzamo") },
+        { id: "onna-eki", time: "11:00", title: "온나노에키 · 가벼운 점심", desc: "휴게소 시장. 간식·기념품. " + link("구글 지도", "Onna no Eki Nakayukui Market") },
+        { id: "to-airport", time: "12:00", title: "공항 방향 이동 (약 1시간 10분)", desc: "주유 후 반납(가득 반납 조건 확인)." },
+        { id: "return-car", time: "14:00", title: "렌터카 반납 → 셔틀로 공항", badges: [["mom", "여유 있게"]] },
+        { id: "checkin5", time: "14:30", title: "나하공항 출국 수속", desc: "공항 안 " + link("포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport") + "에서 간식." },
+        { id: "flight-back", time: "16:45", title: "나하 출발 → 인천 19:05", badges: [["todo", "항공 미예약"]] }
+      ], stay: "귀국" }
+  ];
+
+  var FOOD = [
+    ["키시모토 식당", "Kishimoto Shokudo Motobu", "모토부 · Day 3", "100년 넘은 오키나와 소바 노포. 장작불로 끓인 국물."],
+    ["류큐사보 아시비우나", "Ryukyu Sabo Ashibiuna", "슈리 · Day 2", "옛 류큐 가옥 정원을 보며 먹는 정식."],
+    ["Transit Café", "Transit Cafe Chatan", "차탄 · Day 1", "선셋 비치 쪽 바다 전망 카페 레스토랑."],
+    ["하마야 소바", "浜屋そば 北谷", "차탄 · Day 1~2", "현지인이 많이 가는 소바집. 짧은 영업시간 확인."],
+    ["얏빠리 스테이크", "やっぱりステーキ 北谷", "차탄·나하 · Day 2", "오키나와식 스테이크 체인. 굽기는 웰던으로."],
+    ["Kouri Shrimp", "Kouri Shrimp", "고우리섬 · Day 4", "갈릭 새우 플레이트. 익힌 요리라 무난."],
+    ["카진호우", "Cafe Kajinhou Motobu", "모토부 · Day 4", "언덕 위 바다 전망 피자 카페. 영업일 확인."],
+    ["킹 타코스", "King Tacos Kin", "킨·여러 지점", "타코라이스 원조로 알려진 집. 이동 중 대안."],
+    ["블루씰 마키미나토 본점", "Blue Seal Makiminato", "우라소에 · Day 2", "오키나와 아이스크림. 자색고구마·염화 맛."],
+    ["포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 · Day 5", "스팸 달걀 주먹밥. 공항 지점에서 마지막 간식."]
+  ];
+
+  var PREP = [
+    ["지금", "산부인과 담당의 상담: 여행 가능 여부, 1월 중순 주수, 영문 소견서 필요 여부", "2026-12-20"],
+    ["지금", "항공권 예약 (통로석) + 그 항공사의 임신부 규정 확인", "2026-12-20"],
+    ["지금", "숙소 예약 (차탄 2박 + 모토부·나고 2박, 무료 취소 조건)", "2026-12-20"],
+    ["지금", "렌터카 예약 (풀커버 CDW+NOC, 나하공항 픽업·반납)", "2026-12-20"],
+    ["지금", "슈리성 정전 관람 예약 (1/15 오전 슬롯)", "2026-12-20"],
+    ["출발 1주 전", "운전자 국제운전면허증 발급 (제네바 양식, 면허증 뒷면 영문은 인정 안 됨)", "2027-01-07"],
+    ["출발 전", "여행자 보험 가입 (2인, 임신 사실 고지, 보장 범위 확인)", "2027-01-10"],
+    ["출발 전", "Visit Japan Web 등록 (입국·세관 QR)", "2027-01-12"],
+    ["출발 전", "일본 eSIM 또는 로밍", "2027-01-12"],
+    ["32주 이상일 때", "항공사 서약서 + 탑승 7일 이내 발급 소견서", ""],
+    ["출발 전", "산모수첩·최근 검사 결과 사본, 혈액형·예정일 메모(영문)", "2027-01-12"]
+  ];
+
+  var BUDGET = [
+    ["항공 (왕복 2인)", 700000, "1월 비수기 직항 기준 대략치"],
+    ["숙소 4박", 1200000, "차탄 2박 + 모토부 리조트 2박"],
+    ["렌터카 5일 (풀커버)", 350000, ""],
+    ["주유·고속도로", 80000, ""],
+    ["식비", 700000, "2인 5일"],
+    ["입장료", 80000, "츄라우미, 슈리성 정전 등"],
+    ["여행자 보험", 60000, "2인"],
+    ["eSIM·국제운전면허", 40000, ""],
+    ["예비비", 300000, "병원·택시 등"]
+  ];
+
+  var PACK = [
+    "여권 (유효기간 확인)", "국제운전면허증 + 한국 면허증 원본", "산모수첩·검사 결과 사본", "영문 소견서 (필요 시)",
+    "복용 중인 영양제·처방약", "압박스타킹", "임산부 복대·허리 쿠션 (차량용)", "목베개",
+    "바람막이·가디건·얇은 패딩", "편한 운동화 (샌들 X)", "접이식 우산", "선크림·립밤",
+    "물병·간단한 간식", "멀미약 대신 생강 사탕 등 (약은 의사 확인)", "마스크·손소독제", "엔화 현금 + 해외결제 카드",
+    "110V 돼지코 어댑터", "보조배터리", "보험 증서·긴급연락처 메모", "임산부 배지"
+  ];
+
+  var EMERGENCY = [
+    { t: "구급차·화재", n: "119", note: "「妊娠中です」(임신 중입니다)라고 먼저 말하기" },
+    { t: "경찰", n: "110", note: "사고·분실" },
+    { t: "관광객 의료 상담 (한국어)", n: "0570-050-235", note: "24시간 · 증상 상담 후 외국어 가능 병원 안내" },
+    { t: "외교부 영사콜센터", n: "+82-2-3210-0404", note: "24시간 · 오키나와는 주후쿠오카 총영사관 관할" },
+    { t: "나카가미 병원 (오키나와시)", n: "098-939-1300", note: "산부인과 · 24시간 응급 · 한국어 통역 · 차탄에서 가까움", ob: 1 },
+    { t: "나하 시립병원 (나하)", n: "098-884-5111", note: "산부인과 · 24시간 응급 · 한국어 태블릿 통역", ob: 1 },
+    { t: "남부의료센터·어린이의료센터 (하에바루)", n: "098-888-0123", note: "산과 · 구명구급센터 · 한국어 · 고위험 산과", ob: 1 },
+    { t: "류큐대학병원 (니시하라)", n: "098-894-1301", note: "산과부인과 · 24시간 응급 · 한국어 통역", ob: 1 },
+    { t: "북부지역 의료센터 (나고)", n: "0980-54-1111", note: "모토부·나고 숙박 중 가장 가까운 응급 · 산부인과 여부 전화 확인" }
+  ];
+
+  /* render */
+  var checks = {};
+  try { checks = JSON.parse(store.get("oki-trip-checks-v1", "{}")) || {}; } catch (e) { checks = {}; }
+  function save() { store.set("oki-trip-checks-v1", JSON.stringify(checks)); }
+  var won = function (n) { return "₩" + n.toLocaleString("ko-KR"); };
+  function badge(b) { return '<span class="badge ' + b[0] + '">' + b[1] + "</span>"; }
+
+  function nowTokyo() {
+    var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { date: p.year + "-" + p.month + "-" + p.day, min: (+p.hour) * 60 + (+p.minute) };
+  }
+  function stateOf(day) {
+    var n = nowTokyo(), cur = -1, nxt = -1;
+    if (n.date !== day.date) return { cur: -1, nxt: -1 };
+    day.items.forEach(function (it, i) { var t = it.time.split(":"); var m = (+t[0]) * 60 + (+t[1]); if (m <= n.min) cur = i; else if (nxt < 0) nxt = i; });
+    return { cur: cur, nxt: nxt };
+  }
+
+  var tabsEl = document.getElementById("tabs"), main = document.getElementById("main");
+  function renderTabs(active) {
+    tabsEl.innerHTML = DAYS.map(function (d) {
+      var done = d.items.filter(function (it) { return checks[d.id + "-" + it.id]; }).length;
+      return '<button class="tab" role="tab" type="button" data-id="' + d.id + '" aria-selected="' + (d.id === active) + '"><span class="d">' + d.tab + " · " + d.tabSub + '</span><span class="t">' + d.area + '</span><span class="prog">' + done + "/" + d.items.length + " 완료</span></button>";
+    }).join("");
+  }
+  function showDay(id) {
+    var d = DAYS.filter(function (x) { return x.id === id; })[0] || DAYS[0];
+    store.set("oki-trip-day-v1", d.id);
+    renderTabs(d.id);
+    var st = stateOf(d);
+    var h = '<div class="day-head"><span class="area-tag">' + d.area + "</span><h2>" + d.title + '</h2><span class="sub">' + d.tab + " · " + d.tabSub + "</span></div>";
+    h += '<div class="day-note">' + d.note + "</div>";
+    h += '<div class="route"><span class="r-label">동선</span>' + d.route.map(function (p) { return '<span class="r-point">' + p + "</span>"; }).join('<span class="r-arrow">→</span>') + "</div>";
+    h += '<div class="day-tools"><a class="place-link" href="' + dirUrl(d.map) + '" target="_blank" rel="noopener">구글 지도로 운전 경로 열기</a><button class="utility-btn" type="button" data-all="1">상세 모두 펼치기</button><button class="utility-btn" type="button" data-all="0">모두 접기</button></div>';
+    h += '<ol class="tl">';
+    d.items.forEach(function (it, i) {
+      var key = d.id + "-" + it.id, on = !!checks[key];
+      var cls = (on ? " done" : "") + (i === st.cur ? " current" : i === st.nxt ? " next" : "");
+      var tag = i === st.cur ? '<span class="state current">현재</span>' : i === st.nxt ? '<span class="state next">다음</span>' : "";
+      h += '<li class="slot' + cls + '"><div class="time">' + it.time + '</div><div class="card"><div class="act"><button class="check" type="button" role="checkbox" aria-checked="' + on + '" aria-label="' + it.title + ' 완료" data-key="' + key + '"></button><div class="body"><div class="title">' + it.title + tag + "</div>";
+      if (it.desc) h += '<div class="desc">' + it.desc + "</div>";
+      if (it.badges) h += '<div class="badges">' + it.badges.map(badge).join("") + "</div>";
+      if (it.detail) h += '<button class="detail-toggle" type="button" aria-expanded="false">자세히</button><div class="details" hidden>' + it.detail + "</div>";
+      h += "</div></div></div></li>";
+    });
+    h += "</ol>";
+    h += '<div class="stay">숙박 · <b>' + d.stay + "</b></div>";
+    main.innerHTML = h;
+  }
+  tabsEl.addEventListener("click", function (e) { var b = e.target.closest(".tab"); if (b) showDay(b.getAttribute("data-id")); });
+  tabsEl.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    var ids = DAYS.map(function (d) { return d.id; }), i = ids.indexOf(store.get("oki-trip-day-v1", "d1"));
+    i = (i + (e.key === "ArrowRight" ? 1 : -1) + ids.length) % ids.length; showDay(ids[i]);
+    var t = tabsEl.querySelector('[data-id="' + ids[i] + '"]'); if (t) t.focus();
+  });
+  main.addEventListener("click", function (e) {
+    var c = e.target.closest(".check");
+    if (c) { var k = c.getAttribute("data-key"); checks[k] = !checks[k]; if (!checks[k]) delete checks[k]; save(); showDay(store.get("oki-trip-day-v1", "d1")); var again = main.querySelector('[data-key="' + k + '"]'); if (again) again.focus(); return; }
+    var t = e.target.closest(".detail-toggle");
+    if (t) { var open = t.getAttribute("aria-expanded") !== "true"; t.setAttribute("aria-expanded", open); t.nextElementSibling.hidden = !open; return; }
+    var a = e.target.closest("[data-all]");
+    if (a) { var all = a.getAttribute("data-all") === "1"; main.querySelectorAll(".detail-toggle").forEach(function (b) { b.setAttribute("aria-expanded", all); b.nextElementSibling.hidden = !all; }); }
+  });
+
+  /* start day: today's trip day if travelling, else last viewed */
+  var todayT = nowTokyo().date, startDay = store.get("oki-trip-day-v1", "d1");
+  DAYS.forEach(function (d) { if (d.date === todayT) startDay = d.id; });
+  showDay(startDay);
+
+  /* bookings chips */
+  document.getElementById("bookings").innerHTML = [
+    ["todo", "항공 미예약"], ["todo", "숙소 미예약"], ["todo", "렌터카 미예약"], ["todo", "슈리성 정전 예약 전"], ["todo", "여행자 보험 미가입"], ["hold", "국제운전면허 발급 예정"], ["hold", "담당의 상담 예정"]
+  ].map(function (c) { return '<span class="chip"><span class="dot ' + c[0] + '"></span>' + c[1] + "</span>"; }).join("");
+
+  /* food */
+  document.getElementById("foodList").innerHTML = FOOD.map(function (f) {
+    return '<div class="food-item"><b>' + link(f[0], f[1]) + '</b><span class="tag">' + f[2] + "</span><div class=\"desc\">" + f[3] + "</div></div>";
+  }).join("");
+
+  /* prep with deadlines (local date) */
+  var t0 = new Date(); var today = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+  function dl(s) {
+    if (!s) return "";
+    var p = s.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]), diff = Math.round((d - today) / 86400000);
+    var cls = diff < 0 ? "overdue" : diff <= 10 ? "soon" : "";
+    var txt = diff < 0 ? "기한 지남" : diff === 0 ? "오늘까지" : "D-" + diff;
+    return '<span class="deadline ' + cls + '">' + (+p[1]) + "/" + (+p[2]) + " · " + txt + "</span>";
+  }
+  document.getElementById("prepList").innerHTML = PREP.map(function (p, i) {
+    var k = "prep-" + i, on = !!checks[k];
+    return '<li><button class="check" type="button" role="checkbox" aria-checked="' + on + '" aria-label="' + p[1] + '" data-k="' + k + '"></button><span class="when">' + p[0] + "</span><span>" + p[1] + "<br>" + dl(p[2]) + "</span></li>";
+  }).join("");
+  document.getElementById("prepList").addEventListener("click", function (e) {
+    var c = e.target.closest(".check"); if (!c) return; var k = c.getAttribute("data-k");
+    checks[k] = !checks[k]; if (!checks[k]) delete checks[k]; save(); c.setAttribute("aria-checked", !!checks[k]);
+  });
+
+  /* budget */
+  var total = BUDGET.reduce(function (s, b) { return s + b[1]; }, 0);
+  document.getElementById("budgetBox").innerHTML = BUDGET.map(function (b) {
+    return '<div class="budget-row"><span>' + b[0] + (b[2] ? "<small>" + b[2] + "</small>" : "") + '</span><span class="amt">' + won(b[1]) + "</span></div>";
+  }).join("") + '<div class="budget-row total"><span>합계 (추정)</span><span class="amt">' + won(total) + "</span></div>";
+  document.getElementById("totalStat").innerHTML = won(total) + "<small>예약 전 대략치</small>";
+
+  /* packing */
+  var packEl = document.getElementById("packList");
+  function renderPack() {
+    packEl.innerHTML = PACK.map(function (p, i) {
+      var k = "pack-" + i, on = !!checks[k];
+      return '<button type="button" class="pack-item' + (on ? " on" : "") + '" data-k="' + k + '" style="border:0;background:none;font:inherit;color:inherit;text-align:left"><span class="check" role="checkbox" aria-checked="' + on + '" aria-hidden="true"></span><span>' + p + "</span></button>";
+    }).join("");
+  }
+  renderPack();
+  packEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".pack-item"); if (!b) return; var k = b.getAttribute("data-k");
+    checks[k] = !checks[k]; if (!checks[k]) delete checks[k]; save(); renderPack();
+    var again = packEl.querySelector('[data-k="' + k + '"]'); if (again) again.focus();
+  });
+
+  /* emergency */
+  document.getElementById("emergencyGrid").innerHTML = EMERGENCY.map(function (x) {
+    return '<div class="emergency-item' + (x.ob ? " ob" : "") + '"><b>' + x.t + '</b><a class="number" href="tel:' + x.n.replace(/[^+\d]/g, "") + '">' + x.n + "</a><div>" + x.note + "</div></div>";
+  }).join("");
+  document.getElementById("copyJa").addEventListener("click", function () {
+    var txt = document.getElementById("jaText").textContent, s = document.getElementById("copyStatus");
+    try { navigator.clipboard.writeText(txt).then(function () { s.textContent = "복사했습니다"; }, function () { s.textContent = "복사가 막혀 있어요. 문장을 길게 눌러 복사하세요"; }); }
+    catch (e) { s.textContent = "복사가 막혀 있어요. 문장을 길게 눌러 복사하세요"; }
+    setTimeout(function () { s.textContent = ""; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
