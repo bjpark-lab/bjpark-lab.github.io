@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>연준과 워시의 매파본능이 나왔다 (feat 점도표와 중립금리) · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 피드메이커4기(경제)</p>
+      <h1>연준과 워시의 매파본능이 나왔다 (feat 점도표와 중립금리)</h1>
+      <p class="date">2026.12.10 06:45</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTBfMTkg/MDAxNzk2ODQ3MzEwMDY0.a8QooWeJ4ZyYtufcosqBZl9l4LjhDXd6tu1cOyHACIYg.Hp7CGGSkcHEhWM6r8GLk7PDUcJJdhkoho8tqzoFvX1Ug.PNG/image.png?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">원문 추출 요약 · Gemini 설정 필요 또는 요청 실패</p>
+        <p class="summary-paragraph">연준 FOMC회의 결과와 케빈 워시 기자회견 내용을 정리해 봅니다.</p><p class="summary-paragraph">점도표는 연준위원들이 적절하다고 생각하는 미래 기준금리를 점으로 표시한 것임.</p><p class="summary-paragraph">18개의 점 중에서 9개가 내년 두 번의 금리 인상에, 8개가 세 번의 금리 인상에 몰려 있었음.</p><p class="summary-paragraph">올해 경제성장률 전망을 2.3%에서 2.9%로 크게 올렸고, 내년 경제성장률 전망도 소폭 올림.</p><p class="summary-paragraph">석유 등 일부 품목의 가격이 올라서 물가상승률이 높은 것이 아니라, 물가 상승 압력이 경제 전반에 퍼져 있다는 의미임.</p><p class="summary-paragraph">중립금리가 올라간 점도 중요함.</p><p class="summary-paragraph">2019년부터 2023년 말까지 연준이 제시한 중립금리는 2.5% 수준이었음.</p><p class="summary-paragraph">브레이크를 꽤 세게 밟고 있다고 생각했는데, 생각했던 것만큼 세게 밟고 있지 않았을 수 있다는 것임.</p><p class="summary-paragraph">워시의 기자회견에서도 눈에 띄는 말들이 나왔음.</p><p class="summary-paragraph">기준금리가 낮을 때는 예금이나 채권에 돈을 넣어도 이자를 얼마 받지 못하기 때문에, 돈이 주식이나 가상자산 등으로 이동하기 쉬움.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">연준 FOMC회의 결과와 케빈 워시 기자회견 내용을 정리해 봅니다. 연준은 기준금리를 만장일치로 0.25%p 올렸음. 이건 예상대로임. 이번에 핵심은 점도표와 중립금리였음.</p><p class="summary-paragraph">점도표는 연준위원들이 적절하다고 생각하는 미래 기준금리를 점으로 표시한 것임. 금리 결정에는 12명이 투표하지만, 이번 점도표에는 워시를 제외한 18명의 연준 인사가 참여함. 9월 점도표만 하더라도 내년 금리를 한 번 더 올리거나, 현 수준에서 동결하는 내용이었음. 이번 점도표는 많이 달라짐.</p><p class="summary-paragraph">18개의 점 중에서 9개가 내년 두 번의 금리 인상에, 8개가 세 번의 금리 인상에 몰려 있었음. 그런데 점 하나는 뭐지 내년에 금리를 세번 올리면, 미국 기준금리 상단은 5%에 도달하게 됨. 한분기만에 매파 쪽으로 크게 이동한 것임. 연준은 미국 경제가 생각했던 것보다 더 잘 돌아가고 있다고 보고 있음.</p><p class="summary-paragraph">올해 경제성장률 전망을 2.3%에서 2.9%로 크게 올렸고, 내년 경제성장률 전망도 소폭 올림. 이번 연준 성명서에는 미국의 소비가 견조하고, 생산성 증가세가 강하며, 자본투자가 활발하다는 내용이 들어감. 연준은 경제는 잘 돌아가니 문제가 없고, 물가가 높다는 것만을 문제로 보고있음. 워시는 기자회견에서 PCE 물가지수를 구성하는 개별 항목 중 52%가 연간 3% 이상의 상승률을 보이고 있다고 언급함.</p><p class="summary-paragraph">석유 등 일부 품목의 가격이 올라서 물가상승률이 높은 것이 아니라, 물가 상승 압력이 경제 전반에 퍼져 있다는 의미임. 연준은 9월에 예상했던 것보다 내년 금리를 0.5%p 더 높게 전망하면서도, 내년 물가상승률 전망을 오히려 올렸음. 금리를 더 올려도 2029년이 되어서야 물가가 목표치인 2%로 돌아올 것으로 보고 있는 것임. 금리를 올리는것이 물가안정에 생각보다 먹히지 않고 있다고 보는 느낌임.</p><p class="summary-paragraph">중립금리가 올라간 점도 중요함. 중립금리는 경제를 부양하지도 않고, 억누르지도 않는 금리 수준을 말함. 자동차에 비유하면 가속페달도 밟지 않고 브레이크도 밟지 않은 중립상태로 보면 됨. 기준금리가 중립금리보다 낮으면 경제를 부양하는 효과가 생기고, 중립금리보다 높으면 경제를 억제하는 효과가 생김.</p><p class="summary-paragraph">2019년부터 2023년 말까지 연준이 제시한 중립금리는 2.5% 수준이었음. 이 숫자가 조금씩 올라가기 시작하더니, 올해 9월에는 3.2%가 되었고 이번에는 3.4%까지 올라감. 연준위원들이 생각하는 장기 중립금리가 3.2%에서 3.4%로 올라갔다는 것은 의미가 있음. 기준금리가 생각만큼 경제를 강하게 억누르고 있지 않을 수 있다는 것임.</p><p class="summary-paragraph">브레이크를 꽤 세게 밟고 있다고 생각했는데, 생각했던 것만큼 세게 밟고 있지 않았을 수 있다는 것임. 현재 기준금리의 중간값은 4.125%임. 중립금리를 3.2%로 보면 기준금리와 0.925%p 차이가 나지만, 3.4%로 보면 0.725%p밖에 차이가 나지 않음. 중립금리가 높아졌다는 것은 나중에 금리를 내리더라도 과거만큼 내리지 않을 수 있다는 말임.</p><p class="summary-paragraph">워시의 기자회견에서도 눈에 띄는 말들이 나왔음. 워시는 미국 경제성장이 강하고, 물가가 너무 높다는 인식을 유지하고 있었음. 고용시장이 다소 약해지고 있지만, 미국 경제가 금리 인상을 감당하기 어려울 정도로 나쁜 상태는 아니라고 보는 것임. 워시는 긴축을 하면 투자자들이 위험한 투자를 줄일 것으로 보고있음.</p><p class="summary-paragraph">기준금리가 낮을 때는 예금이나 채권에 돈을 넣어도 이자를 얼마 받지 못하기 때문에, 돈이 주식이나 가상자산 등으로 이동하기 쉬움. 안전한 자산에서도 높은 이자를 받을 수 있게 되면, 굳이 위험을 감수하면서 투자할 필요성이 줄어들게 됨. 주가가 떨어지면 연준이 금리를 내려서 구해줄 것이라고 기대하는 투자자들에게는 썩 반가운 이야기가 아님.</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTBfODQg/MDAxNzk2ODUyMDUyMzUw.yuyl2nRTgOW0treHTHtXiAGDFpfuDT_MploegqKZWTwg.XX2XpZ-ufSXal4ScfZ-W2cf8e1ROT2bq7e1lrMeZH3Eg.JPEG/9jlmlbxr.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTBfMjM4/MDAxNzk2ODQ4NDI5OTY2.WJ6wcRqxFM4lofCM6WuljMbEfQxJaTlP7dJg_j4q4uEg.Isl-lAOb5N-CFXyXs8U-AlwEGvhgEK6RzDP9RuwXqBIg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTBfNDIg/MDAxNzk2ODUwMDMzODM4.el1UroxGeNwOD7ximvMXgPsvOzmtOfYCps08qT0eGpMg.1SNx-tXC2kTnrj-Tyw60u8lMAiVM5EFMs0wqwyqfyRgg.JPEG/6872353.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTBfMjAg/MDAxNzk2ODUyMjc1Mzc5.I3vJfjid_C0RB-u8A8_sv4RSYXcrVnjkDtZGcaO_hV0g.YJ1qGsk_qOBxgZQuEVItrrgH65Hjjr1vqF6HuP7sRaQg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTBfMjk3/MDAxNzk2ODUxMzMyNzA0.emViC8LRn1fPNPWsZLbR_M1mHwdNBAO0fDj4vjgkvKUg.QS768NBTR6sLyDQMjBrDcjYdMtoSO9cekREz-V2X5Zwg.JPEG/nucg6yug.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTBfMTQz/MDAxNzk2ODUxODQ3Njg3.7PMLXb_-cS7vgRjw-dSc8lcuB-0GvWwG2sNsvS7BMQsg.rVslh44Ke2a8WtBHAi8e0fEj282VX_BVroDLCIBRXGQg.JPEG/v4efnotk.jpg?type=w800" alt="원문 이미지"></figure></section>
+    <section class="final-comment" aria-labelledby="comment-title"><p class="summary-label">AUTHOR COMMENT</p><h2 id="comment-title">한줄 코멘트</h2><p>한줄 코멘트. 한국 기준금리는 현재 3.25%이고, 미국 기준금리는 이번 인상으로 4.00~4.25%가 되었음. 한미 금리차가 1.00%p로 벌어지게 됨. 한국은행이 내년초 미국의 금리인상을 따라갈 수 없다면 한미 금리차는 더 벌어질것임. 돈은 금리가 높은곳으로 이동하는 성향이 있어서, 원화보다 달러를 보유하려는 움직임을 만들수 있음. 연준과 워시의 매파본능이 이번에 나온것 같음.</p></section>
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224510675510" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
