@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>데이터센터 공사가 멈췄다. (feat 엔비디아, 앤트로픽, 엔스케일) · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 경제/주식/국제정세/사회</p>
+      <h1>데이터센터 공사가 멈췄다. (feat 엔비디아, 앤트로픽, 엔스케일)</h1>
+      <p class="date">2026.12.11 07:24</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fblogthumb.pstatic.net%2FMjAyNjEyMTBfOTcg%2FMDAxNzk2ODg1NzQwNDk2.oRUUtS8BhfB0MCxKSvq62Oo9yvFDDQQidVgAn5edWTkg.BnDrc47dp5fOHRxLxsVFlh7_x1m96hVfBYi7VtQ1xM0g.PNG%2Fimage.png%3Ftype%3Dw2%22&amp;type=ff500_300" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">엔비디아의 최근 3분기 10-Q 보고서에 따르면, 데이터센터 파트너사들이 자금 조달 지연이나 계획 변경을 겪고 있다는 위험 요인이 구체적으로 명시되었습니다. 과거에는 건설 지연 가능성을 막연하게 언급했으나, 이번에는 파트너사들이 부지 및 전력 확보나 공사 일정 준수에 이미 어려움을 겪고 있다고 상태가 구체화되었습니다.
+
+이러한 상황은 엔스케일(Nscale) 사례를 통해 실질적으로 확인되었습니다. 엔스케일은 앤트로픽과 대규모 공급 계약을 체결했음에도 불구하고, 데이터센터 건설을 위한 자금 부족으로 미국 웨스트버지니아주 모나크 컴퓨트 캠퍼스 공사를 일시 중단했습니다. 엔스케일은 엔비디아의 투자와 반도체 공급에 의존하며 신용보증 협상을 진행 중이었으나, 협상이 지연되면서 자금난을 겪게 되었습니다.
+
+특히 엔비디아는 해당 데이터센터의 투자자이자 반도체 공급사이기에, 파트너사의 위기가 엔비디아의 수익 구조와도 직결되는 상황입니다. 엔비디아는 현재 젠슨 황 CEO와 관련된 내부 조사 및 미 의회 대응 등에 집중하느라 파트너사의 자금 문제에 충분히 대응하지 못하는 모습을 보였습니다. 전문가들은 엔비디아의 보증 협상 지연만으로도 데이터센터 건설이 중단될 수 있는 현재의 구조적 위험성을 지적하고 있습니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">이렇게 빨리 A/S글을 올릴지 몰랐네요. 엔비디아 10-Q 보고서의 숨겨진 내용 : 네이버 블로그 45~한줄코멘트에 언급된 내용이 구체적으로 확인되는게 있어서 A/S합니다. 기억나시면, 아래 45~한줄코멘트는 스킵하시면 됩니다.</p><p class="summary-paragraph">이번 분기보고서의 위험요인(Risk Factors) 부분에 눈여겨볼 내용이 있음. 저번 분기보고서에서는 데이터센터 건설 지연이 잠재된 리스크라고 막연하게 밝혔음. 이번에는 네오클라우드 파트너들이 자금 조달에 지연이나 변경을 경험했다고 밝혔음. ※Our neocloud partners have experienced , and may continue to experience, delays or changes in planned capital raising</p><p class="summary-paragraph">파트너들이 부지와 전력을 확보하거나 데이터센터를 예정된 일정에 맞춰 완공하는 데 어려움을 겪었다고도 밝힘. 자금 조달이 더욱 어려워지고, 데이터센터 건설이 추가로 지연될 수 있다는 내용도 포함되어 있음. 특정 데이터센터의 착공이나 준공 일정이 얼마나 늦어졌는지를 공개한 것은 아님. &#x27; 생길 수 있다 &#x27;에서 &#x27; 이미 겪었다 &#x27;로 문장이 바뀐 것임.</p><p class="summary-paragraph">엔비디아는 이번 보고서에서 투자기업들이 AI에 집중되어 있어 본업과 투자자산이 같은 위험에 동시에 노출될 수 있다고 밝혔음. 위험관리에서는 여러 위험이 서로 독립적으로 발생하느냐, 같은 이유로 동시에 발생하느냐를 중요하게 봄. 각각의 계약에는 안전장치가 있지만, 전체적으로 보면 AI 산업의 성장이라는 하나의 변수에 전체가 연결되어 있는 상황임. 한 줄 코멘트. 엔비디아의 3분기 보고서에서 젠슨 황과 관련된 내용이 부각되고 있지만, 데이터센터와 관련된 내용이 더 눈에 들어옴. 엔비디아가 반도체만 파는 게 아니라, 고객이 망하면 손실을 같이 떠안는 구조로 들어가고 있음.</p><p class="summary-paragraph">-------------------------------------------------------------------------------------------------------------------------- 위 사건이 블룸버그 기사로 확인되었음. 네오클라우드 업체인 엔스케일(Nscale)이 미국 웨스트버지니아주에서 건설 중인 데이터센터의 공사를 일시 중단한다고 발표함. 모나크 컴퓨트 캠퍼스(Monarch Compute Campus)라는 이름의 데이터센터임.</p><p class="summary-paragraph">엔스케일은 엔비디아의 AI 반도체를 대량으로 구입해서 데이터센터를 만들고, AI 연산능력을 필요한 기업들에게 빌려주는 회사임. 엔스케일은 앤트로픽과 6년간 446억달러 규모의 AI 연산능력 공급 계약을 체결함. 이 데이터센터에 들어갈 반도체는 엔비디아의 차세대 AI 시스템인 베라 루빈 NVL72임. 엔스케일이 공사를 일시 중단한 이유는 돈이 부족했기 때문임.</p><p class="summary-paragraph">엔스케일이 앤트로픽과 맺은 계약에는 조건이 붙어있음. 데이터센터를 완공하고, 약속한 일정에 맞춰 AI 연산능력을 제공해야 앤트로픽으로부터 계약대금을 받을 수 있는 것임. 준공을 시킬 책임이 엔스케일에게 있는 것임. 엔스케일의 2026년 1~9월 추정 매출액은 3억750만달러이고, 순손실은 16억 9천만달러임.</p><p class="summary-paragraph">300억달러 이상이 필요한 데이터센터를 벌어들인 돈으로 건설할 수 있는 상황이 아닌 것임. 엔스케일은 앤트로픽이라는 고객을 확보했으니, 금융회사들로부터 돈을 빌려서 데이터센터를 건설하려고 했음. 금융회사 입장에서는 고민이 생김. 데이터센터가 완공되면 앤트로픽으로부터 돈을 받을 수 있지만, 완공되지 않거나 일정을 맞추지 못하면 문제가 생기기 때문임.</p><p class="summary-paragraph">엔비디아가 등장함. 엔비디아는 엔스케일에 10억달러를 투자한 투자자이면서, 엔스케일이 건설하는 데이터센터에 AI 반도체를 공급하는 회사임. (엔스케일을 방문한 젠슨 황, 엔스케일 홈페이지) 엔스케일은 데이터센터를 건설하기 위해 브리지론(Bridge Loan)을 조달하려고 했음.</p><p class="summary-paragraph">브리지론은 본격적인 장기 자금 조달이 완료되기 전에 필요한 돈을 임시로 빌리는 것임. 아파트를 건설하는 시행사가 본 PF를 일으키기 전에 브리지론을 받아 사업을 진행하는 것과 비슷한 개념임. 엔스케일은 엔비디아의 신용보증을 받는 협상을 진행하고 있었음. 엔비디아는 엔스케일에 지분투자를 한 상황이고, 엔스케일의 데이터센터에 차세대 AI 반도체가 대량으로 납품하는 상황이었음.</p><p class="summary-paragraph">엔비디아와의 보증 협상이 예상보다 길어지면서 엔스케일의 자금 사정이 어려워지기 시작함. 이런 상황에서 젠슨 황이 CEO와 이사직에서 물러났고, 엔비디아 CFO인 콜레트 크레스가 임시 CEO를 맡았음. 콜레트 크레스가 임시 CEO로서 진행한 11월 17일 실적발표 컨퍼런스콜에 눈여겨볼 내용이 있었음. 데이터센터 사업자가 필요 자금을 조달하고, 엔비디아의 제품을 설치하는 등 조건이 충족되어야 약정이 효력을 갖는다고 설명함.</p><p class="summary-paragraph">자금을 조달하지 못하면 일부 약정이 줄어들거나 없어질 수 있다는 내용도 있었음. 젠슨 황과 다르게 엔비디아의 임시 CEO를 맡은 최고 재무책임자(CFO) 크레스의 발언은 느낌이 달랐음. 기존 정책을 변경한 것이 아니라 조건을 명확하게 설명한 것이라고 말했지만, 금융회사들의 신경을 건드리게 됨. 젠슨 황이 복귀했지만, 엔비디아는 젠슨 황과 관련된 내부조사와 미국의회의 조사 대응등에 집중하고 있는 상황임.</p><p class="summary-paragraph">블룸버그는 엔스케일의 보증 협상이 길어지고 있다는 소식을 전하면서, 엔비디아가 젠슨 황 문제 대응에 집중하는 상황을 언급함. The world&#x27;s largest chipmaker, which is also an investor in Nscale, has been focused on containing scandals surrounding Chief Executive Officer Jensen Huang in recent weeks. 엔스케일에 신경쓸 여력이 없다는 말임. 엔스케일이 데이터센터 공사 중단을 발표한 12월 9일은 엔비디아가 지연됐던 3분기 보고서(10-Q)를 제출한 날이기도 함.</p><p class="summary-paragraph">엔스케일은 2027년 1분기에 자금 조달이 마무리될 것이라고 발표함. 자금 조달이 마무리되면 데이터센터 공사를 재개하겠다는 입장임. 엔비디아가 그때까지 과거와 같은 분위기로 돌아갈 수 있을지가 관건이 될 것같음. 한 줄 코멘트. 대형 고객과 장기계약을 체결하고도 데이터센터를 건설할 돈을 확보하지 못했다는 점이 중요함. 엔비디아의 보증 협상이 길어지는 것만으로도 데이터센터 공사가 멈출 수 있는 구조가 만들어지고 있는 것 같음. 일론 머스크도 어제 저녁 엔스케일건에 대한 의견을 묻는 질문에 다음과 같이 답함. &quot; 나이아가라 폭포 수준의 광고 현금흐름을 가진 메타조차 빚을 내는 데 어려움을 겪는다면, 투자등급도 아니고 다른 큰 수입원도 없는 회사들에게는 희망이 거의 없다 .</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://postfiles.pstatic.net/MjAyNjEyMTBfMjc4/MDAxNzk2ODg1ODE3MTA0.d2rzobZWZGtY2Fzd_CQ6lLhKmB7z_1YmaSWqfLy3I1Mg.pJwkkHn88ejxJm9MrUh81ow9VAYIxosOlrZOSCS-fzAg.PNG/image.png?type=w966" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfOSAg/MDAxNzk2OTE5OTcxNDky.ZXHEX-K3hB0lFB64TvtVsjGc6VkZyqQ0xR6bjlI3oL8g.pb2f_9-j8lukqn7kf2adGOu1GE_PGQ2aOJRQWTeGijIg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfMTM2/MDAxNzk2OTIyNTg2OTk0.M1FTb88Cz11hBSCpp32A0WYzkpB0-kyFu1XJxmSZ4QQg.J5rVj7R9OZfAOp6yt13sr0ejYeqatEV26XPs119WoCwg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfNzAg/MDAxNzk2OTIyNjIyNzAy.5n313-_WKFxFrN8ORVcUdGpT4rvVBMuQH2vPFWzC_DEg.Rj8aZY60yVSgWSr0iac7pKWwQ_y-w1JCpgNVd_Xr7J8g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfOTMg/MDAxNzk2OTIyNjgzNjQw.f22A9Zli3VkKtHe195okWLYw1EviB1Ap085kxfwCzwsg.1hCh6aQAAEj0UCwAsE7H6hpz7mf4WIR2VGX8p3RZ1_wg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfMTE1/MDAxNzk2OTIzODI5NDIw.OQVb_k24KOARzAbnkaqxc_Bv553BrENF-YiOObZjorEg.5UHYWN0jzNZg_wgRtwLmd0QZ10kQCDaxwG3EzQ7nM7Ag.JPEG/m18obmdq.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfMTg1/MDAxNzk2OTIyODIxNTQ0.JG0RE9-dKg6Sm774MS_MIF8sVVxa-P0p6I7Gv2yHTacg.nerH81mR6vssTksb0wURxz4a_Jw_0JJkc0rd0s1JK8Yg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfNjgg/MDAxNzk2OTIyNzYxNzAz.tAVXYl-5eFu5q1UR25SxtNHa4bkUmtD1uVozh4jfPdAg.Qdh_QV3ObXxNv1jA6SIafB8oLsLrJzy2YCHG9ZPqupog.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTFfODIg/MDAxNzk2OTQxMzQ1ODc4.SZh9Zd_Gsttk3s9oos70WYe1hdKVZZJzciP6uTzxkncg.rpRX88YgcZ2OhYz6VIXy9gDnnC8euM5w_RMj67jUiHkg.PNG/image.png?type=w800" alt="원문 이미지"></figure></section>
+    
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224511886788" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
