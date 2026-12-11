@@ -90,6 +90,18 @@ h1 em { font-style: normal; color: var(--sea); }
 .jump a { font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); color: var(--ink); background: var(--surface); }
 .jump a:hover { border-color: var(--sea); color: var(--sea); }
 
+/* page-turn view: one section group per screen */
+.pg-off { display: none !important; }
+nav.pager { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 10px; margin: 0 0 4px; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+nav.pager::-webkit-scrollbar { display: none; }
+.pg { flex: none; min-height: 38px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer; }
+.pg[aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pager-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+.pager-foot button { min-height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; }
+.pager-foot button:disabled { opacity: .35; cursor: default; }
+.pager-foot .where { min-width: 104px; text-align: center; font-size: 13px; color: var(--muted); }
+.pager-foot .where b { display: block; color: var(--ink); font-size: 14px; }
+body { padding-bottom: 76px; }
 /* day tabs */
 nav.days { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; margin: 18px 0 6px; border-bottom: 1px solid var(--border); scrollbar-width: none; }
 nav.days::-webkit-scrollbar { display: none; }
@@ -223,6 +235,7 @@ footer a { color: var(--faint); }
 </head>
 <body>
 <div class="wrap">
+  <nav class="pager" id="pager" aria-label="페이지 넘기기"></nav>
   <header>
     <div class="horizon" aria-hidden="true">
       <svg viewBox="0 0 980 64" preserveAspectRatio="none">
@@ -261,7 +274,7 @@ footer a { color: var(--faint); }
       </div>
     </div>
     <nav class="jump" aria-label="섹션 바로가기">
-      <a href="#options">예약 후보</a><a href="#shopping">육아용품</a><a href="#mom">태교 안전</a><a href="#weather">날씨·옷차림</a><a href="#stay">숙소 지역</a><a href="#food">맛집</a><a href="#prep">출발 전 준비</a><a href="#pack">준비물</a><a href="#emergency">비상정보</a>
+      <a href="#options">항공 후보</a><a href="#hotels">숙소·예약 선택</a><a href="#shopping">육아용품</a><a href="#mom">태교 안전</a><a href="#weather">날씨·옷차림</a><a href="#stay">숙소 지역</a><a href="#food">맛집</a><a href="#prep">출발 전 준비</a><a href="#pack">준비물</a><a href="#emergency">비상정보</a>
     </nav>
   </header>
 
@@ -317,6 +330,11 @@ footer a { color: var(--faint); }
     <p class="desc" style="margin-top:8px">같은 비행기가 출처마다 가격이 다릅니다. 예: 티웨이 왕복은 아고다 1,120,758원, 스카이스캐너 1,107,400원. 예약 전에 한 번 더 확인하세요.</p>
   </div>
 
+</section>
+
+<section class="extra" id="hotels">
+  <h3>숙소 후보 · 예약 선택 (미확정)</h3>
+  <p class="lead">숙소 옵션별 호텔 후보입니다. 아래 '예약 후보 선택'에서 고르면 예산이 바로 다시 계산됩니다.</p>
   <div class="grid2" style="margin-top:16px">
     <div class="panel">
       <h4>숙소 후보 — 차탄 2박 (1/14~16, 2인 1실)</h4>
@@ -485,6 +503,7 @@ footer a { color: var(--faint); }
     </div>
   </section>
 
+  <div class="pager-foot" id="pagerFoot"><button type="button" id="pgPrev">← 이전</button><span class="where" id="pgWhere"></span><button type="button" id="pgNext">다음 →</button></div>
   <footer>
     체크 상태는 이 브라우저에만 저장됩니다. 예약번호·카드정보 같은 민감정보는 적지 않습니다.<br>
     기준일 2026-12-10 · 여행 계획 및 예약 계산기 보완. 운영시간·요금·규정은 바뀔 수 있으니 출발 전 공식 채널에서 다시 확인하세요.
@@ -1159,6 +1178,46 @@ footer a { color: var(--faint); }
     setTimeout(function () { s.textContent = ""; }, 2500);
   });
 }
+
+/* page-turn navigation: tabs, prev/next, swipe; sections stay in the DOM so every feature keeps working */
+(function () {
+  var PAGES = [["개요", ["header"]], ["일정", ["#planTabs", "#planDesc", "#tabs", "#main"]], ["항공·공항버스", ["#options"]], ["숙소·예약 선택", ["#hotels"]], ["육아용품", ["#shopping"]], ["태교 안전", ["#mom"]], ["날씨·숙소 지역", ["#weather", "#stay"]], ["맛집", ["#food"]], ["준비·예산", ["#prep", "#pack"]], ["비상정보", ["#emergency"]]];
+  var els = PAGES.map(function (p) { return p[1].map(function (q) { return document.querySelector(q); }).filter(Boolean); });
+  var pager = document.getElementById("pager"), prev = document.getElementById("pgPrev"), next = document.getElementById("pgNext"), where = document.getElementById("pgWhere");
+  var cur = 0;
+  try { cur = Math.max(0, Math.min(PAGES.length - 1, parseInt(localStorage.getItem("oki-trip-page-v1") || "0", 10) || 0)); } catch (e) {}
+  pager.innerHTML = PAGES.map(function (p, i) { return '<button class="pg" type="button" data-pg="' + i + '">' + p[0] + "</button>"; }).join("");
+  function pageOf(el) { for (var i = 0; i < els.length; i++) for (var j = 0; j < els[i].length; j++) if (els[i][j] === el || els[i][j].contains(el)) return i; return -1; }
+  function go(i, target) {
+    cur = Math.max(0, Math.min(PAGES.length - 1, i));
+    els.forEach(function (list, k) { list.forEach(function (el) { el.classList.toggle("pg-off", k !== cur); }); });
+    Array.prototype.forEach.call(pager.children, function (b, k) { if (k === cur) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    var b = pager.children[cur]; if (b && pager.scrollTo) pager.scrollTo({ left: b.offsetLeft - pager.clientWidth / 2 + b.clientWidth / 2, behavior: "smooth" });
+    prev.disabled = cur === 0; next.disabled = cur === PAGES.length - 1;
+    where.innerHTML = "<b>" + PAGES[cur][0] + "</b>" + (cur + 1) + " / " + PAGES.length;
+    try { localStorage.setItem("oki-trip-page-v1", String(cur)); } catch (e) {}
+    if (target) target.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+  }
+  pager.addEventListener("click", function (e) { var b = e.target.closest(".pg"); if (b) go(+b.getAttribute("data-pg")); });
+  prev.addEventListener("click", function () { go(cur - 1); });
+  next.addEventListener("click", function () { go(cur + 1); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
+    var t = document.getElementById(a.getAttribute("href").slice(1)), i = t ? pageOf(t) : -1;
+    if (i < 0) return; e.preventDefault(); go(i, i === cur && t === els[i][0] ? null : t);
+  });
+  var sx = 0, sy = 0, st = 0, ok = false;
+  document.addEventListener("touchstart", function (e) {
+    var t = e.target; ok = e.touches.length === 1 && !t.closest("input,select,textarea,iframe,.scroll,nav.days,nav.pager,nav.plans,.route-map,.route");
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+  }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!ok) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2 && Date.now() - st < 700) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  var h = location.hash && document.getElementById(location.hash.slice(1)), hi = h ? pageOf(h) : -1;
+  go(hi >= 0 ? hi : cur, hi >= 0 ? h : null);
+})();
 </script>
 </body>
 </html>
