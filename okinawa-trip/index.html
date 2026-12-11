@@ -104,6 +104,16 @@ nav.pager::-webkit-scrollbar { display: none; }
 body { padding-bottom: 76px; }
 .resv { margin-top: 5px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 .resv .badge { margin-right: 4px; }
+.trip-route { margin: 12px 0 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 10px 14px; }
+.trip-route summary { cursor: pointer; font-weight: 800; font-size: 14.5px; padding: 4px 0; }
+.trip-route summary small { font-weight: 600; color: var(--muted); margin-left: 6px; }
+.tr-days { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; gap: 6px; }
+.tr-days li { font-size: 13.5px; line-height: 1.55; padding-left: 18px; position: relative; }
+.tr-days .dot { position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%; }
+.tr-days small { color: var(--muted); margin-left: 4px; white-space: nowrap; }
+.trip-map { height: 340px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #dfe9ee; }
+@media (max-width: 600px) { .trip-map { height: 280px; } }
+.trip-map .leaflet-tooltip { font-family: var(--font-body); font-size: 12px; }
 /* day tabs */
 nav.days { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; margin: 18px 0 6px; border-bottom: 1px solid var(--border); scrollbar-width: none; }
 nav.days::-webkit-scrollbar { display: none; }
@@ -234,6 +244,8 @@ footer a { color: var(--faint); }
 .sources { margin-top: 10px; text-align: left; font-size: 11.5px; line-height: 1.8; }
 .plan-field[hidden]{display:none}.plan-field{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;margin-top:10px;min-width:0}.plan-field select,.plan-field input{width:100%;min-width:0;box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);border-radius:8px;padding:9px;font:inherit}.plan-field select:focus,.plan-field input:focus{outline:2px solid var(--sea)}
 </style>
+<link rel="stylesheet" href="lib/leaflet.css">
+<script src="lib/leaflet.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -282,6 +294,7 @@ footer a { color: var(--faint); }
 
   <nav class="plans" role="tablist" aria-label="숙소 지역 옵션" id="planTabs"></nav>
   <p class="plan-desc" id="planDesc"></p>
+  <div id="tripRoute"></div>
   <nav class="days" role="tablist" aria-label="여행 날짜" id="tabs"></nav>
   <main id="main"></main>
 
@@ -1085,6 +1098,52 @@ footer a { color: var(--faint); }
   /* start day: today's trip day if travelling, else last viewed */
   var todayT = nowTokyo().date, startDay = store.get("oki-trip-day-v1", "d1");
   DAYS.forEach(function (d) { if (d.date === todayT) startDay = d.id; });
+
+  /* whole-trip route per lodging option: day-coloured straight lines on one map (approximate, not road paths) */
+  var DAY_COLORS = ["#e4572e", "#e0a100", "#2a9d5c", "#2e7fd6", "#8e44ad"];
+  var DRIVE_MIN = { A: [50, 90, 120, 90, 105], B: [65, 140, 135, 140, 90], C: [50, 50, 105, 105, 35], D: [50, 90, 165, 140, 75] };
+  var COORD = {
+    "Naha Airport": [26.2060, 127.6466], "American Village Chatan": [26.3155, 127.7570], "Shurijo Castle Park": [26.2170, 127.7195],
+    "Shuri Sabo Misato Udun": [26.2195, 127.7150], "Kokusai Street Naha": [26.2153, 127.6890], "Akachan Honpo Urasoe Parco City": [26.2600, 127.7040],
+    "Michi-no-Eki Kyoda": [26.5880, 127.9750], "Kishimoto Shokudo Motobu": [26.6560, 127.8970], "Okinawa Churaumi Aquarium": [26.6943, 127.8779],
+    "Bise Fukugi Tree Road": [26.7040, 127.8800], "Yaedake Sakura no Mori Park": [26.6350, 127.9300], "Kouri Bridge": [26.6910, 128.0140],
+    "Kouri Shrimp": [26.7020, 128.0170], "Cape Manzamo": [26.5050, 127.8500], "Onna no Eki Nakayukui Market": [26.4970, 127.8540],
+    "Senagajima Umikaji Terrace": [26.1760, 127.6420], "Minatogawa Stateside Town": [26.2640, 127.7270], "Araha Beach Chatan": [26.3030, 127.7540],
+    "Blue Seal Makiminato": [26.2650, 127.7240], "Okinawa Soba EIBUN Naha": [26.2140, 127.6930], "Tsuboya Yachimun Street": [26.2125, 127.6920],
+    "Okinawa Outlet Mall Ashibinaa": [26.1690, 127.6620], "Sunset Beach Chatan": [26.3170, 127.7540]
+  };
+  CH_Q.forEach(function (q) { COORD[q] = [26.3165, 127.7555]; });
+  MO_Q.forEach(function (q) { COORD[q] = [26.6950, 127.8810]; }); COORD["Hilton Okinawa Sesoko Resort"] = [26.6440, 127.8650];
+  ON_Q.forEach(function (q) { COORD[q] = [26.4900, 127.8450]; }); COORD["BEB5 Okinawa Seragaki"] = [26.5020, 127.8710];
+  NA_Q.forEach(function (q) { COORD[q] = [26.2165, 127.6850]; });
+  var SKIP_ROUTE = ["집", "포스코더샵·롯데캐슬", "8837 공항버스", "인천공항"];
+  var tripMap = null, tripLayer = null, tripBounds = null;
+  function hmText(m) { return (m >= 60 ? Math.floor(m / 60) + "시간 " : "") + (m % 60 ? (m % 60) + "분" : "").trim(); }
+  function renderTripRoute() {
+    var days = PLANS[curPlan], dm = DRIVE_MIN[curPlan], total = dm.reduce(function (a, b) { return a + b; }, 0);
+    var box = document.getElementById("tripRoute"), wasOpen = box.querySelector("details") ? box.querySelector("details").open : true;
+    box.innerHTML = '<details class="trip-route"' + (wasOpen ? " open" : "") + '><summary>옵션 ' + curPlan + ' 4박 5일 전체 동선<small>' + PLAN_META[curPlan].sub + ' · 운전 합계 약 ' + hmText(total) + '</small></summary><ol class="tr-days">' +
+      days.map(function (d, i) { return '<li><span class="dot" style="background:' + DAY_COLORS[i] + '"></span><b>' + d.tab + " · " + d.tabSub + "</b> " + d.route.filter(function (r) { return SKIP_ROUTE.indexOf(r) < 0; }).join(" → ") + "<small>운전 약 " + hmText(dm[i]) + "</small></li>"; }).join("") +
+      '</ol><div class="trip-map" id="tripMap" role="img" aria-label="옵션 ' + curPlan + ' 5일 동선 지도"></div><p class="desc" style="margin-top:6px">날짜별 색으로 장소를 직선으로 이은 대략적인 동선입니다(실제 도로 경로 아님). 운전 시간은 교통 상황 없이 잡은 추정치입니다. 지도 © OpenStreetMap 기여자</p></details>';
+    box.querySelector("details").addEventListener("toggle", function () { setTimeout(window.refreshTripMap, 30); });
+    if (typeof L === "undefined") { document.getElementById("tripMap").outerHTML = '<p class="desc">지도 라이브러리를 불러오지 못했습니다. 위 날짜별 동선을 참고하세요.</p>'; tripMap = null; return; }
+    if (tripMap) { tripMap.remove(); tripMap = null; }
+    tripMap = L.map("tripMap", { scrollWheelZoom: false, tap: true });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(tripMap);
+    tripLayer = L.layerGroup().addTo(tripMap); var all = [];
+    days.forEach(function (d, i) {
+      var pts = (d.map || []).map(function (p) { var c = COORD[p[1]]; return c ? { c: c, n: p[0] } : null; }).filter(Boolean);
+      if (!pts.length) return;
+      L.polyline(pts.map(function (p) { return p.c; }), { color: DAY_COLORS[i], weight: 4, opacity: .85, dashArray: i === 4 ? "6 6" : null }).addTo(tripLayer);
+      pts.forEach(function (p) { all.push(p.c); L.circleMarker(p.c, { radius: 5, color: "#fff", weight: 1.5, fillColor: DAY_COLORS[i], fillOpacity: 1 }).bindTooltip(d.tab + " · " + p.n).addTo(tripLayer); });
+    });
+    tripBounds = all.length ? L.latLngBounds(all) : null;
+    window.refreshTripMap();
+  }
+  window.refreshTripMap = function () {
+    if (!tripMap) return; var el = document.getElementById("tripMap"); if (!el || !el.offsetParent) return;
+    tripMap.invalidateSize(); if (tripBounds) tripMap.fitBounds(tripBounds, { padding: [18, 18] });
+  };
   var planTabsEl = document.getElementById("planTabs");
   function renderPlans() {
     planTabsEl.innerHTML = '<span class="lbl">숙소 옵션</span>' + PLAN_KEYS.map(function (k) { return '<button class="ptab" role="tab" type="button" data-plan="' + k + '" aria-selected="' + (k === curPlan) + '"><b>' + k + '</b>' + PLAN_META[k].sub + "</button>"; }).join("");
@@ -1162,7 +1221,7 @@ footer a { color: var(--faint); }
     document.getElementById("totalStat").innerHTML=won(total)+"<small>선택 연동 · 추정</small>";
     document.getElementById("flightNote").textContent="지금 선택한 항공 후보는 "+f[0].replace(/ \(추천\)/,"")+"("+f[6]+")이고, 가는 편 "+f[2]+" → "+f[3]+", 오는 편 "+f[4]+" → "+f[5]+"입니다. "+(minutes(f[4])<780?"오전 귀국은 마지막 숙소에서 아침 일찍 출발해야 해서 오후 귀국편을 권합니다.":"귀국일은 마지막 숙소에서 공항으로 이동하는 날이라 오후편을 우선합니다.");
     document.getElementById("pickSummary").textContent="항공 + 숙소 "+won(fixed)+" / 전체 "+won(total)+" · "+(total>5000000?"예산 상한 초과":total<3000000?"예산 하한 미만":"목표 300~500만원 범위")+" · "+(minutes(f[4])<780?"오전 귀국: 마지막 숙소 출발이 이릅니다. 오후편 권장.":"오후 귀국: 공항 이동 여유 확보.")+" · 숙소 옵션 "+curPlan+" ("+PLAN_META[curPlan].sub+") 기준";
-    renderPlans();
+    renderPlans(); renderTripRoute();
     showDay(store.get("oki-trip-day-v1","d1"));
   }
   refreshPlan();
@@ -1202,7 +1261,7 @@ footer a { color: var(--faint); }
 
 /* page-turn navigation: tabs, prev/next, swipe; sections stay in the DOM so every feature keeps working */
 (function () {
-  var PAGES = [["개요", ["header"]], ["일정", ["#planTabs", "#planDesc", "#tabs", "#main"]], ["항공·공항버스", ["#options"]], ["숙소·예약 선택", ["#hotels"]], ["육아용품", ["#shopping"]], ["태교 안전", ["#mom"]], ["날씨·숙소 지역", ["#weather", "#stay"]], ["맛집", ["#food"]], ["준비·예산", ["#prep", "#pack"]], ["비상정보", ["#emergency"]]];
+  var PAGES = [["개요", ["header"]], ["일정", ["#planTabs", "#planDesc", "#tripRoute", "#tabs", "#main"]], ["항공·공항버스", ["#options"]], ["숙소·예약 선택", ["#hotels"]], ["육아용품", ["#shopping"]], ["태교 안전", ["#mom"]], ["날씨·숙소 지역", ["#weather", "#stay"]], ["맛집", ["#food"]], ["준비·예산", ["#prep", "#pack"]], ["비상정보", ["#emergency"]]];
   var els = PAGES.map(function (p) { return p[1].map(function (q) { return document.querySelector(q); }).filter(Boolean); });
   var pager = document.getElementById("pager"), prev = document.getElementById("pgPrev"), next = document.getElementById("pgNext"), where = document.getElementById("pgWhere");
   var cur = 0;
@@ -1218,6 +1277,7 @@ footer a { color: var(--faint); }
     where.innerHTML = "<b>" + PAGES[cur][0] + "</b>" + (cur + 1) + " / " + PAGES.length;
     try { localStorage.setItem("oki-trip-page-v1", String(cur)); } catch (e) {}
     if (target) target.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+    if (window.refreshTripMap) setTimeout(window.refreshTripMap, 30);
   }
   pager.addEventListener("click", function (e) { var b = e.target.closest(".pg"); if (b) go(+b.getAttribute("data-pg")); });
   prev.addEventListener("click", function () { go(cur - 1); });
