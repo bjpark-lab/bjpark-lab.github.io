@@ -167,6 +167,9 @@ ul.plain li:last-child { border-bottom: 0; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { font-size: 12px; color: var(--muted); }
+td.links { font-size: 12px; } td.links a { white-space: nowrap; }
+@media (max-width: 600px) { .fltable thead { display: none; } .fltable tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); } .fltable td { display: block; border: 0; padding: 2px 0; } .fltable td[data-l]::before { content: attr(data-l) " · "; color: var(--muted); font-size: 11.5px; } }
+html[data-view="mobile"] .fltable thead { display: none; } html[data-view="mobile"] .fltable tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); } html[data-view="mobile"] .fltable td { display: block; border: 0; padding: 2px 0; } html[data-view="mobile"] .fltable td[data-l]::before { content: attr(data-l) " · "; color: var(--muted); font-size: 11.5px; }
 .wx { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 12px; }
 @media (max-width: 600px) { .wx { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 html[data-view="mobile"] .wx { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -252,7 +255,7 @@ footer a { color: var(--faint); }
 
 <section class="extra" id="options">
   <h3>검토 중인 옵션 (미확정)</h3>
-  <p class="lead">아직 확정된 것은 없습니다. 아래는 2026-12-10에 아고다·구글 항공·스카이스캐너에서 확인한 후보들이고, 가격은 2인 이코노미 왕복 기준이며 변동될 수 있습니다. 수하물 포함 여부는 스카이스캐너에서 확인되지 않았습니다.</p>
+  <p class="lead">아직 확정된 것은 없습니다. 아래는 2026-12-10에 아고다·구글 항공·스카이스캐너에서 확인한 후보들이고(12-11 실시간 재확인은 못 함, 각 줄의 링크로 지금 가격 확인), 가격은 2인 이코노미 왕복 기준이며 변동될 수 있습니다. 수하물 포함 여부는 스카이스캐너에서 확인되지 않았습니다.</p>
 
   <div class="grid2">
     <div class="panel">
@@ -279,15 +282,15 @@ footer a { color: var(--faint); }
 
   <div class="panel" style="margin-top:16px">
     <h4>항공 후보 (가는 편 1/14 · 오는 편 1/18 · 2인 이코노미)</h4>
-    <table>
-      <thead><tr><th>후보</th><th>가는 편</th><th>오는 편</th><th>가격</th><th>비고</th></tr></thead>
+    <table class="fltable">
+      <thead><tr><th>후보</th><th>가는 편</th><th>오는 편</th><th>가격</th><th>비고</th><th>검색·예약</th></tr></thead>
       <tbody>
-        <tr><td><b>티웨이 왕복</b></td><td>TW281 11:50 → 14:25 직항</td><td>TW280 11:35 → 13:55 직항</td><td>1인당 553,700원 (2인 총 1,107,400원 · 스카이스캐너)</td><td>정오 출발 중 가장 무난한 안. 같은 항공사 왕복. 동탄 8시 30분 출발.</td></tr>
-        <tr><td><b>이스타항공 + 티웨이</b></td><td>ZE631 11:25 → 14:00 직항</td><td>TW280 11:35 → 13:55 직항</td><td>1인당 534,640원 (2인 총 1,069,280원 · 아고다)</td><td>정오 출발 중 최저가. 항공사만 다름.</td></tr>
-        <tr><td><b>이스타항공 + 진에어</b></td><td>ZE631 11:25 → 14:00 직항</td><td>LJ392 12:40 → 14:55 직항</td><td>1인당 535,516원 (2인 총 1,071,032원 · 아고다)</td><td>오는 편이 12:40으로 조금 여유 있음.</td></tr>
-        <tr><td><b>티웨이 왕복 (늦은 귀국)</b></td><td>TW281 11:50 → 14:25 직항</td><td>TW282 15:25 → 17:55 직항</td><td>1인당 589,898원 (2인 총 1,179,796원 · 아고다)</td><td>마지막 날 모토부에서 여유 있게 나올 수 있음.</td></tr>
-        <tr><td><b>진에어 왕복 (오전)</b></td><td>LJ391 09:20 → 11:40 직항</td><td>LJ392 12:40 → 14:55 직항</td><td>1인당 590,300원 (2인 총 1,180,600원 · 스카이스캐너)</td><td>하루를 가장 알차게 쓰지만 동탄에서 새벽 출발이라 부담이 큼.</td></tr>
-        <tr><td><b>이스타항공 + 티웨이 (오후)</b></td><td>ZE633 15:10 → 17:35 직항</td><td>TW280 11:35 → 13:55 직항</td><td>1인당 442,762원 (2인 총 885,524원 · 아고다)</td><td>전체 최저가. 동탄 11시 30분 출발로 가장 여유 있음. 단, 나하 도착이 17:35라 첫날은 이동·휴식 위주.</td></tr>
+        <tr><td><b>티웨이 왕복</b></td><td>TW281 11:50 → 14:25 직항</td><td>TW280 11:35 → 13:55 직항</td><td>1인당 553,700원 (2인 총 1,107,400원 · 스카이스캐너)</td><td>정오 출발 중 가장 무난한 안. 같은 항공사 왕복. 집 07:05 출발.</td><td class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-01-14%20through%202027-01-18%20nonstop%20T%27way" target="_blank" rel="noopener">구글 항공(왕복)</a> · <a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270114/270118/?adultsv2=2&amp;cabinclass=economy&amp;preferdirects=true" target="_blank" rel="noopener">스카이스캐너</a> · <a href="https://www.twayair.com" target="_blank" rel="noopener">티웨이</a></td></tr>
+        <tr><td><b>이스타항공 + 티웨이</b></td><td>ZE631 11:25 → 14:00 직항</td><td>TW280 11:35 → 13:55 직항</td><td>1인당 534,640원 (2인 총 1,069,280원 · 아고다)</td><td>정오 출발 중 최저가. 항공사만 다름.</td><td class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-01-14%20nonstop%20one%20way" target="_blank" rel="noopener">구글 항공 가는 편</a> · <a href="https://www.google.com/travel/flights?q=Flights%20from%20OKA%20to%20ICN%20on%202027-01-18%20nonstop%20one%20way" target="_blank" rel="noopener">오는 편</a> · <a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270114/270118/?adultsv2=2&amp;cabinclass=economy&amp;preferdirects=true" target="_blank" rel="noopener">스카이스캐너</a> · <a href="https://www.eastarjet.com" target="_blank" rel="noopener">이스타</a> · <a href="https://www.twayair.com" target="_blank" rel="noopener">티웨이</a></td></tr>
+        <tr><td><b>이스타항공 + 진에어</b></td><td>ZE631 11:25 → 14:00 직항</td><td>LJ392 12:40 → 14:55 직항</td><td>1인당 535,516원 (2인 총 1,071,032원 · 아고다)</td><td>오는 편이 12:40으로 조금 여유 있음.</td><td class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-01-14%20nonstop%20one%20way" target="_blank" rel="noopener">구글 항공 가는 편</a> · <a href="https://www.google.com/travel/flights?q=Flights%20from%20OKA%20to%20ICN%20on%202027-01-18%20nonstop%20one%20way" target="_blank" rel="noopener">오는 편</a> · <a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270114/270118/?adultsv2=2&amp;cabinclass=economy&amp;preferdirects=true" target="_blank" rel="noopener">스카이스캐너</a> · <a href="https://www.eastarjet.com" target="_blank" rel="noopener">이스타</a> · <a href="https://www.jinair.com" target="_blank" rel="noopener">진에어</a></td></tr>
+        <tr><td><b>티웨이 왕복 (늦은 귀국)</b></td><td>TW281 11:50 → 14:25 직항</td><td>TW282 15:25 → 17:55 직항</td><td>1인당 589,898원 (2인 총 1,179,796원 · 아고다)</td><td>마지막 날 모토부에서 여유 있게 나올 수 있음. 기본 추천안.</td><td class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-01-14%20through%202027-01-18%20nonstop%20T%27way" target="_blank" rel="noopener">구글 항공(왕복)</a> · <a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270114/270118/?adultsv2=2&amp;cabinclass=economy&amp;preferdirects=true" target="_blank" rel="noopener">스카이스캐너</a> · <a href="https://www.twayair.com" target="_blank" rel="noopener">티웨이</a></td></tr>
+        <tr><td><b>진에어 왕복 (오전)</b></td><td>LJ391 09:20 → 11:40 직항</td><td>LJ392 12:40 → 14:55 직항</td><td>1인당 590,300원 (2인 총 1,180,600원 · 스카이스캐너)</td><td>하루를 가장 알차게 쓰지만 집에서 04:35 출발이라 부담이 큼.</td><td class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-01-14%20through%202027-01-18%20nonstop%20Jin%20Air" target="_blank" rel="noopener">구글 항공(왕복)</a> · <a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270114/270118/?adultsv2=2&amp;cabinclass=economy&amp;preferdirects=true" target="_blank" rel="noopener">스카이스캐너</a> · <a href="https://www.jinair.com" target="_blank" rel="noopener">진에어</a></td></tr>
+        <tr><td><b>이스타항공 + 티웨이 (오후)</b></td><td>ZE633 15:10 → 17:35 직항</td><td>TW280 11:35 → 13:55 직항</td><td>1인당 442,762원 (2인 총 885,524원 · 아고다)</td><td>전체 최저가. 집 10:25 출발로 가장 여유 있음. 단, 나하 도착이 17:35라 첫날은 이동·휴식 위주.</td><td class="links"><a href="https://www.google.com/travel/flights?q=Flights%20from%20ICN%20to%20OKA%20on%202027-01-14%20nonstop%20one%20way" target="_blank" rel="noopener">구글 항공 가는 편</a> · <a href="https://www.google.com/travel/flights?q=Flights%20from%20OKA%20to%20ICN%20on%202027-01-18%20nonstop%20one%20way" target="_blank" rel="noopener">오는 편</a> · <a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270114/270118/?adultsv2=2&amp;cabinclass=economy&amp;preferdirects=true" target="_blank" rel="noopener">스카이스캐너</a> · <a href="https://www.eastarjet.com" target="_blank" rel="noopener">이스타</a> · <a href="https://www.twayair.com" target="_blank" rel="noopener">티웨이</a></td></tr>
       </tbody>
     </table>
     <p class="desc" style="margin-top:8px">같은 비행기가 출처마다 가격이 다릅니다. 예: 티웨이 왕복은 아고다 1,120,758원, 스카이스캐너 1,107,400원. 예약 전에 한 번 더 확인하세요.</p>
@@ -695,6 +698,8 @@ footer a { color: var(--faint); }
       {id:"home",time:hm(busBack+125),title:"포스코더샵·롯데캐슬 하차 → 집",desc:"버스 약 1시간 40분 + 집까지 걸어서 20~25분. 저녁이고 피곤하니 택시를 권합니다.",badges:[["mom","택시 권장"]]}
     ];
   }
+  /* label flight table cells for stacked mobile view */
+  Array.prototype.forEach.call(document.querySelectorAll(".fltable"), function (tb) { var h = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (x) { return x.textContent; }); Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"), function (tr) { Array.prototype.forEach.call(tr.children, function (td, i) { if (i > 0 && h[i]) td.setAttribute("data-l", h[i]); }); }); });
   syncFlight();
 
   /* render */
