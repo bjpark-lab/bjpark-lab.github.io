@@ -349,7 +349,7 @@ footer a { color: var(--faint); }
 
 <section class="extra" id="hotels">
   <h3>숙소 후보 · 예약 선택 (미확정)</h3>
-  <p class="lead">숙소 옵션별 호텔 후보입니다. 아래 '예약 후보 선택'에서 고르면 예산이 바로 다시 계산됩니다.</p>
+  <p class="lead">숙소 옵션별 호텔 후보입니다. <b>⚠ 여기 적힌 숙소 가격은 모두 1/14~18 날짜로 조회한 가격이 아닌 참고용 추정치이고, 실제 1월 가격은 더 비쌀 수 있습니다.</b> 각 줄의 날짜 지정 링크로 실제 가격을 확인한 뒤, 아래 '예약 후보 선택'의 <b>숙소비 실제 금액</b> 칸에 입력하면 예산이 그 금액으로 계산됩니다.</p>
   <div class="grid2" style="margin-top:16px">
     <div class="panel">
       <h4>숙소 후보 — 차탄 2박 (1/14~16, 2인 1실)</h4>
@@ -391,8 +391,8 @@ footer a { color: var(--faint); }
       <p class="desc" style="margin-top:8px">나하는 국제거리·현청 부근을 골랐습니다. 렌터카가 있으니 호텔 주차장(유료·대수 제한) 여부를 예약 전에 확인하세요.</p>
     </div>
   </div>
-  <p class="lead" style="margin-top:12px">차탄·모토부 가격은 12-10 아고다 기준 2박 총액입니다. 온나·나하 가격은 12-11 부킹닷컴에 표시된 1박 최저가(날짜 미지정)를 환율(1달러 1,329원, 1파운드 1,730원)로 바꾼 <b>추정치</b>라 1월 실제 가격과 다를 수 있으니 각 검색 링크로 확인하세요. 확정된 예약은 없습니다.</p>
-<div class="panel" style="margin-top:16px"><h4>예약 후보 선택 · 예상 비용 자동 연동</h4><p class="desc">기본값은 이스타 15:10 출국 + 트리니티 15:25 귀국(C안) + 베셀 캄파나 + 알라 마하이나. 선택은 예약 확정이 아니며 브라우저에만 저장됩니다. 숙소 칸은 위 일정표에서 고른 <b>숙소 옵션</b>에 맞춰 바뀌고, 예산도 그 옵션 숙소로 계산합니다.</p><div class="grid2"><label class="plan-field">항공편<select id="pickFlight"></select></label><label class="plan-field" id="fieldChatan">차탄 호텔 2박<select id="pickChatan"></select></label><label class="plan-field" id="fieldMotobu">모토부 호텔 2박<select id="pickMotobu"></select></label><label class="plan-field" id="fieldOnna"><span id="onnaLabel">온나 호텔</span><select id="pickOnna"></select></label><label class="plan-field" id="fieldNaha">나하 호텔 2박 (1박 가격)<select id="pickNaha"></select></label><label class="plan-field">육아용품 쇼핑 예산 (원)<input id="pickShopping" type="number" min="0" max="3000000" step="50000" inputmode="numeric"></label><label class="plan-field">식사·카페 예산 (원)<input id="pickFood" type="number" min="0" max="3000000" step="50000" inputmode="numeric"></label></div><p id="pickSummary" aria-live="polite" style="margin-top:12px"></p><a href="#prep">전체 예산 보기</a></div>
+  <p class="lead" style="margin-top:12px">가격 출처: 차탄·모토부 기존 5곳은 12-10 아고다 화면 값, 힐튼·리가로열은 일본 예약사이트의 1박 최저가, 온나·나하는 12-11 부킹닷컴에 날짜 없이 표시된 1박 최저가를 원화로 바꾼 값입니다. 이 환경에서는 예약사이트의 날짜별 가격 조회가 막혀 있어 확인하지 못했습니다. 확정된 예약은 없습니다.</p>
+<div class="panel" style="margin-top:16px"><h4>예약 후보 선택 · 예상 비용 자동 연동</h4><p class="desc">기본값은 이스타 15:10 출국 + 트리니티 15:25 귀국(C안) + 베셀 캄파나 + 알라 마하이나. 선택은 예약 확정이 아니며 브라우저에만 저장됩니다. 숙소 칸은 위 일정표에서 고른 <b>숙소 옵션</b>에 맞춰 바뀌고, 예산도 그 옵션 숙소로 계산합니다.</p><div class="grid2"><label class="plan-field">항공편<select id="pickFlight"></select></label><label class="plan-field" id="fieldChatan">차탄 호텔 2박<select id="pickChatan"></select></label><label class="plan-field" id="fieldMotobu">모토부 호텔 2박<select id="pickMotobu"></select></label><label class="plan-field" id="fieldOnna"><span id="onnaLabel">온나 호텔</span><select id="pickOnna"></select></label><label class="plan-field" id="fieldNaha">나하 호텔 2박 (1박 가격)<select id="pickNaha"></select></label><label class="plan-field">숙소비 실제 금액 (원, 4박 합계 · 비우면 후보 추정치)<input id="pickLodge" type="number" min="0" max="10000000" step="10000" inputmode="numeric" placeholder="예: 1800000"></label><label class="plan-field">육아용품 쇼핑 예산 (원)<input id="pickShopping" type="number" min="0" max="3000000" step="50000" inputmode="numeric"></label><label class="plan-field">식사·카페 예산 (원)<input id="pickFood" type="number" min="0" max="3000000" step="50000" inputmode="numeric"></label></div><p id="pickSummary" aria-live="polite" style="margin-top:12px"></p><a href="#prep">전체 예산 보기</a></div>
 </section>
 
   <section class="extra" id="mom">
@@ -924,8 +924,8 @@ footer a { color: var(--faint); }
   function minutes(t){var p=t.split(":");return Number(p[0])*60+Number(p[1]);}
   function hm(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
   function bounded(v,d,min,max){var n=Number(v);return v!==""&&Number.isFinite(n)&&n>=min&&n<=max?n:d;}
-  var selection={f:8,c:0,m:0,o:0,n:0,shopping:800000,food:600000};
-  try{var v3=store.get("oki-trip-booking-v3",null),old=JSON.parse(v3||store.get("oki-trip-booking-v2","{}"));if(!v3)delete old.f;Object.keys(selection).forEach(function(k){if(old[k]!==undefined)selection[k]=bounded(old[k],selection[k],0,k==="f"?FLIGHTS.length-1:k==="c"?CHATAN.length-1:k==="m"?MOTOBU.length-1:k==="o"?ONNA.length-1:k==="n"?NAHA.length-1:3000000);});}catch(e){}
+  var selection={f:8,c:0,m:0,o:0,n:0,lodge:0,shopping:800000,food:600000};
+  try{var v3=store.get("oki-trip-booking-v3",null),old=JSON.parse(v3||store.get("oki-trip-booking-v2","{}"));if(!v3)delete old.f;Object.keys(selection).forEach(function(k){if(old[k]!==undefined)selection[k]=bounded(old[k],selection[k],0,k==="f"?FLIGHTS.length-1:k==="c"?CHATAN.length-1:k==="m"?MOTOBU.length-1:k==="o"?ONNA.length-1:k==="n"?NAHA.length-1:k==="lodge"?10000000:3000000);});}catch(e){}
   ["f","c","m","o","n"].forEach(function(k){selection[k]=Math.floor(selection[k]);});
   function busTimes(f){return {out:Math.floor((minutes(f[2])-150-100)/10)*10, back:Math.ceil((minutes(f[5])+60)/10)*10};}
   document.querySelector("#busTable tbody").innerHTML=FLIGHTS.map(function(f){var b=busTimes(f),fl=f[6].split(" / ");
@@ -1208,11 +1208,14 @@ footer a { color: var(--faint); }
   }
   setupSelect("pickFlight",FLIGHTS,"f");setupSelect("pickChatan",CHATAN,"c");setupSelect("pickMotobu",MOTOBU,"m");setupSelect("pickOnna",ONNA,"o");setupSelect("pickNaha",NAHA,"n");
   [["pickShopping","shopping"],["pickFood","food"]].forEach(function(pair){var el=document.getElementById(pair[0]);el.value=selection[pair[1]];el.addEventListener("input",function(){if(el.value===""||!el.validity.valid)return;selection[pair[1]]=Number(el.value);refreshPlan();});});
+  (function(){var el=document.getElementById("pickLodge");el.value=selection.lodge>0?selection.lodge:"";el.addEventListener("input",function(){if(el.value===""){selection.lodge=0;refreshPlan();return;}if(!el.validity.valid)return;selection.lodge=Number(el.value);refreshPlan();});})();
   function refreshPlan(){
     store.set("oki-trip-booking-v3",JSON.stringify(selection));syncFlight();
     var f=FLIGHTS[selection.f],c=CHATAN[selection.c],m=MOTOBU[selection.m],o=ONNA[selection.o],n=NAHA[selection.n];
     var onNights=curPlan==="B"?4:2;
     var lodging=curPlan==="A"?[["차탄 호텔 2박",c[1],c[0]],["모토부 호텔 2박",m[1],m[0]]]:curPlan==="B"?[["온나 호텔 4박",o[1]*4,o[0]+" · 추정"]]:curPlan==="C"?[["차탄 호텔 2박",c[1],c[0]],["나하 호텔 2박",n[1]*2,n[0]+" · 추정"]]:[["차탄 호텔 2박",c[1],c[0]],["온나 호텔 2박",o[1]*2,o[0]+" · 추정"]];
+    lodging=lodging.map(function(l){return [l[0],l[1],l[2].replace(/ · 추정$/,"").replace(/ \(최저가 추정\)$/,"")+" · 날짜 미확인 추정"];});
+    if(selection.lodge>0)lodging=[["숙소 4박 (실제 금액 입력)",selection.lodge,"직접 확인해 입력한 금액"]];
     var vis={A:["Chatan","Motobu"],B:["Onna"],C:["Chatan","Naha"],D:["Chatan","Onna"]}[curPlan];
     ["Chatan","Motobu","Onna","Naha"].forEach(function(x){document.getElementById("field"+x).hidden=vis.indexOf(x)<0;});
     document.getElementById("onnaLabel").textContent="온나 호텔 "+onNights+"박 (1박 가격)";
