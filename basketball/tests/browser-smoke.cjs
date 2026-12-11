@@ -13,7 +13,7 @@ const record = (name, ok, detail = '') => {
 };
 const assert = (v, label) => { if (!v) throw new Error(label); };
 const sites = [
-  { team: 'SSIT', route: 'ssit/', count: 16, first: '베이스 패턴', firstId: 'basic', deep: 'post-split' },
+  { team: 'SSIT', route: 'ssit/', count: 18, first: '베이스 패턴', firstId: 'basic', deep: 'post-split' },
   { team: 'MORE', route: 'more/', count: 22, first: '핀다운', firstId: 'pin-down', deep: 'spain' }
 ];
 (async () => {
