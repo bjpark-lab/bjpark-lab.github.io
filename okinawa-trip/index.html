@@ -102,6 +102,8 @@ nav.pager::-webkit-scrollbar { display: none; }
 .pager-foot .where { min-width: 104px; text-align: center; font-size: 13px; color: var(--muted); }
 .pager-foot .where b { display: block; color: var(--ink); font-size: 14px; }
 body { padding-bottom: 76px; }
+.resv { margin-top: 5px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.resv .badge { margin-right: 4px; }
 /* day tabs */
 nav.days { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; margin: 18px 0 6px; border-bottom: 1px solid var(--border); scrollbar-width: none; }
 nav.days::-webkit-scrollbar { display: none; }
@@ -593,7 +595,7 @@ footer a { color: var(--faint); }
         { id: "to-shuri", time: "10:00", title: "슈리성으로 이동 (약 40분)", desc: "금요일 오전 58번 국도 정체 감안." },
         { id: "shurijo", time: "10:45", title: "슈리성 정전 관람 (예약 시간)", desc: "대인 1,000엔. 정전 내부는 날짜·시간 지정 예약, 그 외 구역은 예약 없이 입장. " + link("구글 지도", "Shurijo Castle Park"), badges: [["todo", "정전 관람 예약"], ["mom", "돌계단·경사 많음"]],
           detail: "<strong>예약</strong><br>공식 홈페이지에서 방문일 2개월 전부터 예약이 열려 지금 예약할 수 있습니다. 남은 자리가 있으면 당일 입장 15분 전까지 고후쿠몬 매표소에서도 살 수 있습니다.<br><strong>임신부 팁</strong><br>성으로 오르는 길이 언덕과 돌계단입니다. 가까운 주차장(슈리성 공원 주차장)을 쓰고, 중간 휴게소에서 쉬어 가세요. 운영시간은 공식 사이트에서 확인합니다." },
-        { id: "lunch2", time: "12:30", title: "점심 — 슈리사보 미사토우둔", desc: "슈리성 근처 옛 가옥 정원에서 먹는 오키나와 소바. 류큐사보 아시비우나는 2020년 11월 폐업했고, 같은 자리에 2025년 7월 미사토우둔이 열렸습니다. 점심 시간엔 대기 있을 수 있습니다. " + link("구글 지도", "Shuri Sabo Misato Udun") },
+        { id: "lunch2", time: "12:30", title: "점심 — 슈리사보 미사토우둔", badges: [["todo", "예약 권장"]], desc: "온라인·전화 예약 가능(098-894-4177), 11:00~16:00. 슈리성 근처 옛 가옥 정원에서 먹는 오키나와 소바. 류큐사보 아시비우나는 2020년 11월 폐업했고, 같은 자리에 2025년 7월 미사토우둔이 열렸습니다. 점심 시간엔 대기 있을 수 있습니다. " + link("구글 지도", "Shuri Sabo Misato Udun") },
         { id: "kokusai", time: "14:00", title: "(선택) 국제거리 · 츠보야 골목 구경", desc: "평탄한 큰길과 도자기 골목을 1시간 안쪽으로. 피곤하면 숙소로 직행. 큰 육아용품은 숙소를 옮긴 뒤 사도록 <b>귀국일 공항 가는 길</b>에 넣었습니다. " + link("국제거리", "Kokusai Street Naha") + " · " + link("츠보야", "Tsuboya Yachimun Street") },
         { id: "rest2", time: "16:30", title: "숙소 휴식" },
         { id: "dinner2", time: "18:30", title: "저녁 — 차탄·우라소에", desc: "후보: " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던으로 주문). 우라소에에서 돌아오는 길에 블루씰을 선택해도 좋습니다." }
@@ -623,7 +625,7 @@ footer a { color: var(--faint); }
         { id: "lunch4", time: "12:30", title: "점심 — 고우리섬", desc: "후보: " + link("Kouri Shrimp", "Kouri Shrimp") + "(익힌 새우 요리). 또는 모토부 언덕의 " + link("카진호우 피자", "Cafe Kajinhou Motobu") + "(영업시간 확인)." },
         { id: "rest4", time: "14:00", title: "리조트 휴식", desc: "임신부가 받을 수 있는 스파·마사지인지 예약 전에 꼭 물어보세요. 수영장은 수온·실내 여부 확인." },
         { id: "sunset4", time: "17:30", title: "리조트 해변 일몰 산책" },
-        { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", desc: "조금 특별한 저녁을 리조트 레스토랑에서. 미리 예약." }
+        { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", badges: [["todo", "예약 필요"]], desc: "조금 특별한 저녁을 리조트 레스토랑에서. 미리 예약." }
       ], stay: "모토부·나고 2박차" },
     { id: "d5", date: "2027-01-18", tab: "Day 5", tabSub: "1.18 월", title: "여유롭게 공항 이동 → 귀국", area: "중부→나하",
       note: "<b>가정:</b> 나하 16:45 → 인천 19:05 시간대(오후편). 렌터카는 출발 2시간 30분 전까지 반납합니다.",
@@ -655,7 +657,7 @@ footer a { color: var(--faint); }
     ["d2", "오키나와 소바 EIBUN", "Okinawa Soba EIBUN Naha", "차 약 35분", "점심 대안. 국제거리 대신 츠보야 도자기 골목과 함께. 대기 길면 생략."],
     ["d2", "블루씰 마키미나토 본점", "Blue Seal Makiminato", "차 약 15분", "오키나와 아이스크림. 자색고구마·염화 맛."],
     ["d2", "GOOD DAY COFFEE", "Good Day Coffee Chatan", "차 약 8분", "로컬 주택가 브런치. 슈리성 대신 느긋하게 동네 산책할 때 추천."],
-    ["d2", "하마야 소바", "浜屋そば 北谷", "차 약 7분", "현지인이 많이 가는 소바집. 짧은 영업시간 확인."],
+    ["d2", "하마야 소바", "浜屋そば 北谷", "차 약 7분", "현지인이 많이 가는 소바집. 10:00~17:30(LO 17:00)이라 점심용."],
     ["d2", "얏빠리 스테이크", "やっぱりステーキ 北谷", "차 약 10분", "저녁 후보. 오키나와식 스테이크 체인. 굽기는 웰던으로."],
     ["d3", "키시모토 식당", "Kishimoto Shokudo Motobu", "차탄에서 약 1시간 20분 · 모토부 숙소에서 약 15분", "100년 넘은 오키나와 소바 노포. 장작불로 끓인 국물."],
     ["d4", "카진호우", "Cafe Kajinhou Motobu", "차 약 20분", "언덕 위 바다 전망 피자 카페. 영업일 확인."],
@@ -689,7 +691,7 @@ footer a { color: var(--faint); }
       { id: "back4", time: "13:15", title: "온나 숙소로 복귀 (약 1시간)" },
       { id: "rest4", time: "14:30", title: "리조트 휴식", desc: "임신부가 받을 수 있는 스파·마사지인지 예약 전에 꼭 물어보세요. 수영장은 수온·실내 여부 확인." },
       { id: "manzamo4", time: "17:30", title: "만좌모 일몰 산책 (숙소에서 약 10분)", desc: "1월 일몰은 18시 무렵. 주차장에서 평지로 10분. 바람이 세니 겉옷 필수. " + link("구글 지도", "Cape Manzamo") },
-      { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", desc: "리조트 레스토랑에서 조금 특별하게. 미리 예약." }
+      { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", badges: [["todo", "예약 필요"]], desc: "리조트 레스토랑에서 조금 특별하게. 미리 예약." }
     ], stay: "온나 4박차" };
   var PLANS = {
     A: DAYS,
@@ -701,11 +703,11 @@ footer a { color: var(--faint); }
           { id: "breakfast2", time: "08:45", title: "조식" },
           { id: "to-shuri", time: "09:40", title: "슈리성으로 이동 (약 1시간)", desc: "금요일 오전이라 나하 시내 진입 정체 감안." },
           SHURI_ITEM,
-          { id: "lunch2", time: "12:30", title: "점심 — 슈리사보 미사토우둔", desc: "슈리성 근처 옛 가옥 정원에서 먹는 오키나와 소바. 점심엔 대기 있을 수 있음. " + link("구글 지도", "Shuri Sabo Misato Udun") },
+          { id: "lunch2", time: "12:30", title: "점심 — 슈리사보 미사토우둔", badges: [["todo", "예약 권장"]], desc: "온라인·전화 예약 가능(098-894-4177). 슈리성 근처 옛 가옥 정원에서 먹는 오키나와 소바. 점심엔 대기 있을 수 있음. " + link("구글 지도", "Shuri Sabo Misato Udun") },
           { id: "akachan2", time: "14:00", title: "(선택) 아카짱혼포 PARCO CITY 육아용품 (약 25분)", desc: "1~2시간. 피곤하면 생략하고 차탄 카페로. " + link("구글 지도", "Akachan Honpo Urasoe Parco City") },
           { id: "cafe2", time: "16:15", title: "아메리칸빌리지 카페에서 쉬기", desc: link("CLIMAX COFFEE", "Climax Coffee Chatan Depot Island") + " 등 바닷가 카페. 디카페인 여부 확인." },
           { id: "sunset2", time: "17:45", title: "선셋비치 일몰", desc: "1월 일몰은 18시 무렵. " + link("구글 지도", "Sunset Beach Chatan") },
-          { id: "dinner2", time: "18:30", title: "저녁 — 차탄", desc: "후보: " + link("Transit Café", "Transit Cafe Chatan") + ", " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던)." },
+          { id: "dinner2", time: "18:30", title: "저녁 — 차탄", desc: "후보: " + link("Transit Café", "Transit Cafe Chatan") + "(테라스석은 예약 필수, 전화 098-936-5076), " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던)." },
           { id: "back2", time: "19:45", title: "온나 숙소로 복귀 (약 40분)", desc: "밤 운전이라 서두르지 않기.", badges: [["mom", "늦지 않게"]] }
         ], stay: "온나 2박차" },
       { id: "d3", date: "2027-01-16", tab: "Day 3", tabSub: "1.16 토", title: "츄라우미 수족관 당일치기", area: "북부",
@@ -734,7 +736,7 @@ footer a { color: var(--faint); }
           { id: "blueseal2", time: "15:30", title: "블루씰 마키미나토 본점", desc: "돌아오는 길 아이스크림. " + link("구글 지도", "Blue Seal Makiminato") },
           { id: "rest2", time: "16:15", title: "숙소 휴식" },
           { id: "sunset2", time: "17:45", title: "선셋비치 일몰 · 아메리칸빌리지", desc: link("구글 지도", "American Village Chatan") },
-          { id: "dinner2", time: "18:30", title: "저녁 — 차탄", desc: "후보: " + link("하마야 소바", "浜屋そば 北谷") + ", " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던)." }
+          { id: "dinner2", time: "18:30", title: "저녁 — 차탄", desc: "후보: " + link("Transit Café", "Transit Cafe Chatan") + "(테라스석은 예약 필수), " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던, 예약 없이)." }
         ], stay: "차탄 2박차" },
       { id: "d3", date: "2027-01-16", tab: "Day 3", tabSub: "1.16 토", title: "만좌모 · 온나 바다 → 나하로", area: "중부→나하",
         note: "차탄 → 만좌모 약 40분, 온나 → 나하 약 1시간. 이 옵션은 츄라우미 수족관이 빠집니다. 꼭 보고 싶다면 이날 수족관에 갈 수 있지만 차탄 → 모토부 1시간 30분, 모토부 → 나하 1시간 40분으로 운전이 깁니다.",
@@ -756,11 +758,11 @@ footer a { color: var(--faint); }
           { id: "breakfast4", time: "09:00", title: "느긋한 조식" },
           { id: "to-shuri", time: "10:15", title: "슈리성으로 이동 (약 20분)" },
           SHURI_ITEM,
-          { id: "lunch4", time: "12:30", title: "점심 — 슈리사보 미사토우둔", desc: "옛 가옥 정원에서 먹는 오키나와 소바. " + link("구글 지도", "Shuri Sabo Misato Udun") },
+          { id: "lunch4", time: "12:30", title: "점심 — 슈리사보 미사토우둔", badges: [["todo", "예약 권장"]], desc: "온라인·전화 예약 가능(098-894-4177). 옛 가옥 정원에서 먹는 오키나와 소바. " + link("구글 지도", "Shuri Sabo Misato Udun") },
           { id: "akachan4", time: "13:45", title: "아카짱혼포 우라소에 PARCO CITY · 육아용품 (약 25분)", desc: "2층, 10:00~22:00, 면세 취급. 1~2시간. 박스 크기와 항공 위탁수하물 규정을 미리 확인하고, 숙소까지는 약 15~20분. " + link("구글 지도", "Akachan Honpo Urasoe Parco City") },
           { id: "rest4", time: "15:45", title: "숙소에 짐 두고 휴식" },
           { id: "senaga4", time: "17:15", title: "세나가지마 우미카지테라스 · 일몰 (약 20분)", desc: "바다 위 하얀 상점가. 아래쪽 주차장에 세우고 위층까지 무리하지 않기. " + link("구글 지도", "Senagajima Umikaji Terrace") },
-          { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", desc: "세나가지마 안 식당 또는 나하 숙소 근처. 미리 예약." }
+          { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", badges: [["todo", "예약 필요"]], desc: "세나가지마 안 식당 또는 나하 숙소 근처. 미리 예약." }
         ], stay: "나하 2박차" },
       D5_NAHA],
     D: [DAYS[0], DAYS[1],
@@ -797,7 +799,7 @@ footer a { color: var(--faint); }
        ["d2", "GOOD DAY COFFEE", "Good Day Coffee Chatan", "차 약 8분", "로컬 주택가 브런치."],
        ["d2", "미나토가와 스테이트사이드 타운", "Minatogawa Stateside Town", "차 약 15분", "외국인 주택 카페·잡화 골목. 점심은 대기 짧은 곳으로."],
        ["d2", "블루씰 마키미나토 본점", "Blue Seal Makiminato", "차 약 15분", "자색고구마·염화 맛 아이스크림."],
-       ["d2", "하마야 소바", "浜屋そば 北谷", "차 약 7분", "현지인이 많이 가는 소바집. 영업시간 확인."],
+       ["d2", "하마야 소바", "浜屋そば 北谷", "차 약 7분", "현지인이 많이 가는 소바집. 10:00~17:30(LO 17:00)이라 점심용."],
        ["d2", "얏빠리 스테이크", "やっぱりステーキ 北谷", "차 약 10분", "저녁 후보. 웰던으로."],
        ["d3", "온나노에키 나카유쿠이 시장", "Onna no Eki Nakayukui Market", "차탄에서 약 45분 · 만좌모에서 5분", "휴게소 간식."],
        ["d3", "오키나와 소바 EIBUN", "Okinawa Soba EIBUN Naha", "나하 숙소에서 약 10분", "나하 도착 점심."],
@@ -813,12 +815,31 @@ footer a { color: var(--faint); }
     PLAN_FOOD.B[1].filter(function (f) { return f[0] === "d4"; }),
     [["d5", "PARCO CITY 식당가·푸드코트", "Urasoe Nishikaigan PARCO CITY", "온나에서 약 50분 · 공항까지 20~25분", "육아용품 쇼핑하면서 점심."], ["d5", "포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 안", "출국 전 간식."]]);
 
+  /* Reservation needs, checked 2026-12-11 (rurubu, gurunavi, tabelog, gltjp). level: need = 예약 권장/필요, walk = 예약 불가·줄 서기, free = 예약 없이 */
+  var RESV = {
+    "슈리사보 미사토우둔": ["need", "예약 권장 · 구루나비 온라인 또는 전화 098-894-4177 · 11:00~16:00(금·토 21:00까지)", "https://r.gnavi.co.jp/eg7t58en0000/"],
+    "Transit Café": ["need", "테라스석은 예약 필수 · 전화 098-936-5076 · 저녁 17:00~(금·토 23:00까지) · 부정기 휴무", ""],
+    "Seaside Cafe Hanon": ["need", "구글 예약 가능 · 09:00~17:00(토·일 08:30~19:00) · 연중무휴", "https://www.google.com/maps/search/?api=1&query=Seaside%20Cafe%20Hanon%20Chatan"],
+    "키시모토 식당": ["walk", "예약 불가 · 점심 줄 있음(주차 26대) · 11시 전 도착 권장", ""],
+    "오키나와 소바 EIBUN": ["walk", "예약 정보 없음 · 11:00~16:00 또는 품절 시 마감 · 줄 서는 집", ""],
+    "Kouri Shrimp": ["walk", "예약 정보 없음 · 11:00~16:00 · 연중무휴", ""],
+    "카진호우": ["walk", "11:30~18:30 · <b>화·수 휴무</b>(일정상 일요일이라 문제없음) · 예약은 전화 0980-47-5537로 문의", ""],
+    "하마야 소바": ["free", "10:00~17:30(LO 17:00) · 부정기 휴무 · 점심용", ""],
+    "얏빠리 스테이크": ["free", "식권 자판기식 · 예약 없이 · 11:00~24:00", ""]
+  };
+  function resvTag(name) {
+    var r = RESV[name]; if (!r) return "";
+    var label = r[0] === "need" ? "예약 권장" : r[0] === "walk" ? "예약 불가·웨이팅" : "예약 없이";
+    return '<div class="resv ' + r[0] + '"><span class="badge ' + (r[0] === "need" ? "todo" : r[0] === "walk" ? "money" : "mom") + '">' + label + "</span> " + r[1] + (r[2] ? ' · <a href="' + r[2] + '" target="_blank" rel="noopener">예약 페이지</a>' : "") + "</div>";
+  }
+
   var PREP = [
     ["지금", "산부인과 담당의 상담: 여행 가능 여부, 1월 중순 주수, 영문 소견서 필요 여부", "2026-12-20"],
     ["지금", "항공권 예약 (통로석) + 그 항공사의 임신부 규정 확인", "2026-12-20"],
     ["지금", "숙소 예약 (차탄 2박 + 모토부·나고 2박, 무료 취소 조건)", "2026-12-20"],
     ["지금", "렌터카 예약 (풀커버 CDW+NOC, 나하공항 픽업·반납)", "2026-12-20"],
-    ["지금", "슈리성 정전 관람 예약 (1/15 오전 슬롯)", "2026-12-20"],
+    ["지금", "슈리성 정전 관람 예약 (1/15 오전 슬롯, 옵션 C는 1/17)", "2026-12-20"],
+    ["숙소 확정 후", "식당 예약: 슈리사보 미사토우둔 점심(슈리성 날) · 마지막 밤 저녁 · (선택) Transit Café 테라스석", "2027-01-07"],
     ["출발 1주 전", "운전자 국제운전면허증 발급 (제네바 양식, 면허증 뒷면 영문은 인정 안 됨)", "2027-01-07"],
     ["출발 전", "여행자 보험 가입 (2인, 임신 사실 고지, 보장 범위 확인)", "2027-01-10"],
     ["출발 전", "Visit Japan Web 등록 (입국·세관 QR)", "2027-01-12"],
@@ -1090,10 +1111,10 @@ footer a { color: var(--faint); }
   /* food */
   function renderFood() {
   var pf = PLAN_FOOD[curPlan];
-  document.getElementById("foodList").innerHTML = '<p class="desc" style="margin-bottom:8px"><b>옵션 ' + curPlan + ' (' + PLAN_META[curPlan].sub + ')</b> 일정 기준입니다. 위 숙소 옵션 탭을 바꾸면 이 목록도 바뀝니다.</p>' + pf[0].map(function (d) {
+  document.getElementById("foodList").innerHTML = '<div class="panel" style="margin-bottom:12px"><h4>미리 예약할 곳</h4><ul class="dots"><li><b>슈리사보 미사토우둔</b> (슈리성 점심): 구루나비 온라인 또는 전화. 슈리성 정전 예약 시간에 맞춰 12:30 전후로.</li><li><b>마지막 밤 저녁</b> (리조트·세나가지마 레스토랑): 숙소 확정 후 바로 예약.</li><li><b>Transit Café</b> (차탄 저녁): 바다 쪽 테라스석을 원하면 전화 예약 필수.</li><li><b>Seaside Cafe Hanon</b> (차탄 브런치): 구글 예약 가능, 대기 줄이면 예약.</li></ul><p class="desc">예약이 안 되는 키시모토 식당·EIBUN은 11시 전후 도착이 안전합니다. 카진호우는 화·수 휴무지만 일정상 일요일이라 괜찮습니다. 12-11 기준 정보이니 출발 전 다시 확인하세요.</p></div><p class="desc" style="margin-bottom:8px"><b>옵션 ' + curPlan + ' (' + PLAN_META[curPlan].sub + ')</b> 일정 기준입니다. 위 숙소 옵션 탭을 바꾸면 이 목록도 바뀝니다.</p>' + pf[0].map(function (d) {
     var rows = pf[1].filter(function (f) { return f[0] === d[0]; });
     return '<div class="food-day"><div class="food-day-head"><b>' + d[1] + '</b><span>' + d[2] + ' · ' + d[3] + '</span></div>' + rows.map(function (f) {
-      return '<div class="food-item"><b>' + link(f[1], f[2]) + '</b><span class="drive">' + f[3] + '</span><div class="desc">' + f[4] + '</div></div>';
+      return '<div class="food-item"><b>' + link(f[1], f[2]) + '</b><span class="drive">' + f[3] + '</span><div class="desc">' + f[4] + '</div>' + resvTag(f[1]) + '</div>';
     }).join("") + '</div>';
   }).join("");
   }
