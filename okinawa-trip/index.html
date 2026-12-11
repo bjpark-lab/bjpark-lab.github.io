@@ -97,6 +97,14 @@ nav.days::-webkit-scrollbar { display: none; }
 .tab .d { font-size: 12px; } .tab .t { font-size: 14px; font-weight: 800; } .tab .prog { font-size: 10.5px; opacity: .85; }
 .tab:hover { background: var(--surface); border-color: var(--border); color: var(--ink); }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* lodging-area plan tabs (above day tabs) */
+nav.plans { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 22px 0 0; }
+nav.plans .lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 4px; }
+.ptab { min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: 13px; cursor: pointer; }
+.ptab b { margin-right: 5px; }
+.ptab:hover { border-color: var(--sea); }
+.ptab[aria-selected="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+.plan-desc { margin: 8px 2px 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
 .day-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 24px 4px 4px; }
 .day-head h2 { font-family: var(--font-head); font-size: 24px; font-weight: 800; }
 .day-head .sub { color: var(--muted); font-size: 13.5px; }
@@ -257,6 +265,8 @@ footer a { color: var(--faint); }
     </nav>
   </header>
 
+  <nav class="plans" role="tablist" aria-label="숙소 지역 옵션" id="planTabs"></nav>
+  <p class="plan-desc" id="planDesc"></p>
   <nav class="days" role="tablist" aria-label="여행 날짜" id="tabs"></nav>
   <main id="main"></main>
 
@@ -401,7 +411,7 @@ footer a { color: var(--faint); }
 
   <section class="extra" id="stay">
     <h3>숙소 지역</h3>
-    <p class="lead">짐을 자주 옮기지 않도록 두 곳에 나눠 2박씩 묵는 안을 기본으로 잡았습니다. 숙소는 아직 미예약으로 가정했습니다.</p>
+    <p class="lead">짐을 자주 옮기지 않도록 두 곳에 나눠 2박씩 묵는 안(옵션 A)을 기본으로 잡았습니다. 옵션 B·C·D 일정은 위 일정표의 <b>숙소 옵션</b> 탭에서 볼 수 있습니다. 숙소는 아직 미예약입니다.</p>
     <div class="grid3">
       <div class="panel"><h4>차탄 (1~2박) · 기본안</h4><p>공항에서 차로 약 40~60분. 아메리칸 빌리지에 식당·카페·편의점이 몰려 있어 걷는 거리가 짧고, 바다 쪽으로 해가 집니다. 가까운 큰 병원: 나카가미 병원(오키나와시, 산부인과·24시간 응급).</p></div>
       <div class="panel"><h4>모토부·나고 (3~4박) · 기본안</h4><p>츄라우미 수족관·고우리섬·야에다케가 차로 15~30분. 바다 전망 리조트가 많아 오후 휴식에 좋습니다. 공항까지는 약 1시간 30분~1시간 40분(고속도로)이라 마지막 날은 여유 있게 출발합니다.</p></div>
@@ -615,6 +625,152 @@ footer a { color: var(--faint); }
     ["d5", "포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 안", "스팸 달걀 주먹밥. 출국 전 마지막 간식. 달걀 완전히 익힌 메뉴."]
   ];
 
+  /* Lodging-area plans: A = default (DAYS above). B/C/D reuse shared day objects where identical. */
+  var PLAN_KEYS = ["A", "B", "C", "D"];
+  var PLAN_META = {
+    A: { sub: "차탄 2 + 모토부 2", first: "chatan", last: "motobu", desc: "<b>옵션 A (기본안):</b> 차탄 2박(1/14~16) + 모토부·나고 2박(1/16~18). 짐 이동 1회, 북부 관광이 가깝습니다. 귀국일 공항까지 약 1시간 30분~1시간 40분." },
+    B: { sub: "온나 4박", first: "onna", last: "onna", desc: "<b>옵션 B:</b> 온나 4박 한 곳. 짐을 옮기지 않고 공항까지 약 1시간입니다. 대신 슈리성 날과 수족관 날은 편도 약 50분~1시간씩 왕복 운전합니다." },
+    C: { sub: "차탄 2 + 나하 2", first: "chatan", last: "naha", desc: "<b>옵션 C:</b> 차탄 2박 + 나하 2박. 쇼핑·카페·골목 위주이고 운전이 가장 짧습니다. 츄라우미 수족관과 고우리섬은 빠집니다. 슈리성 정전 예약은 1/17(일)로 잡습니다." },
+    D: { sub: "차탄 2 + 온나 2", first: "chatan", last: "onna", desc: "<b>옵션 D:</b> 차탄 2박 + 온나 2박. 1~2일차는 A와 같고, 3일차에 수족관을 본 뒤 온나로 옮깁니다. 바다 전망 휴양과 공항 거리(약 1시간)의 절충안입니다." }
+  };
+  var D1_ONNA = { id: "d1", date: "2027-01-14", tab: "Day 1", tabSub: "1.14 목", area: "나하→온나", stay: "온나 1박차 (미예약 · 가정)" };
+  var D5_ONNA = { id: "d5", date: "2027-01-18", tab: "Day 5", tabSub: "1.18 월", title: "여유롭게 공항 이동 → 귀국", area: "온나→나하", stay: "귀국" };
+  var D5_NAHA = { id: "d5", date: "2027-01-18", tab: "Day 5", tabSub: "1.18 월", title: "나하에서 느긋하게 → 귀국", area: "나하", stay: "귀국" };
+  var SHURI_ITEM = { id: "shurijo", time: "10:45", title: "슈리성 정전 관람 (예약 시간)", desc: "대인 1,000엔. 정전 내부는 날짜·시간 지정 예약, 그 외 구역은 예약 없이 입장. " + link("구글 지도", "Shurijo Castle Park"), badges: [["todo", "정전 관람 예약"], ["mom", "돌계단·경사 많음"]],
+    detail: "<strong>예약</strong><br>공식 홈페이지에서 방문일 2개월 전부터 예약이 열립니다. 남은 자리가 있으면 당일 입장 15분 전까지 고후쿠몬 매표소에서도 살 수 있습니다.<br><strong>임신부 팁</strong><br>언덕과 돌계단이 많습니다. 슈리성 공원 주차장을 쓰고 중간 휴게소에서 쉬어 가세요." };
+  var B_D4 = { id: "d4", date: "2027-01-17", tab: "Day 4", tabSub: "1.17 일", title: "고우리섬 · 리조트 휴식 · 만좌모 일몰", area: "북부·온나",
+    note: "온나 → 고우리섬 약 1시간(나고 경유). 오후는 리조트에서 쉬고, 일몰은 숙소에서 10분 거리인 만좌모에서 봅니다.",
+    route: ["온나 숙소", "고우리 대교", "고우리섬", "온나 숙소", "만좌모"],
+    items: [
+      { id: "breakfast4", time: "09:00", title: "느긋한 조식" },
+      { id: "to-kouri", time: "10:00", title: "고우리섬으로 이동 (약 1시간)", desc: "58번 국도 해안길 또는 고속도로 허가 IC 경유. 중간에 한 번 쉬기." },
+      { id: "kouri", time: "11:00", title: "고우리 대교 · 고우리섬", desc: "에메랄드빛 바다를 가로지르는 2km 다리. 하트록(티누하마)은 모래길이라 컨디션 보고 짧게. " + link("구글 지도", "Kouri Island") },
+      { id: "lunch4", time: "12:00", title: "점심 — 고우리섬", desc: "후보: " + link("Kouri Shrimp", "Kouri Shrimp") + "(익힌 새우 요리). 대안: " + link("카진호우 피자", "Cafe Kajinhou Motobu") + "(영업일 확인)." },
+      { id: "back4", time: "13:15", title: "온나 숙소로 복귀 (약 1시간)" },
+      { id: "rest4", time: "14:30", title: "리조트 휴식", desc: "임신부가 받을 수 있는 스파·마사지인지 예약 전에 꼭 물어보세요. 수영장은 수온·실내 여부 확인." },
+      { id: "manzamo4", time: "17:30", title: "만좌모 일몰 산책 (숙소에서 약 10분)", desc: "1월 일몰은 18시 무렵. 주차장에서 평지로 10분. 바람이 세니 겉옷 필수. " + link("구글 지도", "Cape Manzamo") },
+      { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", desc: "리조트 레스토랑에서 조금 특별하게. 미리 예약." }
+    ], stay: "온나 4박차" };
+  var PLANS = {
+    A: DAYS,
+    B: [D1_ONNA,
+      { id: "d2", date: "2027-01-15", tab: "Day 2", tabSub: "1.15 금", title: "슈리성 · 우라소에 쇼핑 · 차탄 일몰", area: "남부·중부",
+        note: "온나 → 슈리성 약 1시간(오키나와 자동차도 니시하라 IC). 돌아오는 길에 차탄에서 일몰과 저녁을 보고, 숙소까지 약 40분 운전합니다.",
+        route: ["온나 숙소", "슈리성 공원", "미사토우둔", "아카짱혼포", "아메리칸빌리지", "온나 숙소"],
+        items: [
+          { id: "breakfast2", time: "08:45", title: "조식" },
+          { id: "to-shuri", time: "09:40", title: "슈리성으로 이동 (약 1시간)", desc: "금요일 오전이라 나하 시내 진입 정체 감안." },
+          SHURI_ITEM,
+          { id: "lunch2", time: "12:30", title: "점심 — 슈리사보 미사토우둔", desc: "슈리성 근처 옛 가옥 정원에서 먹는 오키나와 소바. 점심엔 대기 있을 수 있음. " + link("구글 지도", "Shuri Sabo Misato Udun") },
+          { id: "akachan2", time: "14:00", title: "(선택) 아카짱혼포 PARCO CITY 육아용품 (약 25분)", desc: "1~2시간. 피곤하면 생략하고 차탄 카페로. " + link("구글 지도", "Akachan Honpo Urasoe Parco City") },
+          { id: "cafe2", time: "16:15", title: "아메리칸빌리지 카페에서 쉬기", desc: link("CLIMAX COFFEE", "Climax Coffee Chatan Depot Island") + " 등 바닷가 카페. 디카페인 여부 확인." },
+          { id: "sunset2", time: "17:45", title: "선셋비치 일몰", desc: "1월 일몰은 18시 무렵. " + link("구글 지도", "Sunset Beach Chatan") },
+          { id: "dinner2", time: "18:30", title: "저녁 — 차탄", desc: "후보: " + link("Transit Café", "Transit Cafe Chatan") + ", " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던)." },
+          { id: "back2", time: "19:45", title: "온나 숙소로 복귀 (약 40분)", desc: "밤 운전이라 서두르지 않기.", badges: [["mom", "늦지 않게"]] }
+        ], stay: "온나 2박차" },
+      { id: "d3", date: "2027-01-16", tab: "Day 3", tabSub: "1.16 토", title: "츄라우미 수족관 당일치기", area: "북부",
+        note: "온나 → 모토부 약 50분(허가 IC 경유). 수족관을 보고 저녁 전에 숙소로 돌아옵니다.",
+        route: ["온나 숙소", "미치노에키 교다", "키시모토 식당", "츄라우미 수족관", "비세 후쿠기 가로수길", "온나 숙소"],
+        items: [
+          { id: "depart3", time: "09:40", title: "북부로 출발" },
+          { id: "kyoda", time: "10:10", title: "미치노에키 교다 휴게 (약 30분)", desc: "화장실·간식. " + link("구글 지도", "Michi-no-Eki Kyoda") },
+          { id: "kishimoto", time: "11:15", title: "점심 — 키시모토 식당 (교다에서 약 30분)", desc: "100년 넘은 오키나와 소바 노포. 줄이 있으면 남편이 줄 서고 아내는 차에서 쉬기. " + link("구글 지도", "Kishimoto Shokudo Motobu") },
+          { id: "churaumi", time: "12:30", title: "츄라우미 수족관", desc: "1월 08:30~18:30, 최종입장 17:30. 쿠로시오 대수조 앞 의자에서 쉬어 가기. " + link("구글 지도", "Okinawa Churaumi Aquarium"), badges: [["mom", "실내·의자 많음"], ["money", "요금 공식 확인"]] },
+          { id: "bise", time: "15:15", title: "(선택) 비세 후쿠기 가로수길 (20~30분)", desc: "평탄한 나무 터널 길. " + link("구글 지도", "Bise Fukugi Tree Road") },
+          { id: "back3", time: "16:00", title: "온나 숙소로 복귀 (약 1시간)" },
+          { id: "rest3", time: "17:00", title: "숙소 휴식" },
+          { id: "dinner3", time: "18:30", title: "저녁 — 리조트 또는 숙소 근처", desc: "아구 돼지 샤브샤브처럼 익힌 메뉴 추천." }
+        ], stay: "온나 3박차" },
+      B_D4, D5_ONNA],
+    C: [DAYS[0],
+      { id: "d2", date: "2027-01-15", tab: "Day 2", tabSub: "1.15 금", title: "미나토가와 카페 골목 · 육아용품 쇼핑", area: "중부",
+        note: "북부 대신 카페·쇼핑에 하루를 씁니다. 숙소에서 15분 안쪽만 움직이고 오후엔 쉽니다.",
+        route: ["차탄 숙소", "미나토가와 스테이트사이드 타운", "아카짱혼포", "블루씰", "차탄 숙소", "선셋비치"],
+        items: [
+          { id: "brunch2", time: "09:30", title: "브런치 — 바다 전망 카페", desc: link("Seaside Cafe Hanon", "Seaside Cafe Hanon Chatan") + " 또는 " + link("GOOD DAY COFFEE", "Good Day Coffee Chatan") + ". 계란은 완전히 익혀 주문." },
+          { id: "minatogawa", time: "11:00", title: "미나토가와 스테이트사이드 타운 (차 약 15분)", desc: "옛 외국인 주택을 고친 카페·잡화점 골목. 평지라 걷기 편합니다. " + link("구글 지도", "Minatogawa Stateside Town") },
+          { id: "lunch2", time: "12:15", title: "점심 — 골목 안 카페", desc: "대기 짧은 곳으로. 오래 서 있지 않기." },
+          { id: "akachan2", time: "13:30", title: "아카짱혼포 PARCO CITY 육아용품 (약 10분)", desc: "1~2시간. 큰 짐은 박스 크기·수하물 규정 확인. " + link("구글 지도", "Akachan Honpo Urasoe Parco City") },
+          { id: "blueseal2", time: "15:30", title: "블루씰 마키미나토 본점", desc: "돌아오는 길 아이스크림. " + link("구글 지도", "Blue Seal Makiminato") },
+          { id: "rest2", time: "16:15", title: "숙소 휴식" },
+          { id: "sunset2", time: "17:45", title: "선셋비치 일몰 · 아메리칸빌리지", desc: link("구글 지도", "American Village Chatan") },
+          { id: "dinner2", time: "18:30", title: "저녁 — 차탄", desc: "후보: " + link("하마야 소바", "浜屋そば 北谷") + ", " + link("얏빠리 스테이크", "やっぱりステーキ 北谷") + "(웰던)." }
+        ], stay: "차탄 2박차" },
+      { id: "d3", date: "2027-01-16", tab: "Day 3", tabSub: "1.16 토", title: "만좌모 · 온나 바다 → 나하로", area: "중부→나하",
+        note: "차탄 → 만좌모 약 40분, 온나 → 나하 약 1시간. 이 옵션은 츄라우미 수족관이 빠집니다. 꼭 보고 싶다면 이날 수족관에 갈 수 있지만 차탄 → 모토부 1시간 30분, 모토부 → 나하 1시간 40분으로 운전이 깁니다.",
+        route: ["차탄 숙소", "만좌모", "온나노에키", "오키나와 소바 EIBUN", "나하 숙소", "국제거리"],
+        items: [
+          { id: "checkout3", time: "09:30", title: "체크아웃 · 북쪽 해안으로" },
+          { id: "manzamo3", time: "10:15", title: "만좌모 (차 약 40분)", desc: "코끼리 코 모양 절벽. 주차장에서 평지로 10분. " + link("구글 지도", "Cape Manzamo") },
+          { id: "onna-eki3", time: "11:00", title: "온나노에키 · 간식", desc: "휴게소 시장. 간식·기념품. " + link("구글 지도", "Onna no Eki Nakayukui Market") },
+          { id: "to-naha3", time: "11:45", title: "나하로 이동 (약 1시간)" },
+          { id: "lunch3", time: "13:00", title: "점심 — 오키나와 소바 EIBUN", desc: "대기 길면 숙소 근처로. " + link("구글 지도", "Okinawa Soba EIBUN Naha") },
+          { id: "naha-in", time: "14:30", title: "나하 숙소 체크인 · 휴식", desc: "국제거리 걸어갈 수 있는 곳이면 저녁에 차를 안 써도 됩니다.", badges: [["todo", "숙소 미예약"]] },
+          { id: "kokusai3", time: "17:30", title: "국제거리 짧게 산책", desc: "평탄한 큰길. 30~40분만. " + link("구글 지도", "Kokusai Street Naha") },
+          { id: "dinner3", time: "18:30", title: "저녁 — 국제거리 주변", desc: "아구 돼지 샤브샤브처럼 익힌 메뉴 추천." }
+        ], stay: "나하 1박차 (미예약 · 가정)" },
+      { id: "d4", date: "2027-01-17", tab: "Day 4", tabSub: "1.17 일", title: "슈리성 · 츠보야 · 세나가지마 일몰", area: "나하",
+        note: "슈리성 정전은 이 옵션에선 <b>1/17(일) 오전</b>으로 예약합니다. 나하 안에서 15~20분씩만 움직입니다.",
+        route: ["나하 숙소", "슈리성 공원", "미사토우둔", "츠보야 야치문 거리", "세나가지마", "나하 숙소"],
+        items: [
+          { id: "breakfast4", time: "09:00", title: "느긋한 조식" },
+          { id: "to-shuri", time: "10:15", title: "슈리성으로 이동 (약 20분)" },
+          SHURI_ITEM,
+          { id: "lunch4", time: "12:30", title: "점심 — 슈리사보 미사토우둔", desc: "옛 가옥 정원에서 먹는 오키나와 소바. " + link("구글 지도", "Shuri Sabo Misato Udun") },
+          { id: "tsuboya", time: "14:00", title: "츠보야 야치문 거리 (약 15분)", desc: "도자기 공방 골목. 완만한 돌길이라 짧게. " + link("구글 지도", "Tsuboya Yachimun Street") },
+          { id: "rest4", time: "15:15", title: "숙소 휴식" },
+          { id: "senaga4", time: "17:15", title: "세나가지마 우미카지테라스 · 일몰 (약 20분)", desc: "바다 위 하얀 상점가. 아래쪽 주차장에 세우고 위층까지 무리하지 않기. " + link("구글 지도", "Senagajima Umikaji Terrace") },
+          { id: "dinner4", time: "18:30", title: "저녁 — 마지막 밤", desc: "세나가지마 안 식당 또는 나하 숙소 근처. 미리 예약." }
+        ], stay: "나하 2박차" },
+      D5_NAHA],
+    D: [DAYS[0], DAYS[1],
+      { id: "d3", date: "2027-01-16", tab: "Day 3", tabSub: "1.16 토", title: "북부로 · 츄라우미 수족관 → 온나", area: "북부→온나",
+        note: "차탄 → 모토부 약 1시간 30분, 수족관 → 온나 약 1시간. 토요일이라 수족관은 오후가 비교적 덜 붐빕니다.",
+        route: ["차탄 숙소", "미치노에키 교다", "키시모토 식당", "츄라우미 수족관", "비세 후쿠기 가로수길", "온나 숙소"],
+        items: DAYS[2].items.filter(function (it) { return it.id !== "motobu-in" && it.id !== "dinner3"; }).concat([
+          { id: "to-onna3", time: "16:15", title: "온나로 이동 (약 1시간)" },
+          { id: "onna-in", time: "17:15", title: "온나 리조트 체크인 · 휴식", badges: [["todo", "숙소 미예약"]] },
+          { id: "dinner3", time: "18:45", title: "저녁 — 리조트 안", desc: "이동한 날이라 숙소 안에서. 익힌 메뉴 추천." }
+        ]), stay: "온나 1박차 (미예약 · 가정)" },
+      Object.assign({}, B_D4, { stay: "온나 2박차" }), D5_ONNA]
+  };
+  var curPlan = store.get("oki-trip-plan-v1", "A"); if (PLAN_KEYS.indexOf(curPlan) < 0) curPlan = "A";
+  function planDays() { return PLANS[curPlan]; }
+  function checkKey(d, it) { return (curPlan === "A" ? "" : curPlan + "-") + d.id + "-" + it.id; }
+  var PLAN_FOOD = {
+    A: [FOOD_DAYS, FOOD],
+    B: [[["d1", "Day 1 · 1.14 목", "온나 도착 저녁", "온나 숙소 기준"], ["d2", "Day 2 · 1.15 금", "슈리·우라소에·차탄", "온나에서 왕복"], ["d3", "Day 3 · 1.16 토", "수족관 당일치기", "온나에서 왕복"], ["d4", "Day 4 · 1.17 일", "고우리섬·만좌모", "온나 숙소 기준"], ["d5", "Day 5 · 1.18 월", "공항 가는 길", "온나 숙소 출발 기준"]],
+      [["d1", "온나노에키 나카유쿠이 시장", "Onna no Eki Nakayukui Market", "차 약 5분", "휴게소 시장. 저녁엔 일찍 닫을 수 있어 늦은 도착이면 리조트 레스토랑이나 편의점이 현실적."],
+       ["d2", "슈리사보 미사토우둔", "Shuri Sabo Misato Udun", "온나에서 약 1시간 · 슈리성에서 걸어서", "옛 가옥 정원에서 먹는 오키나와 소바."],
+       ["d2", "CLIMAX COFFEE", "Climax Coffee Chatan Depot Island", "온나에서 약 40분 · 아메리칸빌리지", "바닷가 카페. 디카페인 여부 확인."],
+       ["d2", "Transit Café", "Transit Cafe Chatan", "온나에서 약 40분", "선셋 비치 쪽 바다 전망 저녁."],
+       ["d2", "얏빠리 스테이크", "やっぱりステーキ 北谷", "온나에서 약 40분", "오키나와식 스테이크 체인. 웰던으로."],
+       ["d3", "키시모토 식당", "Kishimoto Shokudo Motobu", "온나에서 약 50분", "100년 넘은 오키나와 소바 노포."],
+       ["d4", "Kouri Shrimp", "Kouri Shrimp", "온나에서 약 1시간", "갈릭 새우 플레이트. 익힌 요리라 무난."],
+       ["d4", "카진호우", "Cafe Kajinhou Motobu", "온나에서 약 50분", "언덕 위 바다 전망 피자 카페. 영업일 확인."],
+       ["d5", "온나노에키 나카유쿠이 시장", "Onna no Eki Nakayukui Market", "차 약 5분", "출발 전 간식·기념품."],
+       ["d5", "세나가지마 우미카지테라스", "Senagajima Umikaji Terrace", "온나에서 약 1시간 10분 · 공항 15분 전", "귀국 전 점심. 비행기 이착륙이 보이는 자리."],
+       ["d5", "포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 안", "출국 전 간식."]]],
+    C: [[FOOD_DAYS[0], ["d2", "Day 2 · 1.15 금", "카페 골목·쇼핑", "차탄 숙소 기준"], ["d3", "Day 3 · 1.16 토", "만좌모 → 나하", "이동하는 날"], ["d4", "Day 4 · 1.17 일", "슈리·츠보야·세나가지마", "나하 숙소 기준"], ["d5", "Day 5 · 1.18 월", "공항 가는 길", "나하 숙소 출발 기준"]],
+      FOOD.filter(function (f) { return f[0] === "d1"; }).concat([
+       ["d2", "Seaside Cafe Hanon", "Seaside Cafe Hanon Chatan", "차 약 7분", "바다 전망 팬케이크 브런치. 계란은 완전히 익혀 주문."],
+       ["d2", "GOOD DAY COFFEE", "Good Day Coffee Chatan", "차 약 8분", "로컬 주택가 브런치."],
+       ["d2", "미나토가와 스테이트사이드 타운", "Minatogawa Stateside Town", "차 약 15분", "외국인 주택 카페·잡화 골목. 점심은 대기 짧은 곳으로."],
+       ["d2", "블루씰 마키미나토 본점", "Blue Seal Makiminato", "차 약 15분", "자색고구마·염화 맛 아이스크림."],
+       ["d2", "하마야 소바", "浜屋そば 北谷", "차 약 7분", "현지인이 많이 가는 소바집. 영업시간 확인."],
+       ["d2", "얏빠리 스테이크", "やっぱりステーキ 北谷", "차 약 10분", "저녁 후보. 웰던으로."],
+       ["d3", "온나노에키 나카유쿠이 시장", "Onna no Eki Nakayukui Market", "차탄에서 약 45분 · 만좌모에서 5분", "휴게소 간식."],
+       ["d3", "오키나와 소바 EIBUN", "Okinawa Soba EIBUN Naha", "나하 숙소에서 약 10분", "나하 도착 점심."],
+       ["d4", "슈리사보 미사토우둔", "Shuri Sabo Misato Udun", "나하 숙소에서 약 20분", "슈리성 바로 옆 정원 소바."],
+       ["d4", "세나가지마 우미카지테라스", "Senagajima Umikaji Terrace", "나하 숙소에서 약 20분", "일몰과 마지막 저녁."],
+       ["d5", "아시비나 아울렛 푸드코트", "Okinawa Outlet Mall Ashibinaa", "나하 숙소에서 약 20분 · 공항 15분 전", "점심과 마지막 쇼핑."],
+       ["d5", "포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 안", "출국 전 간식."]])],
+    D: [[FOOD_DAYS[0], FOOD_DAYS[1], ["d3", "Day 3 · 1.16 토", "수족관 → 온나", "이동하는 날"], ["d4", "Day 4 · 1.17 일", "고우리섬·만좌모", "온나 숙소 기준"], ["d5", "Day 5 · 1.18 월", "공항 가는 길", "온나 숙소 출발 기준"]], null]
+  };
+  PLAN_FOOD.D[1] = FOOD.filter(function (f) { return f[0] === "d1" || f[0] === "d2"; }).concat(
+    [["d3", "키시모토 식당", "Kishimoto Shokudo Motobu", "차탄에서 약 1시간 20분", "100년 넘은 오키나와 소바 노포. 장작불 국물."]],
+    PLAN_FOOD.B[1].filter(function (f) { return f[0] === "d4" || f[0] === "d5"; }));
+
   var PREP = [
     ["지금", "산부인과 담당의 상담: 여행 가능 여부, 1월 중순 주수, 영문 소견서 필요 여부", "2026-12-20"],
     ["지금", "항공권 예약 (통로석) + 그 항공사의 임신부 규정 확인", "2026-12-20"],
@@ -693,34 +849,76 @@ footer a { color: var(--faint); }
     return "<tr><td><b>"+f[0].replace(/ \(추천\)/,"")+"</b></td><td>"+fl[0]+" "+f[2]+" 출발<br><b>버스 "+hm(b.out)+"</b> 탑승 · 집 "+hm(b.out-35)+" 출발 · 공항 "+hm(b.out+100)+" 도착</td><td>"+fl[1]+" "+f[5]+" 인천 도착<br><b>버스 "+hm(b.back)+"</b> 탑승 · 집 "+hm(b.back+125)+"쯤 도착</td></tr>";}).join("");
   function syncMaps(){
     var ch=["차탄 숙소 · "+CHATAN[selection.c][0],CH_Q[selection.c]], mo=["모토부 숙소 · "+MOTOBU[selection.m][0],MO_Q[selection.m]];
-    DAYS[0].map=[["나하공항","Naha Airport"],ch,["아메리칸빌리지","American Village Chatan"]];
-    DAYS[1].map=[ch,["슈리성 공원","Shurijo Castle Park"],["슈리사보 미사토우둔","Shuri Sabo Misato Udun"],["아카짱혼포 PARCO CITY","Akachan Honpo Urasoe Parco City"],ch];
-    DAYS[2].map=[ch,["미치노에키 교다","Michi-no-Eki Kyoda"],["키시모토 식당","Kishimoto Shokudo Motobu"],["츄라우미 수족관","Okinawa Churaumi Aquarium"],["비세 후쿠기 가로수길","Bise Fukugi Tree Road"],mo];
-    DAYS[3].map=[mo,["야에다케 벚꽃길","Yaedake Sakura no Mori Park"],["고우리 대교","Kouri Bridge"],["Kouri Shrimp","Kouri Shrimp"],mo];
-    DAYS[4].map=minutes(FLIGHTS[selection.f][4])>=960?[mo,["온나노에키 (점심)","Onna no Eki Nakayukui Market"],["나하공항 (렌터카 반납)","Naha Airport"]]:[mo,["나하공항 (렌터카 반납)","Naha Airport"]];
+    var on=["온나 숙소 (해변 리조트 가정)","Onna Village Okinawa"], na=["나하 숙소 (국제거리 부근 가정)","Kokusai Street Naha"];
+    var P=function(l,q){return [l,q];}, AP=P("나하공항","Naha Airport"), APR=P("나하공항 (렌터카 반납)","Naha Airport");
+    var SHURI=P("슈리성 공원","Shurijo Castle Park"), MISATO=P("슈리사보 미사토우둔","Shuri Sabo Misato Udun"), AKA=P("아카짱혼포 PARCO CITY","Akachan Honpo Urasoe Parco City"), AV=P("아메리칸빌리지","American Village Chatan");
+    var KYODA=P("미치노에키 교다","Michi-no-Eki Kyoda"), KISHI=P("키시모토 식당","Kishimoto Shokudo Motobu"), CHURA=P("츄라우미 수족관","Okinawa Churaumi Aquarium"), BISE=P("비세 후쿠기 가로수길","Bise Fukugi Tree Road");
+    var ONNAEKI=P("온나노에키","Onna no Eki Nakayukui Market"), SENAGA=P("세나가지마","Senagajima Umikaji Terrace"), MANZA=P("만좌모","Cape Manzamo");
+    var afternoon=minutes(FLIGHTS[selection.f][4])>=900;
+    DAYS[0].map=[AP,ch,AV];
+    DAYS[1].map=[ch,SHURI,MISATO,AKA,ch];
+    DAYS[2].map=[ch,KYODA,KISHI,CHURA,BISE,mo];
+    DAYS[3].map=[mo,P("야에다케 벚꽃길","Yaedake Sakura no Mori Park"),P("고우리 대교","Kouri Bridge"),P("Kouri Shrimp","Kouri Shrimp"),mo];
+    DAYS[4].map=minutes(FLIGHTS[selection.f][4])>=960?[mo,P("온나노에키 (점심)","Onna no Eki Nakayukui Market"),APR]:[mo,APR];
+    D1_ONNA.map=[AP,on];
+    PLANS.B[1].map=[on,SHURI,MISATO,AKA,AV,on];
+    PLANS.B[2].map=[on,KYODA,KISHI,CHURA,BISE,on];
+    B_D4.map=PLANS.D[3].map=[on,P("고우리 대교","Kouri Bridge"),P("Kouri Shrimp","Kouri Shrimp"),on,MANZA];
+    D5_ONNA.map=afternoon?[on,ONNAEKI,P("세나가지마 (점심)","Senagajima Umikaji Terrace"),APR]:[on,APR];
+    PLANS.C[1].map=[ch,P("미나토가와 스테이트사이드 타운","Minatogawa Stateside Town"),AKA,P("블루씰 마키미나토","Blue Seal Makiminato"),ch];
+    PLANS.C[2].map=[ch,MANZA,ONNAEKI,P("오키나와 소바 EIBUN","Okinawa Soba EIBUN Naha"),na];
+    PLANS.C[3].map=[na,SHURI,MISATO,P("츠보야 야치문 거리","Tsuboya Yachimun Street"),SENAGA,na];
+    D5_NAHA.map=afternoon?[na,P("아시비나 아울렛 (점심)","Okinawa Outlet Mall Ashibinaa"),APR]:[na,APR];
+    PLANS.D[2].map=[ch,KYODA,KISHI,CHURA,BISE,on];
   }
-  function syncFlight(){
-    var f=FLIGHTS[selection.f],out=minutes(f[2]),arr=minutes(f[3]),back=minutes(f[4]);
-    var d1=DAYS[0],d5=DAYS[4];
-    var bt=busTimes(f), busOut=bt.out, busBack=bt.back;
-    d1.title="입국 · 차탄 바닷가"; d1.note="<b>검토 중인 항공:</b> "+f[6].split(" / ")[0]+" "+f[2]+" → "+f[3]+". 공항 도착 2시간 30분 전 목표, 렌터카 수령·이동에 여유를 둡니다. 세나가지마는 이른 도착 시에만 선택.";
-    d1.route=["집","포스코더샵·롯데캐슬","8837 공항버스","인천공항","나하공항","렌터카","차탄 숙소","아메리칸빌리지"];
+  function buildD1(d1,kind,f){
+    var arr=minutes(f[3]), busOut=busTimes(f).out, onna=kind==="onna";
+    d1.title=onna?"입국 · 온나 리조트로":"입국 · 차탄 바닷가";
+    d1.note="<b>검토 중인 항공:</b> "+f[6].split(" / ")[0]+" "+f[2]+" → "+f[3]+". 공항 도착 2시간 30분 전 목표, 렌터카 수령·이동에 여유를 둡니다."+(onna?" 공항에서 온나까지 약 1시간~1시간 10분(오키나와 자동차도 이시카와 IC).":" 세나가지마는 이른 도착 시에만 선택.");
+    d1.route=["집","포스코더샵·롯데캐슬","8837 공항버스","인천공항","나하공항","렌터카"].concat(onna?["온나 숙소"]:["차탄 숙소","아메리칸빌리지"]);
     d1.items=[
       {id:"leave-home",time:hm(busOut-35),title:"집 출발 → 포스코더샵·롯데캐슬 정류장",desc:"걸어서 20~25분 + 대기 10분. 짐이 많고 이른 시간이라 택시(약 5분)를 권합니다.",badges:[["mom","택시 권장"]]},
       {id:"to-icn",time:hm(busOut),title:"공항버스 8837 탑승 (목표 시각)",desc:"인천공항까지 약 1시간 40분. 1/14(목) 평일 시간표에서 이 시각 직전 차를 버스타고 앱으로 예매. 정류장 이름은 '동탄역(롯데캐슬)'.",badges:[["todo","버스 미예매"]]},
       {id:"icn-arrive",time:hm(busOut+100),title:"인천공항 도착 · 출국 수속",desc:"출발 약 2시간 30분 전 도착 목표. 터미널 확인(티웨이·이스타 T1, 진에어 T2)."},
       {id:"flight-out",time:f[2],title:"인천 출발 → 나하 "+f[3],desc:"통로석·수분 섭취·가벼운 다리 운동. 검토편 "+f[6].split(" / ")[0],badges:[["todo","항공 미예약"]]},
       {id:"arrive",time:f[3],title:"나하공항 도착 · 입국",desc:"Visit Japan Web QR 준비."},
-      {id:"rentacar",time:hm(arr+75),title:"렌터카 픽업 (예상)",desc:"입국·셔틀·대기 상황에 따라 지연될 수 있습니다.",badges:[["todo","렌터카 미예약"]]},
+      {id:"rentacar",time:hm(arr+75),title:"렌터카 픽업 (예상)",desc:"입국·셔틀·대기 상황에 따라 지연될 수 있습니다.",badges:[["todo","렌터카 미예약"]]}
+    ].concat(onna?[
+      {id:"onna-in",time:hm(arr>=960?arr+145:Math.max(900,arr+160)),title:"온나 리조트 체크인 · 휴식",desc:arr>=960?"저녁 도착이라 렌터카 픽업 후 숙소로 바로 갑니다(약 1시간~1시간 10분, 야간 고속도로).":"이른 도착이면 가는 길에 세나가지마를 들를 수 있습니다.",badges:[["todo","숙소 미예약"]]},
+      {id:"dinner1",time:hm(arr>=960?arr+175:Math.max(1110,arr+220)),title:arr>=960?"늦은 저녁 — 리조트 안에서 가볍게":"저녁 — 리조트 또는 숙소 근처",desc:"온나는 밤늦게 여는 식당이 적습니다. 리조트 레스토랑 라스트오더를 미리 확인하고, 늦으면 편의점이나 룸서비스로."}
+    ]:[
       {id:"chatan-in",time:hm(arr>=960?arr+120:Math.max(900,arr+150)),title:"차탄 숙소 체크인 · 휴식",desc:arr>=960?"저녁 도착이라 렌터카 픽업 후 숙소로 바로 갑니다(약 40~60분).":"이른 도착이면 세나가지마를 선택할 수 있으나 늦은 도착이면 숙소 직행.",badges:[["todo","숙소 미예약"]]},
       {id:"dinner1",time:hm(arr>=960?arr+150:Math.max(1110,arr+210)),title:arr>=960?"늦은 저녁 — 숙소 근처에서 가볍게":"저녁 — 숙소 주변",desc:(arr>=960?"아메리칸빌리지에서 가까운 곳으로 짧게. 늦게까지 하는지 영업시간 확인, 피곤하면 편의점·룸서비스로. ":"아메리칸빌리지에서 식사. 여유가 있으면 바다 산책. ")+link("카페·식당 지도","American Village Chatan")}
-    ];
-    d5.note="<b>검토 중인 귀국편:</b> "+f[6].split(" / ")[1]+" "+f[4]+" → "+f[5]+". 모토부에서 직접 공항으로 이동합니다. 렌터카 반납 목표는 출발 3시간 15분 전, 공항 터미널 도착 목표는 2시간 30분 전입니다. 교통·주유·셔틀·면세품 확인에 따라 더 일찍 출발하세요.";
-    d5.route=["모토부 숙소","주유","렌터카 반납","나하공항","인천공항","8837 공항버스","포스코더샵·롯데캐슬","집"];
-    d5.items=[
-      back>=900?{id:"slow-morning5",time:hm(Math.min(540,back-345-90)),title:"느긋한 조식 · 리조트 해변 산책",desc:"오후 귀국편이라 마지막 아침은 서두르지 않습니다. 짐은 전날 밤에 미리 정리."}:null,
-      {id:"checkout5",time:hm(back>=960?back-375:back-345),title:"체크아웃 · 공항 방향 출발",desc:back<780?"오전 귀국편은 이른 출발이 필요합니다. 조식은 포장 또는 공항에서.":"조식 후 출발. 휴게소는 여유가 있을 때만."},
-      back>=960?{id:"onna-eki5",time:hm(back-300),title:"가는 길 온나노에키 · 점심",desc:"휴게소 시장에서 가볍게 점심·간식. 40분 안쪽으로. "+link("구글 지도","Onna no Eki Nakayukui Market")}:null,
+    ]);
+  }
+  var LAST_NAME={motobu:"모토부",onna:"온나",naha:"나하"};
+  function buildD5(d5,kind,f){
+    var back=minutes(f[4]), busBack=busTimes(f).back, name=LAST_NAME[kind], pm=back>=900;
+    var drive={motobu:"약 1시간 30분~1시간 40분",onna:"약 1시간~1시간 10분",naha:"약 15~20분"}[kind];
+    d5.note="<b>검토 중인 귀국편:</b> "+f[6].split(" / ")[1]+" "+f[4]+" → "+f[5]+". "+name+" 숙소에서 공항까지 "+drive+". 렌터카 반납 목표는 출발 3시간 15분 전, 공항 터미널 도착 목표는 2시간 30분 전입니다. 교통·주유·셔틀·면세품 확인에 따라 더 일찍 출발하세요.";
+    var head, mid;
+    if(kind==="motobu"){
+      mid=back>=960?["온나노에키"]:[];
+      head=[
+        pm?{id:"slow-morning5",time:hm(Math.min(540,back-345-90)),title:"느긋한 조식 · 리조트 해변 산책",desc:"오후 귀국편이라 마지막 아침은 서두르지 않습니다. 짐은 전날 밤에 미리 정리."}:null,
+        {id:"checkout5",time:hm(back>=960?back-375:back-345),title:"체크아웃 · 공항 방향 출발",desc:back<780?"오전 귀국편은 이른 출발이 필요합니다. 조식은 포장 또는 공항에서.":"조식 후 출발. 휴게소는 여유가 있을 때만."},
+        back>=960?{id:"onna-eki5",time:hm(back-300),title:"가는 길 온나노에키 · 점심",desc:"휴게소 시장에서 가볍게 점심·간식. 40분 안쪽으로. "+link("구글 지도","Onna no Eki Nakayukui Market")}:null];
+    }else if(kind==="onna"){
+      mid=pm?["온나노에키","세나가지마"]:[];
+      head=[
+        pm?{id:"slow-morning5",time:hm(Math.min(540,back-400)),title:"느긋한 조식 · 해변 산책",desc:"짐은 전날 밤에 미리 정리."}:null,
+        {id:"checkout5",time:hm(pm?back-360:back-300),title:"체크아웃 · 공항 방향 출발",desc:back<780?"오전 귀국편은 이른 출발이 필요합니다. 조식은 포장 또는 공항에서.":"공항까지 약 1시간~1시간 10분."},
+        pm?{id:"onna-eki5",time:hm(back-350),title:"온나노에키 · 간식·기념품 (20분)",desc:"숙소에서 차로 약 5분. "+link("구글 지도","Onna no Eki Nakayukui Market")}:null,
+        pm?{id:"senaga5",time:hm(back-255),title:"세나가지마 우미카지테라스 · 점심",desc:"공항에서 차로 약 15분. 아래쪽 주차장에 세우고 위층까지 무리하지 않기. "+link("구글 지도","Senagajima Umikaji Terrace")}:null];
+    }else{
+      mid=pm?["아시비나 아울렛"]:[];
+      head=[
+        pm?{id:"slow-morning5",time:hm(Math.min(540,back-360)),title:"느긋한 조식",desc:"공항이 가까워 마지막 아침이 가장 여유로운 옵션입니다."}:null,
+        {id:"checkout5",time:hm(pm?back-300:back-250),title:"체크아웃",desc:"공항까지 약 15~20분."},
+        pm?{id:"ashibinaa5",time:hm(back-285),title:"아시비나 아울렛 · 점심과 마지막 쇼핑",desc:"공항에서 차로 약 15분. 푸드코트에서 점심, 1시간 안쪽으로. "+link("구글 지도","Okinawa Outlet Mall Ashibinaa")}:null];
+    }
+    d5.route=[name+" 숙소"].concat(mid,["주유","렌터카 반납","나하공항","인천공항","8837 공항버스","포스코더샵·롯데캐슬","집"]);
+    d5.items=head.concat([
       {id:"to-airport",time:hm(back-220),title:"공항 인근 주유",desc:"렌터카 가득 반납 조건 확인. 이동·교통 상황에 따라 시간을 앞당기세요."},
       {id:"return-car",time:hm(back-195),title:"렌터카 반납 · 셔틀",badges:[["mom","여유 있게"]]},
       {id:"checkin5",time:hm(back-150),title:"나하공항 출국 수속",desc:"면세품 세관 확인과 위탁수하물 순서를 공항에서 확인. "+link("공항 간식","Pork Tamago Onigiri Naha Airport")},
@@ -728,8 +926,12 @@ footer a { color: var(--faint); }
       {id:"icn-return",time:f[5],title:"인천공항 도착 · 입국·수하물",desc:"입국 심사와 짐 찾기에 40~60분 정도 잡습니다."},
       {id:"bus-home",time:hm(busBack),title:"공항버스 8837 탑승 → 동탄 (목표 시각)",desc:"1/18(월) 평일 시간표에서 이 시각 이후 차를 예매. 지연을 대비해 너무 촉박한 차는 피하고, 막차(22시 무렵)를 확인해 두세요.",badges:[["todo","버스 미예매"]]},
       {id:"home",time:hm(busBack+125),title:"포스코더샵·롯데캐슬 하차 → 집",desc:"버스 약 1시간 40분 + 집까지 걸어서 20~25분. 저녁이고 피곤하니 택시를 권합니다.",badges:[["mom","택시 권장"]]}
-    ];
-    d5.items=d5.items.filter(Boolean);
+    ]).filter(Boolean);
+  }
+  function syncFlight(){
+    var f=FLIGHTS[selection.f];
+    buildD1(DAYS[0],"chatan",f); buildD1(D1_ONNA,"onna",f);
+    buildD5(DAYS[4],"motobu",f); buildD5(D5_ONNA,"onna",f); buildD5(D5_NAHA,"naha",f);
     syncMaps();
   }
   /* label flight table cells for stacked mobile view */
@@ -756,13 +958,13 @@ footer a { color: var(--faint); }
 
   var tabsEl = document.getElementById("tabs"), main = document.getElementById("main");
   function renderTabs(active) {
-    tabsEl.innerHTML = DAYS.map(function (d) {
-      var done = d.items.filter(function (it) { return checks[d.id + "-" + it.id]; }).length;
+    tabsEl.innerHTML = planDays().map(function (d) {
+      var done = d.items.filter(function (it) { return checks[checkKey(d, it)]; }).length;
       return '<button class="tab" role="tab" type="button" data-id="' + d.id + '" aria-selected="' + (d.id === active) + '"><span class="d">' + d.tab + " · " + d.tabSub + '</span><span class="t">' + d.area + '</span><span class="prog">' + done + "/" + d.items.length + " 완료</span></button>";
     }).join("");
   }
   function showDay(id) {
-    var d = DAYS.filter(function (x) { return x.id === id; })[0] || DAYS[0];
+    var days = planDays(), d = days.filter(function (x) { return x.id === id; })[0] || days[0];
     store.set("oki-trip-day-v1", d.id);
     renderTabs(d.id);
     var st = stateOf(d);
@@ -775,7 +977,7 @@ footer a { color: var(--faint); }
     h += '<div class="day-tools"><a class="place-link" href="' + dirUrl(d.map) + '" target="_blank" rel="noopener">구글 지도 길찾기 열기 (경유지 포함)</a><button class="utility-btn" type="button" data-all="1">상세 모두 펼치기</button><button class="utility-btn" type="button" data-all="0">모두 접기</button></div>';
     h += '<ol class="tl">';
     d.items.forEach(function (it, i) {
-      var key = d.id + "-" + it.id, on = !!checks[key];
+      var key = checkKey(d, it), on = !!checks[key];
       var cls = (on ? " done" : "") + (i === st.cur ? " current" : i === st.nxt ? " next" : "");
       var tag = i === st.cur ? '<span class="state current">현재</span>' : i === st.nxt ? '<span class="state next">다음</span>' : "";
       h += '<li class="slot' + cls + '"><div class="time">' + it.time + '</div><div class="card"><div class="act"><button class="check" type="button" role="checkbox" aria-checked="' + on + '" aria-label="' + it.title + ' 완료" data-key="' + key + '"></button><div class="body"><div class="title">' + it.title + tag + "</div>";
@@ -791,7 +993,7 @@ footer a { color: var(--faint); }
   tabsEl.addEventListener("click", function (e) { var b = e.target.closest(".tab"); if (b) showDay(b.getAttribute("data-id")); });
   tabsEl.addEventListener("keydown", function (e) {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    var ids = DAYS.map(function (d) { return d.id; }), i = ids.indexOf(store.get("oki-trip-day-v1", "d1"));
+    var ids = planDays().map(function (d) { return d.id; }), i = ids.indexOf(store.get("oki-trip-day-v1", "d1"));
     i = (i + (e.key === "ArrowRight" ? 1 : -1) + ids.length) % ids.length; showDay(ids[i]);
     var t = tabsEl.querySelector('[data-id="' + ids[i] + '"]'); if (t) t.focus();
   });
@@ -807,6 +1009,17 @@ footer a { color: var(--faint); }
   /* start day: today's trip day if travelling, else last viewed */
   var todayT = nowTokyo().date, startDay = store.get("oki-trip-day-v1", "d1");
   DAYS.forEach(function (d) { if (d.date === todayT) startDay = d.id; });
+  var planTabsEl = document.getElementById("planTabs");
+  function renderPlans() {
+    planTabsEl.innerHTML = '<span class="lbl">숙소 옵션</span>' + PLAN_KEYS.map(function (k) { return '<button class="ptab" role="tab" type="button" data-plan="' + k + '" aria-selected="' + (k === curPlan) + '"><b>' + k + '</b>' + PLAN_META[k].sub + "</button>"; }).join("");
+    document.getElementById("planDesc").innerHTML = PLAN_META[curPlan].desc + " 일정·지도·맛집이 이 옵션 기준으로 바뀝니다.";
+  }
+  planTabsEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".ptab"); if (!b) return;
+    curPlan = b.getAttribute("data-plan"); store.set("oki-trip-plan-v1", curPlan);
+    renderPlans(); renderFood(); refreshPlan();
+  });
+  renderPlans();
   showDay(startDay);
 
   /* bookings chips */
@@ -815,12 +1028,16 @@ footer a { color: var(--faint); }
   ].map(function (c) { return '<span class="chip"><span class="dot ' + c[0] + '"></span>' + c[1] + "</span>"; }).join("");
 
   /* food */
-  document.getElementById("foodList").innerHTML = FOOD_DAYS.map(function (d) {
-    var rows = FOOD.filter(function (f) { return f[0] === d[0]; });
+  function renderFood() {
+  var pf = PLAN_FOOD[curPlan];
+  document.getElementById("foodList").innerHTML = '<p class="desc" style="margin-bottom:8px"><b>옵션 ' + curPlan + ' (' + PLAN_META[curPlan].sub + ')</b> 일정 기준입니다. 위 숙소 옵션 탭을 바꾸면 이 목록도 바뀝니다.</p>' + pf[0].map(function (d) {
+    var rows = pf[1].filter(function (f) { return f[0] === d[0]; });
     return '<div class="food-day"><div class="food-day-head"><b>' + d[1] + '</b><span>' + d[2] + ' · ' + d[3] + '</span></div>' + rows.map(function (f) {
       return '<div class="food-item"><b>' + link(f[1], f[2]) + '</b><span class="drive">' + f[3] + '</span><div class="desc">' + f[4] + '</div></div>';
     }).join("") + '</div>';
   }).join("");
+  }
+  renderFood();
 
   /* prep with deadlines (local date) */
   var t0 = new Date(); var today = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
@@ -857,8 +1074,8 @@ footer a { color: var(--faint); }
     var total=budget.reduce(function(sum,b){return sum+b[1];},0);
     document.getElementById("budgetBox").innerHTML=budget.map(function(b){return '<div class="budget-row"><span>'+b[0]+'<small>'+b[2]+'</small></span><span class="amt">'+won(b[1])+'</span></div>';}).join("")+'<div class="budget-row total"><span>총 예상 비용</span><span class="amt">'+won(total)+'</span></div>';
     document.getElementById("totalStat").innerHTML=won(total)+"<small>선택 연동 · 추정</small>";
-    document.getElementById("flightNote").textContent="지금 선택한 항공 후보는 "+f[0].replace(/ \(추천\)/,"")+"("+f[6]+")이고, 가는 편 "+f[2]+" → "+f[3]+", 오는 편 "+f[4]+" → "+f[5]+"입니다. "+(minutes(f[4])<780?"오전 귀국은 모토부에서 새벽에 출발해야 해서 오후 귀국편을 권합니다.":"귀국편은 모토부에서 이동하는 날이라 오후편을 우선합니다.");
-    document.getElementById("pickSummary").textContent="항공 + 숙소 "+won(fixed)+" / 전체 "+won(total)+" · "+(total>5000000?"예산 상한 초과":total<3000000?"예산 하한 미만":"목표 300~500만원 범위")+" · "+(minutes(f[4])<780?"오전 귀국: 북부 출발이 매우 이릅니다. 오후편 권장.":"오후 귀국: 북부 이동 여유 확보.");
+    document.getElementById("flightNote").textContent="지금 선택한 항공 후보는 "+f[0].replace(/ \(추천\)/,"")+"("+f[6]+")이고, 가는 편 "+f[2]+" → "+f[3]+", 오는 편 "+f[4]+" → "+f[5]+"입니다. "+(minutes(f[4])<780?"오전 귀국은 마지막 숙소에서 아침 일찍 출발해야 해서 오후 귀국편을 권합니다.":"귀국일은 마지막 숙소에서 공항으로 이동하는 날이라 오후편을 우선합니다.");
+    document.getElementById("pickSummary").textContent="항공 + 숙소 "+won(fixed)+" / 전체 "+won(total)+" · "+(total>5000000?"예산 상한 초과":total<3000000?"예산 하한 미만":"목표 300~500만원 범위")+" · "+(minutes(f[4])<780?"오전 귀국: 마지막 숙소 출발이 이릅니다. 오후편 권장.":"오후 귀국: 공항 이동 여유 확보.")+(curPlan==="A"?"":" · 숙소비는 옵션 A(차탄·모토부) 후보 기준이라 옵션 "+curPlan+"와 다를 수 있음");
     showDay(store.get("oki-trip-day-v1","d1"));
   }
   refreshPlan();
