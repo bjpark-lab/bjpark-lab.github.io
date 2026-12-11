@@ -167,6 +167,13 @@ ul.plain li:last-child { border-bottom: 0; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { font-size: 12px; color: var(--muted); }
+.route-map { margin: 0 4px 12px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface-2); }
+.route-map-title { padding: 9px 12px; font-size: 12px; line-height: 1.8; color: var(--muted); border-bottom: 1px solid var(--border); }
+.route-map-title a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.route-map-title a b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--sea); color: #fff; font-size: 10.5px; margin-right: 2px; }
+.route-map iframe { display: block; width: 100%; height: 340px; border: 0; }
+@media (max-width: 600px) { .route-map iframe { height: 260px; } }
+html[data-view="mobile"] .route-map iframe { height: 260px; }
 td.links { font-size: 12px; } td.links a { white-space: nowrap; }
 @media (max-width: 600px) { .fltable thead { display: none; } .fltable tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); } .fltable td { display: block; border: 0; padding: 2px 0; } .fltable td[data-l]::before { content: attr(data-l) " · "; color: var(--muted); font-size: 11.5px; } }
 html[data-view="mobile"] .fltable thead { display: none; } html[data-view="mobile"] .fltable tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); } html[data-view="mobile"] .fltable td { display: block; border: 0; padding: 2px 0; } html[data-view="mobile"] .fltable td[data-l]::before { content: attr(data-l) " · "; color: var(--muted); font-size: 11.5px; }
@@ -497,7 +504,12 @@ footer a { color: var(--faint); }
 
   function gmap(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
   function link(label, q) { return '<a href="' + gmap(q) + '" target="_blank" rel="noopener">' + label + "</a>"; }
+  function mapEmbed(points) {
+    var q = points.map(function (p) { return encodeURIComponent(p[1]); });
+    return "https://maps.google.com/maps?saddr=" + q[0] + "&daddr=" + q.slice(1).join("+to:") + "&output=embed";
+  }
   function dirUrl(points) {
+    points = points.map(function (p) { return typeof p === "string" ? p : p[1]; });
     var o = points[0], d = points[points.length - 1], w = points.slice(1, -1);
     return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=" + encodeURIComponent(o) + "&destination=" + encodeURIComponent(d) + (w.length ? "&waypoints=" + encodeURIComponent(w.join("|")) : "");
   }
@@ -659,6 +671,8 @@ footer a { color: var(--faint); }
     ["이스타 오후 + 티웨이 오전",885524,"15:10","17:35","11:35","13:55","ZE633 / TW280"]
   ];
   var CHATAN = [["베셀 호텔 캄파나",274076],["레쿠 오키나와",326692],["oile by Zayra",164284]];
+  var CH_Q = ["Vessel Hotel Campana Okinawa","Lequ Okinawa Chatan Spa & Resort","oile by Zayra Chatan Okinawa"];
+  var MO_Q = ["Ala Mahaina Condo Hotel Motobu","Hotel Orion Motobu Resort & Spa","Hilton Okinawa Sesoko Resort","Churaumi Village Motobu"];
   var MOTOBU = [["알라 마하이나",433246],["오리온 모토부",500298],["힐튼 세소코",420134],["츄라우미 빌리지 (무료취소 아님)",165490]];
   function minutes(t){var p=t.split(":");return Number(p[0])*60+Number(p[1]);}
   function hm(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
@@ -669,12 +683,20 @@ footer a { color: var(--faint); }
   function busTimes(f){return {out:Math.floor((minutes(f[2])-150-100)/10)*10, back:Math.ceil((minutes(f[5])+60)/10)*10};}
   document.querySelector("#busTable tbody").innerHTML=FLIGHTS.map(function(f){var b=busTimes(f),fl=f[6].split(" / ");
     return "<tr><td><b>"+f[0].replace(/ \(추천\)/,"")+"</b></td><td>"+fl[0]+" "+f[2]+" 출발<br><b>버스 "+hm(b.out)+"</b> 탑승 · 집 "+hm(b.out-35)+" 출발 · 공항 "+hm(b.out+100)+" 도착</td><td>"+fl[1]+" "+f[5]+" 인천 도착<br><b>버스 "+hm(b.back)+"</b> 탑승 · 집 "+hm(b.back+125)+"쯤 도착</td></tr>";}).join("");
+  function syncMaps(){
+    var ch=["차탄 숙소 · "+CHATAN[selection.c][0],CH_Q[selection.c]], mo=["모토부 숙소 · "+MOTOBU[selection.m][0],MO_Q[selection.m]];
+    DAYS[0].map=[["나하공항","Naha Airport"],ch,["아메리칸빌리지","American Village Chatan"]];
+    DAYS[1].map=[ch,["슈리성 공원","Shurijo Castle Park"],["슈리사보 미사토우둔","Shuri Sabo Misato Udun"],["아카짱혼포 PARCO CITY","Akachan Honpo Urasoe Parco City"],ch];
+    DAYS[2].map=[ch,["미치노에키 교다","Michi-no-Eki Kyoda"],["키시모토 식당","Kishimoto Shokudo Motobu"],["츄라우미 수족관","Okinawa Churaumi Aquarium"],["비세 후쿠기 가로수길","Bise Fukugi Tree Road"],mo];
+    DAYS[3].map=[mo,["야에다케 벚꽃길","Yaedake Sakura no Mori Park"],["고우리 대교","Kouri Bridge"],["Kouri Shrimp","Kouri Shrimp"],mo];
+    DAYS[4].map=[mo,["나하공항 (렌터카 반납)","Naha Airport"]];
+  }
   function syncFlight(){
     var f=FLIGHTS[selection.f],out=minutes(f[2]),arr=minutes(f[3]),back=minutes(f[4]);
     var d1=DAYS[0],d5=DAYS[4];
     var bt=busTimes(f), busOut=bt.out, busBack=bt.back;
     d1.title="입국 · 차탄 바닷가"; d1.note="<b>검토 중인 항공:</b> "+f[6].split(" / ")[0]+" "+f[2]+" → "+f[3]+". 공항 도착 2시간 30분 전 목표, 렌터카 수령·이동에 여유를 둡니다. 세나가지마는 이른 도착 시에만 선택.";
-    d1.route=["집","포스코더샵·롯데캐슬","8837 공항버스","인천공항","나하공항","렌터카","차탄 숙소","아메리칸빌리지"];d1.map=["Naha Airport","American Village Chatan"];
+    d1.route=["집","포스코더샵·롯데캐슬","8837 공항버스","인천공항","나하공항","렌터카","차탄 숙소","아메리칸빌리지"];
     d1.items=[
       {id:"leave-home",time:hm(busOut-35),title:"집 출발 → 포스코더샵·롯데캐슬 정류장",desc:"걸어서 20~25분 + 대기 10분. 짐이 많고 이른 시간이라 택시(약 5분)를 권합니다.",badges:[["mom","택시 권장"]]},
       {id:"to-icn",time:hm(busOut),title:"공항버스 8837 탑승 (목표 시각)",desc:"인천공항까지 약 1시간 40분. 1/14(목) 평일 시간표에서 이 시각 직전 차를 버스타고 앱으로 예매. 정류장 이름은 '동탄역(롯데캐슬)'.",badges:[["todo","버스 미예매"]]},
@@ -686,7 +708,7 @@ footer a { color: var(--faint); }
       {id:"dinner1",time:hm(Math.max(1110,arr+210)),title:"저녁 — 숙소 주변",desc:"아메리칸빌리지에서 식사. 여유가 있으면 바다 산책. "+link("카페·식당 지도","American Village Chatan")}
     ];
     d5.note="<b>검토 중인 귀국편:</b> "+f[6].split(" / ")[1]+" "+f[4]+" → "+f[5]+". 모토부에서 직접 공항으로 이동합니다. 렌터카 반납 목표는 출발 3시간 15분 전, 공항 터미널 도착 목표는 2시간 30분 전입니다. 교통·주유·셔틀·면세품 확인에 따라 더 일찍 출발하세요.";
-    d5.route=["모토부 숙소","주유","렌터카 반납","나하공항","인천공항","8837 공항버스","포스코더샵·롯데캐슬","집"];d5.map=["Motobu","Naha Airport"];
+    d5.route=["모토부 숙소","주유","렌터카 반납","나하공항","인천공항","8837 공항버스","포스코더샵·롯데캐슬","집"];
     d5.items=[
       {id:"checkout5",time:hm(back-345),title:"체크아웃 · 공항 방향 출발",desc:back<780?"오전 귀국편은 이른 출발이 필요합니다. 조식은 포장 또는 공항에서.":"조식 후 출발. 휴게소는 여유가 있을 때만."},
       {id:"to-airport",time:hm(back-220),title:"공항 인근 주유",desc:"렌터카 가득 반납 조건 확인. 이동·교통 상황에 따라 시간을 앞당기세요."},
@@ -697,6 +719,7 @@ footer a { color: var(--faint); }
       {id:"bus-home",time:hm(busBack),title:"공항버스 8837 탑승 → 동탄 (목표 시각)",desc:"1/18(월) 평일 시간표에서 이 시각 이후 차를 예매. 지연을 대비해 너무 촉박한 차는 피하고, 막차(22시 무렵)를 확인해 두세요.",badges:[["todo","버스 미예매"]]},
       {id:"home",time:hm(busBack+125),title:"포스코더샵·롯데캐슬 하차 → 집",desc:"버스 약 1시간 40분 + 집까지 걸어서 20~25분. 저녁이고 피곤하니 택시를 권합니다.",badges:[["mom","택시 권장"]]}
     ];
+    syncMaps();
   }
   /* label flight table cells for stacked mobile view */
   Array.prototype.forEach.call(document.querySelectorAll(".fltable"), function (tb) { var h = Array.prototype.map.call(tb.querySelectorAll("thead th"), function (x) { return x.textContent; }); Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"), function (tr) { Array.prototype.forEach.call(tr.children, function (td, i) { if (i > 0 && h[i]) td.setAttribute("data-l", h[i]); }); }); });
@@ -735,7 +758,10 @@ footer a { color: var(--faint); }
     var h = '<div class="day-head"><span class="area-tag">' + d.area + "</span><h2>" + d.title + '</h2><span class="sub">' + d.tab + " · " + d.tabSub + "</span></div>";
     h += '<div class="day-note">' + d.note + "</div>";
     h += '<div class="route"><span class="r-label">동선</span>' + d.route.map(function (p) { return '<span class="r-point">' + p + "</span>"; }).join('<span class="r-arrow">→</span>') + "</div>";
-    h += '<div class="day-tools"><a class="place-link" href="' + dirUrl(d.map) + '" target="_blank" rel="noopener">구글 지도로 운전 경로 열기</a><button class="utility-btn" type="button" data-all="1">상세 모두 펼치기</button><button class="utility-btn" type="button" data-all="0">모두 접기</button></div>';
+    if (d.map && typeof d.map[0] !== "string") {
+      h += '<div class="route-map"><div class="route-map-title">' + d.tab + ' 운전 동선 · ' + d.map.map(function (p, i) { return '<a href="' + gmap(p[1]) + '" target="_blank" rel="noopener"><b>' + (i + 1) + '</b> ' + p[0] + '</a>'; }).join(' → ') + '</div><iframe src="' + mapEmbed(d.map) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="' + d.tab + ' 운전 동선 지도"></iframe></div>';
+    }
+    h += '<div class="day-tools"><a class="place-link" href="' + dirUrl(d.map) + '" target="_blank" rel="noopener">구글 지도 길찾기 열기 (경유지 포함)</a><button class="utility-btn" type="button" data-all="1">상세 모두 펼치기</button><button class="utility-btn" type="button" data-all="0">모두 접기</button></div>';
     h += '<ol class="tl">';
     d.items.forEach(function (it, i) {
       var key = d.id + "-" + it.id, on = !!checks[key];
