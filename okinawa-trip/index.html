@@ -345,6 +345,19 @@ footer a { color: var(--faint); }
     <p class="desc" style="margin-top:8px">같은 비행기가 출처마다 가격이 다릅니다. 예: 티웨이 왕복은 아고다 1,120,758원, 스카이스캐너 1,107,400원. 예약 전에 한 번 더 확인하세요.</p>
   </div>
 
+  <div class="panel" id="rentacar" style="margin-top:16px">
+    <h4>렌터카 — 어디서 예약할까 (미예약)</h4>
+    <ul class="dots">
+      <li><b>추천:</b> <a href="https://en.tabirai.net/car/insurance/carrental-okinawa" target="_blank" rel="noopener">타비라이</a>에서 <b>나하공항 영업소가 20시까지 여는 대형 업체</b>(토요타 렌터리스·후지·ABC)를 고르세요.</li>
+      <li><b>왜 20시인가:</b> 기본 추천 항공(이스타 15:10)은 나하 17:35 도착이라 입국·셔틀을 거치면 영업소에 19시가 넘어 도착합니다. 오릭스 나하 영업소는 19시에 닫아 맞지 않습니다. 영업시간 밖에 받으면 보통 1,000~3,000엔 추가이고 사전 연락이 필요합니다.</li>
+      <li><b>보험:</b> 타비라이는 모든 요금에 기본 면책(CDW)이 포함됩니다. 외국인 전용 <b>세이프티 팩</b>을 더하면 사고 때 내는 영업손실 배상(NOC, 차를 몰고 돌아오면 2만 엔, 견인되면 5만 엔)이 면제되고 견인비도 보장됩니다. 세이프티 팩 가격은 확인하지 못했습니다.</li>
+      <li><b>한국어 대행사(<a href="https://www.okinawaobaksa.com/info/?p=3430" target="_blank" rel="noopener">오박사투어</a> 등):</b> 한국어 상담은 편하지만 중개만 하는 곳이라, 상품마다 보험·공항 픽업이 별도 요금인지 확인하세요.</li>
+      <li><b>반납:</b> 1/18 트리니티 15:25 귀국이면 일정표 기준 12시 10분쯤 반납하면 여유 있습니다.</li>
+      <li><b>서류:</b> 운전자 국제운전면허증(제네바 양식) + 한국 면허증 원본 + 여권.</li>
+    </ul>
+    <p class="desc" style="margin-top:8px">1월 실제 요금은 확인하지 못했습니다(예약 사이트가 자동 조회를 막음). 참고로 업체 소개 기준 소형차 24시간 요금은 토요타 8,580엔~, 후지 4,000엔~, ABC 7,150엔~, 오릭스 9,900엔이며 보험 포함 여부는 업체마다 다릅니다(2026-07 기준 글). 예약 화면에서 날짜를 넣어 다시 확인하세요.</p>
+  </div>
+
 </section>
 
 <section class="extra" id="hotels">
@@ -635,6 +648,8 @@ footer a { color: var(--faint); }
       <a href="https://glasswallet.com/calculate/travel-insurance/abroad-guide/">여행자보험 면책 안내</a> ·
       <a href="https://www.okinawaobaksa.com/info/?p=114">1월 오키나와 날씨</a> ·
       <a href="https://www.okinawaobaksa.com/info/?p=6917">일본 렌터카 국제운전면허증</a> ·
+      <a href="https://en.tabirai.net/car/insurance/carrental-okinawa">타비라이 렌터카 보험(CDW·세이프티 팩)</a> ·
+      <a href="https://www.okinawaobaksa.com/info/?p=3430">나하공항 렌터카 업체 비교</a> ·
       <a href="https://www.okinawaobaksa.com/info/?p=4741">인천-나하 직항 시간대</a> ·
       <a href="https://churaumi.okinawa/en/guide/hour/">츄라우미 수족관 운영시간</a> ·
       <a href="https://travel.watch.impress.co.jp/docs/news/2133105.html">슈리성 정전 공개·요금</a> ·
@@ -1372,7 +1387,7 @@ footer a { color: var(--faint); }
 
 /* page-turn navigation: tabs, prev/next, swipe; sections stay in the DOM so every feature keeps working */
 (function () {
-  var PAGES = [["개요", ["header"]], ["일정", ["#planTabs", "#planDesc", "#tripRoute", "#tabs", "#main"]], ["항공·공항버스", ["#options"]], ["숙소·예약 선택", ["#hotels"]], ["결제수단·ATM", ["#pay"]], ["육아용품", ["#shopping"]], ["태교 안전", ["#mom"]], ["날씨·숙소 지역", ["#weather", "#stay"]], ["맛집", ["#food"]], ["준비·예산", ["#prep", "#pack"]], ["비상정보", ["#emergency"]]];
+  var PAGES = [["개요", ["header"]], ["일정", ["#planTabs", "#planDesc", "#tripRoute", "#tabs", "#main"]], ["항공·버스·렌터카", ["#options"]], ["숙소·예약 선택", ["#hotels"]], ["결제수단·ATM", ["#pay"]], ["육아용품", ["#shopping"]], ["태교 안전", ["#mom"]], ["날씨·숙소 지역", ["#weather", "#stay"]], ["맛집", ["#food"]], ["준비·예산", ["#prep", "#pack"]], ["비상정보", ["#emergency"]]];
   var els = PAGES.map(function (p) { return p[1].map(function (q) { return document.querySelector(q); }).filter(Boolean); });
   var pager = document.getElementById("pager"), prev = document.getElementById("pgPrev"), next = document.getElementById("pgNext"), where = document.getElementById("pgWhere");
   var cur = 0;
