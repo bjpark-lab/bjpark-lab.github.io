@@ -1307,7 +1307,7 @@ footer a { color: var(--faint); }
   }
   var E_D2 = { id: "d2", tab: "Day 2", title: "늦잠 · 남부 바다 카페 → 차탄", area: "나하→남부→차탄",
     note: "4박안에서 \"도착하고 바로 자는 밤\"이던 하루가 온전히 생긴 날입니다. 오전은 느긋하게, 오후엔 차탄 체크인 후 낮잠과 일몰.",
-    route: ["나하 숙소", "렌터카 (시내 수령)", "난조 바다 카페", "차탄 숙소", "아메리칸빌리지"],
+    route: ["나하 숙소", "스카이 나하점 픽업", "난조 바다 카페", "차탄 숙소", "아메리칸빌리지"],
     map: [["나하 첫날 숙소", "Hotel Resol Trinity Naha"], ["렌터카 (스카이렌터카 나하점)", "Sky Rent a Car Naha Kume"], ["난조 바다 카페", "Hamabe no Chaya"], ["리가로열 차탄", "RIHGA Royal Resort Okinawa Chatan"], ["아메리칸 빌리지", "American Village Chatan"]],
     items: [
       { id: "slow0", time: "09:00", title: "늦잠 · 근처 카페 아침", desc: "호텔 조식은 불포함(1인 ¥2,500). 아사히바시·국제거리 쪽 카페에서 가볍게." },
@@ -1332,7 +1332,9 @@ footer a { color: var(--faint); }
     function cl(d,n){var c=Object.assign({},d);c.id="d"+n;c.tab="Day "+n;return c;}
     var TK=[["ok","발권 완료 · 우리WON트래블"]];
     E_D1.items=E_D1.items.map(function(it){return it.id==="flight-out"?Object.assign({},it,{badges:TK,desc:it.desc+" · 편도 항공권(가는 편·오는 편 규정 따로)"}):it;});
-    var d6=cl(D5_NAHA,6); d6.items=d6.items.map(function(it){return it.id==="flight-back"?Object.assign({},it,{badges:TK}):it.id==="return-car"?Object.assign({},it,{title:"렌터카 반납 · 스카이 나하공항점 → 셔틀",desc:"도미구스쿠시 구시 1-23-8. 가득 주유 후 반납, 셔틀로 공항(08:30~20:00 운행)."}):it;});
+    var d6=cl(D5_NAHA,6); d6.items=d6.items.map(function(it){return it.id==="flight-back"?Object.assign({},it,{badges:TK}):it.id==="return-car"?Object.assign({},it,{title:"렌터카 반납 · 스카이 나하공항점 → 셔틀",desc:"나하시 구시 1-23-8 (공항 남쪽). 가득 주유 후 반납, 셔틀로 공항(08:30~20:00 운행)."}):it;});
+    d6.map=(d6.map||[]).reduce(function(a,p){return p[0].indexOf("렌터카 반납")>=0?a.concat([["렌터카 반납 (스카이 나하공항점)","Sky Rent a Car Naha Airport"],["나하공항","Naha Airport"]]):a.concat([p]);},[]);
+    d6.route=(d6.route||[]).map(function(r){return r==="렌터카 반납"?"스카이 나하공항점 반납":r;});
     PLANS.E=[E_D1,E_D2,cl(PLANS.C[1],3),cl(PLANS.C[2],4),cl(PLANS.C[3],5),d6];
   }
   function syncFlight(){
@@ -1442,7 +1444,7 @@ footer a { color: var(--faint); }
     "Senagajima Umikaji Terrace": [26.1760, 127.6420], "Minatogawa Stateside Town": [26.2640, 127.7270], "Araha Beach Chatan": [26.3030, 127.7540],
     "Blue Seal Makiminato": [26.2650, 127.7240], "Okinawa Soba EIBUN Naha": [26.2140, 127.6930], "Tsuboya Yachimun Street": [26.2125, 127.6920],
     "Okinawa Outlet Mall Ashibinaa": [26.1690, 127.6620], "Sunset Beach Chatan": [26.3170, 127.7540],
-    "Hotel Resol Trinity Naha": [26.2128, 127.6795], "Hamabe no Chaya": [26.1335, 127.7846], "Cafe Yabusachi Nanjo": [26.1418, 127.7955], "Sky Rent a Car Naha Kume": [26.2156, 127.6763], "Chatan Harbour Brewery Restaurant": [26.3210, 127.7540], "The Calif Kitchen Okinawa Chatan": [26.3157, 127.7538]
+    "Hotel Resol Trinity Naha": [26.2128, 127.6795], "Hamabe no Chaya": [26.1335, 127.7846], "Cafe Yabusachi Nanjo": [26.1418, 127.7955], "Sky Rent a Car Naha Kume": [26.2155, 127.6770], "Sky Rent a Car Naha Airport": [26.1819, 127.6556], "Chatan Harbour Brewery Restaurant": [26.3210, 127.7540], "The Calif Kitchen Okinawa Chatan": [26.3157, 127.7538]
   };
   CH_Q.forEach(function (q) { COORD[q] = [26.3165, 127.7555]; });
   MO_Q.forEach(function (q) { COORD[q] = [26.6950, 127.8810]; }); COORD["Hilton Okinawa Sesoko Resort"] = [26.6440, 127.8650];
