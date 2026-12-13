@@ -104,6 +104,7 @@ nav.pager::-webkit-scrollbar { display: none; }
 body { padding-bottom: 76px; }
 .resv { margin-top: 5px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 .resv .badge { margin-right: 4px; }
+.tbl { font-size: 12.5px; margin-top: 6px; color: var(--muted); } .tbl .badge { margin-right: 4px; }
 .trip-route { margin: 12px 0 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 10px 14px; }
 details.more { margin-top: 14px; border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 14px; background: var(--surface); }
 details.more > summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--muted); padding: 4px 0; }
@@ -1114,12 +1115,31 @@ footer a { color: var(--faint); }
     "차탄 하버 브루어리": ["free", "매일 17:00~22:00 · 일몰 시간대 창가석은 예약 권장", ""], "더 칼리프 키친": ["free", "22:00까지 · 예약 없이", ""],
     "Seaside Cafe Hanon": ["need", "구글 예약 가능 · 09:00~17:00(토·일 08:30~19:00) · 연중무휴", "https://www.google.com/maps/search/?api=1&query=Seaside%20Cafe%20Hanon%20Chatan"],
     "키시모토 식당": ["walk", "예약 불가 · 점심 줄 있음(주차 26대) · 11시 전 도착 권장", ""],
-    "오키나와 소바 EIBUN": ["walk", "예약 정보 없음 · 11:00~16:00 또는 품절 시 마감 · 줄 서는 집", ""],
+    "오키나와 소바 EIBUN": ["walk", "예약 정보 없음 · 11:00~20:00(LO 19:30, 타베로그 기준) · 점심 줄 서는 집", ""],
     "Kouri Shrimp": ["walk", "예약 정보 없음 · 11:00~16:00 · 연중무휴", ""],
     "카진호우": ["walk", "11:30~18:30 · <b>화·수 휴무</b> · 예약은 전화 0980-47-5537로 문의", ""],
     "하마야 소바": ["free", "10:00~17:30(LO 17:00) · 부정기 휴무 · 점심용", ""],
     "얏빠리 스테이크": ["free", "식권 자판기식 · 예약 없이 · 11:00~24:00", ""]
   };
+  /* 타베로그 평점 (12-13 조회, 타베로그 페이지 저장본 기준) — [점수, 평가 수, 링크]. 점수 null = 찾지 못함 */
+  var TABELOG = {
+    "하마베노차야": [3.51, 594, "https://tabelog.com/okinawa/A4704/A470403/47000065/"],
+    "카페 야부사치": [3.44, 194, "https://tabelog.com/okinawa/A4704/A470403/47001210/"],
+    "차탄 하버 브루어리": [3.48, 251, "https://tabelog.com/okinawa/A4703/A470304/47017689/"],
+    "Seaside Cafe Hanon": [3.48, 247, "https://tabelog.com/okinawa/A4703/A470304/47013037/"],
+    "더 칼리프 키친": [3.47, 302, "https://tabelog.com/okinawa/A4703/A470304/47019840/"],
+    "GOOD DAY COFFEE": [3.45, 207, "https://tabelog.com/okinawa/A4703/A470304/47017629/"],
+    "하마야 소바": [3.51, 1397, "https://tabelog.com/okinawa/A4703/A470304/47000013/"],
+    "오키나와 소바 EIBUN": [3.67, 1406, "https://tabelog.com/okinawa/A4701/A470101/47017975/"],
+    "포크타마고 오니기리": [3.48, 1635, "https://tabelog.com/okinawa/A4701/A470103/47020234/"],
+    "키시모토 식당": [3.68, 1430, "https://tabelog.com/okinawa/A4702/A470202/47000068/"],
+    "CLIMAX COFFEE": [null], "블루씰 마키미나토 본점": [null], "얏빠리 스테이크": [null], "슈리사보 미사토우둔": [null]
+  };
+  function tabelogTag(name) {
+    var t = TABELOG[name]; if (!t) return "";
+    if (t[0] === null) return '<div class="tbl">타베로그 평점 확인 못 함</div>';
+    return '<div class="tbl"><span class="badge' + (t[0] >= 3.5 ? ' mom' : '') + '">타베로그 ' + t[0].toFixed(2) + '</span> 평가 ' + t[1].toLocaleString() + '건 · <a href="' + t[2] + '" target="_blank" rel="noopener">타베로그</a></div>';
+  }
   function resvTag(name) {
     var r = RESV[name]; if (!r) return "";
     var label = r[0] === "need" ? "예약 권장" : r[0] === "walk" ? "예약 불가·웨이팅" : "예약 없이";
@@ -1506,10 +1526,10 @@ footer a { color: var(--faint); }
   /* food */
   function renderFood() {
   var pf = PLAN_FOOD[curPlan];
-  document.getElementById("foodList").innerHTML = '<div class="panel" style="margin-bottom:12px"><h4>미리 예약할 곳</h4><ul class="dots"><li><b>슈리사보 미사토우둔</b> (슈리성 점심): 구루나비 온라인 또는 전화. 슈리성 정전 예약 시간에 맞춰 12:30 전후로.</li><li><b>마지막 밤 저녁</b> (리조트·세나가지마 레스토랑): 숙소 확정 후 바로 예약.</li><li><b>차탄 하버 브루어리</b> (차탄 저녁, 17~22시): 일몰 시간 창가석을 원하면 예약. 트랜짓 카페는 2026-11-30 폐업.</li><li><b>Seaside Cafe Hanon</b> (차탄 브런치): 구글 예약 가능, 대기 줄이면 예약.</li></ul><p class="desc">예약이 안 되는 키시모토 식당·EIBUN은 11시 전후 도착이 안전합니다. 카진호우는 화·수 휴무입니다. 12-11 기준 정보이니 출발 전 다시 확인하세요.</p></div><p class="desc" style="margin-bottom:8px"><b>옵션 ' + curPlan + ' (' + PLAN_META[curPlan].sub + ')</b> 일정 기준입니다. 위 숙소 옵션 탭을 바꾸면 이 목록도 바뀝니다.</p>' + pf[0].map(function (d) {
+  document.getElementById("foodList").innerHTML = '<p style="margin:0 0 10px;font-size:13px;color:var(--muted)">타베로그 점수는 일본 기준이라 짜게 나옵니다. 3.5 이상이면 상위권, 3.0~3.5는 무난한 편입니다 (12-13 조회).</p><div class="panel" style="margin-bottom:12px"><h4>미리 예약할 곳</h4><ul class="dots"><li><b>슈리사보 미사토우둔</b> (슈리성 점심): 구루나비 온라인 또는 전화. 슈리성 정전 예약 시간에 맞춰 12:30 전후로.</li><li><b>마지막 밤 저녁</b> (리조트·세나가지마 레스토랑): 숙소 확정 후 바로 예약.</li><li><b>차탄 하버 브루어리</b> (차탄 저녁, 17~22시): 일몰 시간 창가석을 원하면 예약. 트랜짓 카페는 2026-11-30 폐업.</li><li><b>Seaside Cafe Hanon</b> (차탄 브런치): 구글 예약 가능, 대기 줄이면 예약.</li></ul><p class="desc">예약이 안 되는 키시모토 식당·EIBUN은 11시 전후 도착이 안전합니다. 카진호우는 화·수 휴무입니다. 12-11 기준 정보이니 출발 전 다시 확인하세요.</p></div><p class="desc" style="margin-bottom:8px"><b>옵션 ' + curPlan + ' (' + PLAN_META[curPlan].sub + ')</b> 일정 기준입니다. 위 숙소 옵션 탭을 바꾸면 이 목록도 바뀝니다.</p>' + pf[0].map(function (d) {
     var rows = pf[1].filter(function (f) { return f[0] === d[0]; });
     return '<div class="food-day"><div class="food-day-head"><b>' + d[1] + '</b><span>' + d[2] + ' · ' + d[3] + '</span></div>' + rows.map(function (f) {
-      return '<div class="food-item"><b>' + link(f[1], f[2]) + '</b><span class="drive">' + f[3] + '</span><div class="desc">' + f[4] + '</div>' + resvTag(f[1]) + '</div>';
+      return '<div class="food-item"><b>' + link(f[1], f[2]) + '</b><span class="drive">' + f[3] + '</span><div class="desc">' + f[4] + '</div>' + tabelogTag(f[1]) + resvTag(f[1]) + '</div>';
     }).join("") + '</div>';
   }).join("");
   }
