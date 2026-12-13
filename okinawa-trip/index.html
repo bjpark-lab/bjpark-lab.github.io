@@ -274,7 +274,7 @@ footer a { color: var(--faint); }
       <div class="stat"><div class="k">기간</div><div class="v">5박 6일 <small>1/13 수 ~ 1/18 월</small></div></div>
       <div class="stat"><div class="k">1월 날씨</div><div class="v">14.6 ~ 19.5℃ <small>평균 최저 ~ 최고 · 북풍</small></div></div>
       <div class="stat"><div class="k">이동</div><div class="v">렌터카 <small>연속 운전 1시간마다 휴식</small></div></div>
-      <div class="stat warn"><div class="k">총 예상 (2인, 추정)</div><div class="v" id="totalStat">—<small>예약 전 대략치</small></div></div>
+      <div class="stat warn"><div class="k">총 예상 (2인)</div><div class="v" id="totalStat">—<small>항공·숙소는 결제액, 나머지는 추정</small></div></div>
     </div>
     <div class="bookings" id="bookings"></div>
     <label class="plan-field">출발일 (선택, 이 브라우저에만 저장)<input type="date" id="pickTripStart"></label>
@@ -289,7 +289,7 @@ footer a { color: var(--faint); }
       </div>
     </div>
     <nav class="jump" aria-label="섹션 바로가기">
-      <a href="#options">항공 후보</a><a href="#hotels">숙소·예약 선택</a><a href="#pay">결제수단</a><a href="#shopping">육아용품</a><a href="#mom">태교 안전</a><a href="#weather">날씨·옷차림</a><a href="#stay">숙소 지역</a><a href="#food">맛집</a><a href="#prep">출발 전 준비</a><a href="#pack">준비물</a><a href="#emergency">비상정보</a>
+      <a href="#options">항공·렌터카</a><a href="#hotels">숙소 (예약 완료)</a><a href="#pay">결제수단</a><a href="#shopping">육아용품</a><a href="#mom">태교 안전</a><a href="#weather">날씨·옷차림</a><a href="#stay">숙소 지역</a><a href="#food">맛집</a><a href="#prep">출발 전 준비</a><a href="#pack">준비물</a><a href="#emergency">비상정보</a>
     </nav>
   </header>
 
@@ -380,8 +380,8 @@ footer a { color: var(--faint); }
 </section>
 
 <section class="extra" id="options">
-  <h3>검토 중인 옵션 (미확정)</h3>
-  <p class="lead">아직 확정된 것은 없습니다. 아래는 2026-12-10에 아고다·구글 항공·스카이스캐너에서 확인한 후보들이고(12-11 실시간 재확인은 못 함, 각 줄의 링크로 지금 가격 확인), 가격은 2인 이코노미 왕복 기준이며 변동될 수 있습니다. 수하물 포함 여부는 스카이스캐너에서 확인되지 않았습니다.</p>
+  <h3>항공·숙소 지역·렌터카 옵션</h3>
+  <p class="lead"><b>항공은 12/12 발권 완료</b>(이스타 1/13 15:10 + 진에어 1/18 13:35, 2인 895,900원), <b>숙소 지역은 차탄 2박 + 나하 2박(+첫날 나하 1박)으로 확정·예약 완료</b>입니다. 남은 건 렌터카뿐입니다. 아래 항공 후보는 결정 전 기록으로, 참고용입니다. 아래는 2026-12-10에 아고다·구글 항공·스카이스캐너에서 확인한 후보들이고(12-11 실시간 재확인은 못 함, 각 줄의 링크로 지금 가격 확인), 가격은 2인 이코노미 왕복 기준이며 변동될 수 있습니다. 수하물 포함 여부는 스카이스캐너에서 확인되지 않았습니다.</p>
 
   <div class="grid2">
     <div class="panel">
@@ -432,7 +432,7 @@ footer a { color: var(--faint); }
   <div class="panel" id="rentacar" style="margin-top:16px">
     <h4>렌터카 — 어디서 예약할까 (미예약)</h4>
     <ul class="dots">
-      <li><b>5박 확정 후(12/12):</b> 첫날은 차 없이 나하에서 자고 <b>1/14 오전 10:30쯤 수령 → 1/18 오전 반납</b>이라 아래 "20시 영업" 조건은 더 이상 필요 없습니다. 업체별 가격과 추천(후지렌터카 야리스, NOC 면제 포함 21,300엔)은 <a href="#carCompare">5박 비교안의 렌터카 표</a>를 보세요.</li>
+      <li><b>5박 확정 후(12/12):</b> 첫날은 차 없이 나하에서 자고 <b>1/14 오전 10:30쯤 수령 → 1/18 오전 반납</b>이라 아래 "20시 영업" 조건은 더 이상 필요 없습니다. 업체별 가격과 추천(후지렌터카 야리스, NOC 면제 포함 21,300엔)은 <a href="#carCompare">5박 확정안의 렌터카 표</a>를 보세요.</li>
       <li><b>추천:</b> <a href="https://en.tabirai.net/car/insurance/carrental-okinawa" target="_blank" rel="noopener">타비라이</a>에서 <b>나하공항 영업소가 20시까지 여는 대형 업체</b>(토요타 렌터리스·후지·ABC)를 고르세요.</li>
       <li><b>왜 20시인가:</b> 기본 추천 항공(이스타 15:10)은 나하 17:35 도착이라 입국·셔틀을 거치면 영업소에 19시가 넘어 도착합니다. 오릭스 나하 영업소는 19시에 닫아 맞지 않습니다. 영업시간 밖에 받으면 보통 1,000~3,000엔 추가이고 사전 연락이 필요합니다.</li>
       <li><b>보험:</b> 타비라이는 모든 요금에 기본 면책(CDW)이 포함됩니다. 외국인 전용 <b>세이프티 팩</b>을 더하면 사고 때 내는 영업손실 배상(NOC, 차를 몰고 돌아오면 2만 엔, 견인되면 5만 엔)이 면제되고 견인비도 보장됩니다. 세이프티 팩 가격은 확인하지 못했습니다.</li>
@@ -446,7 +446,20 @@ footer a { color: var(--faint); }
 </section>
 
 <section class="extra" id="hotels">
-  <h3>숙소 후보 · 예약 선택 (미확정)</h3>
+  <h3>숙소 · 5박 예약 완료</h3>
+  <div class="panel" style="margin-top:8px">
+    <h4>✅ 확정된 숙소 3곳 (2026-12-12 예약 · 결제 완료)</h4>
+    <div class="scroll"><table class="fltable">
+      <thead><tr><th>날짜</th><th>숙소</th><th>객실 · 결제</th><th>무료 취소 마감</th></tr></thead>
+      <tbody>
+        <tr><td data-l="날짜">1/13 (1박)</td><td data-l="숙소"><b>호텔 리솔 트리니티 나하</b> (아사히바시) · 부킹닷컴</td><td data-l="객실">모더레이트 더블 금연 · ¥12,989 · 조식 없음</td><td data-l="취소">1/11 23:59 (일본 시간)</td></tr>
+        <tr><td data-l="날짜">1/14~16 (2박)</td><td data-l="숙소"><b>리가로열 리조트 오키나와 차탄</b> · 트립닷컴</td><td data-l="객실">디럭스 스위트 · 335,839원 · 조식 없음</td><td data-l="취소">1/11 23:59 (현지)</td></tr>
+        <tr><td data-l="날짜">1/16~18 (2박)</td><td data-l="숙소"><b>리가로열 그랑 오키나와</b> (아사히바시) · 아고다</td><td data-l="객실">베이사이드 트윈 · 413,346원 · 발레파킹 1박 1,500엔</td><td data-l="취소">1/13 00:00 전 (현지)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="desc" style="margin-top:6px">숙박비 합계 약 870,185원 (첫날은 엔화 결제액 환산). 예약번호는 메일·앱에서 확인하세요. 남은 예약은 <b>렌터카</b>뿐입니다.</p>
+  </div>
+  <details style="margin-top:14px"><summary><b>예전 숙소 후보 비교 보기 (참고용 · 결정 전 기록)</b></summary>
   <p class="lead">숙소 옵션별 호텔 후보입니다. 가격은 <b>2026-12-11 아고다에서 실제 숙박 날짜·성인 2명·방 1개로 조회한, 가장 싼 환불 가능 객실의 세금 포함 총액</b>입니다. 환불 가능 요금이 없던 곳은 환불 불가 최저가를 적었고, 무료 취소 기한이 지난 곳은 각 줄에 표시했습니다. <b>2026-12-12 오전에 다시 확인하니 차탄 두 곳(베셀·레쿠)은 아고다 저가 객실이 매진되어 같은 조건의 아고다 가격이 크게 올랐습니다.</b> 아래 <a href="#hotelCompare">플랫폼별 최저가 비교</a>와 <a href="#pay">결제수단별 조합</a>을 함께 보세요. 가격은 변동되니 예약 전에 각 줄의 링크로 다시 확인하세요.</p>
   <div class="grid2" style="margin-top:16px">
     <div class="panel">
@@ -554,6 +567,7 @@ footer a { color: var(--faint); }
 
   <p class="lead" style="margin-top:12px">가격 출처: 2026-12-11 아고다 조회(성인 2명·방 1개, 세금 포함). 차탄 1~2박차, 모토부·온나·나하 3~4박차 기준이며 온나는 4박 일정 4박도 함께 확인했습니다. 온나 4곳은 아고다 숙소 페이지에서 직접 확인한 라이브 가격입니다. 가장 싼 환불 가능 객실 기준이고, 환불 가능 요금이 없던 곳은 환불 불가 최저가를 적었습니다. 위 비교표의 베셀·레쿠·알라 마하이나·오리온 네 곳은 2026-12-12 재확인 값을 함께 적었습니다. 확정된 예약은 없습니다.</p>
 <div class="panel" style="margin-top:16px"><h4>예약 후보 선택 · 예상 비용 자동 연동</h4><p class="desc">기본값은 숙소 옵션 C + 이스타 15:10 출국 + 진에어 13:35 귀국(12/12 확정, 라운지 이용 여유) + 리가로열 리조트 차탄(12/12 트립닷컴 예약 완료). 선택은 예약 확정이 아니며 브라우저에만 저장됩니다. 숙소 칸은 위 일정표에서 고른 <b>숙소 옵션</b>에 맞춰 바뀌고, 예산도 그 옵션 숙소로 계산합니다.</p><div class="grid2"><label class="plan-field">항공편<select id="pickFlight"></select></label><label class="plan-field" id="fieldChatan">차탄 호텔 2박<select id="pickChatan"></select></label><label class="plan-field" id="fieldMotobu">모토부 호텔 2박<select id="pickMotobu"></select></label><label class="plan-field" id="fieldOnna"><span id="onnaLabel">온나 호텔</span><select id="pickOnna"></select></label><label class="plan-field" id="fieldNaha">나하 호텔 2박 (2박 총액)<select id="pickNaha"></select></label><label class="plan-field">숙소비 실제 금액 (원, 4박 합계 · 비우면 후보 추정치)<input id="pickLodge" type="number" min="0" max="10000000" step="10000" inputmode="numeric" placeholder="예: 1800000"></label><label class="plan-field">육아용품 쇼핑 예산 (원)<input id="pickShopping" type="number" min="0" max="3000000" step="50000" inputmode="numeric"></label><label class="plan-field">식사·카페 예산 (원)<input id="pickFood" type="number" min="0" max="3000000" step="50000" inputmode="numeric"></label></div><p id="pickSummary" aria-live="polite" style="margin-top:12px"></p><a href="#prep">전체 예산 보기</a></div>
+  </details>
 </section>
 
   <section class="extra" id="pay">
@@ -600,7 +614,7 @@ footer a { color: var(--faint); }
         <li>숙소별로 위 비교표의 가장 싼 플랫폼을 연다. 집계값이면 예약 화면에서 같은 객실·같은 취소 조건인지 확인.</li>
         <li>결제 화면에서 통화를 KRW로 두고(트래블로카만 JPY), 할인 코드·간편결제를 적용한 최종 금액을 확인.</li>
         <li>무료 취소 기한을 달력에 적는다 — 베셀 12/31, 레쿠 12/30, 오리온은 이미 기한이 지났다.</li>
-        <li>예약하면 숙소비 실제 금액을 <a href="#hotels">숙소·예약 선택</a>의 '숙소비 실제 금액' 칸에 넣어 예산을 맞춘다.</li>
+        <li>예약하면 숙소비 실제 금액을 <a href="#hotels">숙소 (예약 완료)</a>의 '숙소비 실제 금액' 칸에 넣어 예산을 맞춘다.</li>
       </ol>
     </div>
   </section>
@@ -1546,7 +1560,7 @@ footer a { color: var(--faint); }
 
 /* page-turn navigation: tabs, prev/next, swipe; sections stay in the DOM so every feature keeps working */
 (function () {
-  var PAGES = [["개요", ["header"]], ["일정", ["#planTabs", "#planDesc", "#tripRoute", "#tabs", "#main"]], ["5박 비교안", ["#plus1"]], ["항공·버스·렌터카", ["#options"]], ["숙소·예약 선택", ["#hotels"]], ["결제수단·ATM", ["#pay"]], ["육아용품", ["#shopping"]], ["태교 안전", ["#mom"]], ["날씨·숙소 지역", ["#weather", "#stay"]], ["맛집", ["#food"]], ["준비·예산", ["#prep", "#pack"]], ["비상정보", ["#emergency"]]];
+  var PAGES = [["개요", ["header"]], ["일정", ["#planTabs", "#planDesc", "#tripRoute", "#tabs", "#main"]], ["5박 확정안", ["#plus1"]], ["항공·버스·렌터카", ["#options"]], ["숙소 (예약 완료)", ["#hotels"]], ["결제수단·ATM", ["#pay"]], ["육아용품", ["#shopping"]], ["태교 안전", ["#mom"]], ["날씨·숙소 지역", ["#weather", "#stay"]], ["맛집", ["#food"]], ["준비·예산", ["#prep", "#pack"]], ["비상정보", ["#emergency"]]];
   var els = PAGES.map(function (p) { return p[1].map(function (q) { return document.querySelector(q); }).filter(Boolean); });
   var pager = document.getElementById("pager"), prev = document.getElementById("pgPrev"), next = document.getElementById("pgNext"), where = document.getElementById("pgWhere");
   var cur = 0;
