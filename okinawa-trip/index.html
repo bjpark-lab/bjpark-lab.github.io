@@ -105,6 +105,10 @@ body { padding-bottom: 76px; }
 .resv { margin-top: 5px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 .resv .badge { margin-right: 4px; }
 .trip-route { margin: 12px 0 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 10px 14px; }
+details.more { margin-top: 14px; border: 1px dashed var(--border); border-radius: var(--radius); padding: 8px 14px; background: var(--surface); }
+details.more > summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--muted); padding: 4px 0; }
+details.more[open] > summary { margin-bottom: 8px; }
+details.more > .panel { margin-top: 8px !important; }
 .trip-route summary { cursor: pointer; font-weight: 800; font-size: 14.5px; padding: 4px 0; }
 .trip-route summary small { font-weight: 600; color: var(--muted); margin-left: 6px; }
 .tr-days { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; gap: 6px; }
@@ -300,9 +304,14 @@ footer a { color: var(--faint); }
   <main id="main"></main>
 
 <section class="extra" id="plus1">
-  <h3>5박 6일 · 1/13(수) 출발 ~ 1/18(월) 귀국 (12/12 확정 · 일정 탭 옵션 E)</h3>
-  <p class="lead">4박 일정은 첫날 저녁 도착·마지막 날 오전 출발이라 실제로 돌아다니는 날이 3일입니다. 12/12 사용자 방향: <b>하루 일찍 1/13 출발</b>, 첫날은 저렴한 곳에서 자고 <b>차탄·나하 예약과 귀국편(진에어 1/18 13:35)은 그대로</b> 둡니다. 가격은 12-12 실제 날짜 조회값이고, 항공은 발권·결제 완료(왕복 2인 895,900원), 숙소 5박도 예약 완료했어요.</p>
-  <div class="panel">
+  <h3>5박 6일 확정안 · 1/13(수) ~ 1/18(월)</h3>
+  <div class="panel"><h4>한눈에 보기</h4><ul class="dots">
+      <li>✅ <b>항공 발권 완료</b> — 이스타 ZE633 1/13 15:10 → 17:35 / 진에어 LJ396 1/18 13:35 → 15:55 · 2인 895,900원 · 1/13 집 10:25 출발, 8837 11:00 버스</li>
+      <li>✅ <b>숙소 5박 예약 완료</b> — 나하 1박(리솔 트리니티) → 차탄 2박(리가로열) → 나하 2박(리가로열 그랑) · <a href="#hotels">숙소 탭</a></li>
+      <li>⏳ <b>남은 예약: 렌터카</b> — 1/14 10:30 수령 → 1/18 10:30 반납, 아래 표에서 고르기</li>
+    </ul></div>
+  <details class="more"><summary>지난 비교 · 1/13 출국편 후보 (발권 완료)</summary>
+<div class="panel">
     <h4>1/13 출국편 (귀국 진에어 1/18 13:35와 왕복 2인, 스카이스캐너 12-12)</h4>
     <div class="scroll"><table class="fltable">
       <thead><tr><th style="width:11em">출국편</th><th style="width:8em">왕복 2인</th><th>8837 · 집 출발 (평일, 공항 2시간 30분 전 도착)</th></tr></thead>
@@ -314,7 +323,9 @@ footer a { color: var(--faint); }
     </table></div>
     <p class="desc" style="margin-top:6px"><a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270113/270118/?adultsv2=2&amp;cabinclass=economy&amp;rtn=1&amp;preferDirects=true" target="_blank" rel="noopener">스카이스캐너 1/13~18 보기</a> · 카드사별 특가가 있는 판매처(마이리얼트립·우리WON트래블 등)에서는 금액이 조금 다를 수 있어요.</p>
   </div>
-  <div class="panel" style="margin-top:16px">
+</details>
+  <details class="more"><summary>지난 비교 · 첫날 나하 숙소 후보 (예약 완료)</summary>
+<div class="panel" style="margin-top:16px">
     <h4>첫날 1/13 1박 후보 · 나하 아사히바시역 근처, 차 없이 (부킹닷컴 12-12, 성인 2·무료 취소·세금 포함)</h4>
     <p class="desc">첫날은 렌터카 없이 공항에서 택시(약 15분, 1,500~2,000엔)나 유이레일(아사히바시역까지 약 12분)로 나하에 들어가 잡니다. 밤 운전이 없고, 렌터카 대여일도 하루 줄어듭니다. 아사히바시는 나하 숙소(리가로열 그랑)와 같은 동네라 미리 동네를 익혀 두기도 좋습니다.</p>
     <ul class="dots">
@@ -325,9 +336,10 @@ footer a { color: var(--faint); }
       <li style="color:var(--muted)">같은 역 근처 더 좋은 곳: 호텔 리솔 트리니티 나하 120,014원(8.9) · 다이와 로이넷 겐초마에 128,084원(8.7). 로프트(복층)형 객실은 계단이 있어 임신 중엔 피하는 게 좋습니다.</li>
     </ul>
   </div>
+</details>
   <div class="panel" style="margin-top:16px" id="carCompare">
     <h4>렌터카 옵션 · 1/14 10:30 픽업 ~ 1/18 10:30 반납 (타비라이 12-13 상세 조회, 미예약)</h4>
-    <p class="desc">조건: 컴팩트급, 4일 총액, 세금·면책보상(CDW) 포함. <b>추천은 후지렌터카 야리스(NOC 면제 포함 21,300엔)</b> — 공항 픽업·반납에 취소료 무료 표기라 일정이 바뀌어도 부담이 없습니다. 아직 예약하지 않은 미확정 옵션이고, 가격은 조회 시점 기준이라 변동될 수 있습니다.</p>
+    <p class="desc">조건: 컴팩트급, 4일 총액, 세금·면책보상(CDW) 포함. <b>추천은 후지렌터카 야리스(NOC 면제 포함 21,300엔)</b> — 공항 픽업·반납에 취소료 무료 표기라 일정이 바뀌어도 부담이 없습니다. 가격은 조회 시점 기준.</p>
     <div class="scroll"><table class="fltable">
       <thead><tr><th>업체 · 차종</th><th>픽업 · 반납</th><th>기본 총액</th><th>NOC 면제 포함</th><th>취소</th></tr></thead>
       <tbody>
@@ -337,8 +349,10 @@ footer a { color: var(--faint); }
         <tr><td data-l="업체"><b>닛폰렌터카 스탠다드</b> (핏·코롤라 등) · <a href="https://www.tabirai.net/s/car/okinawa/search/step3.aspx?SCL=6688&amp;SSP=11&amp;SYF=20270114&amp;SYT=20270118&amp;SAFG=3&amp;SATG=3&amp;SAF=147102&amp;SAT=147103&amp;SSM=2&amp;STP=3&amp;PRV=&amp;SYFT=10%3A30&amp;SYTT=10%3A30&amp;TIME=&amp;SPF=147&amp;SPT=147&amp;PID=&amp;STPM=3&amp;PID=2062" target="_blank" rel="noopener">타비라이 상세</a></td><td data-l="픽업·반납">시내 오모로마치역전점 픽업 → 나하공항 도요사키점 반납</td><td data-l="기본">25,850엔</td><td data-l="NOC 포함"><b>27,610엔</b></td><td data-l="취소">7일 전까지 무료</td></tr>
       </tbody>
     </table></div>
-    <p class="desc" style="margin-top:6px"><b>주의:</b> 이전 추천이던 다이하츠 토르 플랜은 상세 화면에 "일본 운전면허 소지자만 이용 가능"이라고 명시돼 있어 <b>국제운전면허증으로는 대여할 수 없어 제외</b>했습니다. 후지 같은 현지 업체는 국제운전면허증 가능 여부가 상세 화면에 명시돼 있지 않으니 예약 전에 확인이 필요합니다(오릭스는 메이저 업체라 그 걱정이 덜합니다). 공항 픽업이 시내 픽업보다 싸거나 같아서, 1/14 아침 공항까지 가서 빌리는 쪽이 가격상 유리합니다.</p>
-    <h4 style="margin-top:14px">참고: 차종별 가격 비교 · 나하공항 주변 (타비라이 12-12)</h4>
+    
+    <details class="more"><summary>더 보기 · 차종별 가격, 토르 정정, 오박사 비교</summary>
+<p class="desc" style="margin-top:6px"><b>주의:</b> 이전 추천이던 다이하츠 토르 플랜은 상세 화면에 "일본 운전면허 소지자만 이용 가능"이라고 명시돼 있어 <b>국제운전면허증으로는 대여할 수 없어 제외</b>했습니다. 후지 같은 현지 업체는 국제운전면허증 가능 여부가 상세 화면에 명시돼 있지 않으니 예약 전에 확인이 필요합니다(오릭스는 메이저 업체라 그 걱정이 덜합니다). 공항 픽업이 시내 픽업보다 싸거나 같아서, 1/14 아침 공항까지 가서 빌리는 쪽이 가격상 유리합니다.</p>
+<h4 style="margin-top:14px">참고: 차종별 가격 비교 · 나하공항 주변 (타비라이 12-12)</h4>
     <p class="desc">요금은 4일(일 단위 업체는 "4박5일") 총액, 세금·면책보상(CDW)·ETC 단말기·한국어 표시 내비 포함. <b>NOC(휴차 보상)는 "NOC 포함" 표시만 들어 있고</b>, 나머지는 현장에서 옵션(보통 하루 수백~천 엔대, 업체별 확인)으로 추가하세요. 4박안(1/14 저녁 수령)도 반납이 같아 대부분 같은 금액입니다. 원화는 100엔≈930원으로 어림.</p>
     <div class="scroll"><table class="fltable">
       <thead><tr><th style="width:7em">차종</th><th>가장 싼 축</th><th>NOC 포함 플랜</th><th style="width:14em">메모</th></tr></thead>
@@ -352,6 +366,7 @@ footer a { color: var(--faint); }
     </table></div>
     <p class="desc" style="margin-top:6px"><b>12-13 정정:</b> 위 표에서 추천이던 다이하츠 토르 지정 플랜(NOC 포함 22,400엔)은 "일본 운전면허 소지자만" 조건이라 국제운전면허증으로는 빌릴 수 없습니다. 그래서 새 추천은 위 <b>후지렌터카 야리스(NOC 면제 포함 21,300엔)</b>입니다. 셔틀은 대부분 공항 렌터카 승차장(오릭스·버젯 10번, Hello·ZH 14번)에서 15~20분. OTS는 이 비교 사이트에 없어 따로 확인이 필요합니다.</p>
     <p class="desc" style="margin-top:6px"><b>오박사투어(한국어) 비교 · 12-12:</b> <a href="https://car.okinawaobaksa.com/kr/okinawa/detail/?plan_id=1946&amp;Spref=47&amp;Splace=1&amp;Epref=47&amp;Eplace=1&amp;Symd=20270114&amp;Stime=10%3A30&amp;Eymd=20270118&amp;Etime=10%3A30" target="_blank" rel="noopener"><b>유아이 렌트카 노트 e-Power급 하이브리드</b></a> — 차 12,760엔 + NOC까지 풀커버 보험 3,300엔×4일 = <b>25,960엔</b>. <b>국제거리점(마키시, 미에바시역 도보 5분)에서 1/14 아침 바로 수령 가능</b> → 공항까지 되돌아갈 필요 없음. 반납은 나하공항점(셔틀), 08~19시, 한국어 매뉴얼, 전액 사전 결제, 차종 랜덤(일반 여닫이 문). · <a href="https://car.okinawaobaksa.com/kr/okinawa/detail/?plan_id=2169&amp;Spref=47&amp;Splace=1&amp;Epref=47&amp;Eplace=1&amp;Symd=20270114&amp;Stime=10%3A30&amp;Eymd=20270118&amp;Etime=10%3A30" target="_blank" rel="noopener">푸른하늘 렌트카(한국인 운영, 카톡)</a> 스즈키 경차 슬라이드 도어 19,000엔 + NOC 보상 4,000엔×4일 = 35,000엔. · <a href="https://kr.tabirai.net/car/okinawa/search/rentacar.aspx?SYF=20270114&amp;SYT=20270118&amp;SAFG=3&amp;SATG=3&amp;SAF=147103&amp;SAT=147103&amp;SSM=2&amp;STP=6&amp;CFT=&amp;PRV=0&amp;SYFT=10%3a30&amp;SYTT=10%3a30&amp;SPF=147&amp;SPT=147&amp;al=" target="_blank" rel="noopener">타비라이 1/14~18 검색</a></p>
+    </details>
     <h4 style="margin-top:14px">시내 수령 → 나하공항 반납 가능 업체 · 1/14 10:30 ~ 1/18 10:30 (12-12 조회, 미예약)</h4>
     <p class="desc">첫날 숙소 레솔 트리니티 나하(아사히바시역 옆) 기준 거리. 요금은 4일 총액, 세금·CDW 포함. 마키시역 출발은 타비라이 검색 결과 0건.</p>
     <div class="scroll"><table class="fltable">
@@ -363,9 +378,10 @@ footer a { color: var(--faint); }
       </tbody>
     </table></div>
     <p class="desc" style="margin-top:6px">후지렌터카 나하영업소(야리스 크로스 HV 31,800엔, 편도 0엔)도 나오지만 공항 근처라 시내 수령 이점이 없습니다. <b>정리:</b> 싸고 가까운 건 유아이(노트 e-Power), 라이즈를 확실히 원하면 스카이 나하점(NOC 포함, 숙소에서 걸어감).</p>
-    <p class="desc" style="margin-top:6px"><b>세 곳의 다른 차종(같은 조건):</b> 유아이 — 알파드 7인승(슬라이드 도어, 2025년식) 40,760엔 + NOC 풀커버 4,400엔×4 = 58,360엔 (<a href="https://car.okinawaobaksa.com/kr/okinawa/detail/?plan_id=1952&amp;Spref=47&amp;Splace=1&amp;Epref=47&amp;Eplace=1&amp;Symd=20270114&amp;Stime=10%3A30&amp;Eymd=20270118&amp;Etime=10%3A30" target="_blank" rel="noopener">오박사</a>). 스카이 — 야리스 21,050엔, 델리카 D:5(슬라이드) 95,550엔, 모두 NOC 포함. 오릭스 — 아쿠아 27,300엔, CX-5 39,300엔, 세레나(슬라이드) 44,300엔, NOC 별도. 시엔타·프리드·루미·솔리오 같은 작은 슬라이드 도어 차는 세 곳 모두 이 날짜에 없음 → 슬라이드 도어 차종은 다이하츠 토르 플랜이 일본 면허 소지자 전용이라 국제운전면허증으로는 대여할 수 없습니다.</p>
+    <details class="more"><summary>더 보기 · 세 곳의 다른 차종 (슬라이드 도어 등)</summary><p class="desc" style="margin-top:6px"><b>세 곳의 다른 차종(같은 조건):</b> 유아이 — 알파드 7인승(슬라이드 도어, 2025년식) 40,760엔 + NOC 풀커버 4,400엔×4 = 58,360엔 (<a href="https://car.okinawaobaksa.com/kr/okinawa/detail/?plan_id=1952&amp;Spref=47&amp;Splace=1&amp;Epref=47&amp;Eplace=1&amp;Symd=20270114&amp;Stime=10%3A30&amp;Eymd=20270118&amp;Etime=10%3A30" target="_blank" rel="noopener">오박사</a>). 스카이 — 야리스 21,050엔, 델리카 D:5(슬라이드) 95,550엔, 모두 NOC 포함. 오릭스 — 아쿠아 27,300엔, CX-5 39,300엔, 세레나(슬라이드) 44,300엔, NOC 별도. 시엔타·프리드·루미·솔리오 같은 작은 슬라이드 도어 차는 세 곳 모두 이 날짜에 없음 → 슬라이드 도어 차종은 다이하츠 토르 플랜이 일본 면허 소지자 전용이라 국제운전면허증으로는 대여할 수 없습니다.</p></details>
   </div>
-  <div class="panel" style="margin-top:16px">
+  <details class="more"><summary>5박으로 바꾼 이유 · 예산 변화 (참고)</summary>
+<div class="panel" style="margin-top:16px">
     <h4>이렇게 여유로워집니다</h4>
     <ul class="dots">
       <li><b>1/13(수) 0일차</b> — 지금 1일차와 같은 흐름(집 10:25 → 8837 11:00 → 라운지 → 15:10 출발 → 17:35 도착). 입국 후 <b>렌터카 대신 택시나 유이레일</b>로 아사히바시(약 19:00 도착), 저녁은 숙소 근처나 국제거리에서 가볍게.</li>
@@ -377,21 +393,29 @@ footer a { color: var(--faint); }
     </ul>
     <p class="desc" style="margin-top:8px">다른 안(참고): 1/14 출발 그대로 + <b>1/19 귀국</b>(이스타 15:00 귀국 왕복 956,800원 · 리가로열 그랑 1박 연장 214,346원). 1/13 차탄 리가로열은 115㎡ 스위트만 남아(1,152,696원) 차탄 3박 연장은 어렵습니다. <a href="https://www.skyscanner.co.kr/transport/flights/icn/oka/270114/270119/?adultsv2=2&amp;cabinclass=economy&amp;rtn=1&amp;preferDirects=true" target="_blank" rel="noopener">스카이스캐너 1/14~19</a></p>
   </div>
+</details>
 </section>
 
 <section class="extra" id="options">
   <h3>항공·숙소 지역·렌터카 옵션</h3>
-  <p class="lead"><b>항공은 12/12 발권 완료</b>(이스타 1/13 15:10 + 진에어 1/18 13:35, 2인 895,900원), <b>숙소 지역은 차탄 2박 + 나하 2박(+첫날 나하 1박)으로 확정·예약 완료</b>입니다. 남은 건 렌터카뿐입니다. 아래 항공 후보는 결정 전 기록으로, 참고용입니다. 아래는 2026-12-10에 아고다·구글 항공·스카이스캐너에서 확인한 후보들이고(12-11 실시간 재확인은 못 함, 각 줄의 링크로 지금 가격 확인), 가격은 2인 이코노미 왕복 기준이며 변동될 수 있습니다. 수하물 포함 여부는 스카이스캐너에서 확인되지 않았습니다.</p>
+  <p class="lead">항공·숙소는 예약 완료, <b>렌터카만 남았습니다.</b> 공항버스 시각표는 아래, 결정 전 항공 후보는 접어 두었습니다.</p>
 
-  <div class="grid2">
-    <div class="panel">
+  <div>
+    <details class="more"><summary>지난 비교 · 숙소 지역 A~D</summary>
+<div class="panel">
       <h4>숙소 지역 — 옵션 C로 결정 (12/12, 숙소 예약 완료)</h4>
       <ul class="dots">
         <li><b>옵션 A (이전 기본안):</b> 차탄 2박(1~2박차) + 모토부·나고 2박(3~4박차). 짐 이동 1회, 북부 관광이 가까움. 마지막 날 공항까지 약 1시간 30분~2시간(교통에 따라 증가). 오후 귀국편 권장.</li>
         <li><b>옵션 B:</b> 온나 4박 한 곳. 짐 이동 없음. 대신 북부 일정 날 왕복 운전이 깁니다.</li><li><b>옵션 C (결정):</b> 차탄 2박 + 나하 2박. 맛집·카페·골목과 쇼핑 최우선일 때 추천. 북부 일정은 재작성 필요.</li><li><b>옵션 D:</b> 차탄 2박 + 온나 2박. 바다 전망·휴양과 이동 편의의 절충안.</li>
       </ul>
     </div>
-    <div class="panel">
+</details>
+    <div class="panel"><h4>공항버스 8837 · 확정 항공편 기준</h4><ul class="dots">
+      <li><b>1/13(수) 갈 때</b> — 집 10:25 출발 → 포스코더샵·롯데캐슬 정류장 <b>11:00 버스</b> → 인천 T1 약 12:40 (이스타 15:10, 2시간 30분 전 도착)</li>
+      <li><b>1/18(월) 올 때</b> — 진에어 15:55 인천 T2 도착 → 짐 찾고 <b>17:00 전후 버스</b> (평일 시간표 확인)</li>
+    </ul></div>
+  <details class="more"><summary>전체 항공편별 공항버스 시각표 (참고)</summary>
+<div class="panel">
       <h4>인천공항까지 이동 (예시)</h4>
       <ul class="dots">
         <li>공항버스 이동에 1시간 40분을 가정한 예시입니다. 실제 출발지, 정류장, 요일별 운행시간에 맞춰 시간을 조정하세요.</li>
@@ -402,9 +426,11 @@ footer a { color: var(--faint); }
       <div class="scroll"><table id="busTable"><thead><tr><th>항공 후보</th><th>갈 때 (출국일)</th><th>올 때 (귀국일)</th></tr></thead><tbody></tbody></table></div>
       <p class="desc" style="margin-top:6px">갈 때는 출발 2시간 30분 전 공항 도착, 올 때는 도착 1시간 뒤 탑승으로 계산한 목표 시각입니다. 이용할 노선의 실제 시간표에서 갈 때는 목표 시각 직전 차, 올 때는 목표 시각 이후 차를 고르세요.</p>
     </div>
+</details>
   </div>
 
-  <div class="panel" style="margin-top:16px">
+  <details class="more"><summary>지난 비교 · 항공 후보 전체 (발권 완료)</summary>
+<div class="panel" style="margin-top:16px">
     <h4>항공 후보 (가는 편 · 오는 편 · 2인 이코노미)</h4>
     <table class="fltable">
       <thead><tr><th>후보</th><th>가는 편</th><th>오는 편</th><th>가격</th><th>비고</th><th>검색·예약</th></tr></thead>
@@ -423,13 +449,17 @@ footer a { color: var(--faint); }
     </table>
     <p class="desc" style="margin-top:8px">같은 비행기가 출처마다 가격이 다릅니다. 예: 티웨이 왕복은 아고다 1,120,758원, 스카이스캐너 1,107,400원. 예약 전에 한 번 더 확인하세요.</p>
   </div>
-  <div class="panel" style="margin-top:16px">
+</details>
+  <details class="more"><summary>지난 비교 · 더 이른 출국편</summary>
+<div class="panel" style="margin-top:16px">
     <h4>1/14 더 일찍 가는 편 비교 (참고용 · 12/12 이스타 15:10으로 확정)</h4>
     <div class="scroll"><table class="fltable"><thead><tr><th>가는 편</th><th>2인 왕복 총액</th><th>지금 대비</th><th>집 출발 · 8837 탑승</th><th>첫날 영향</th></tr></thead><tbody><tr><td><b>이스타 ZE633 15:10 → 17:35 (12/12 확정)</b></td><td>957,000원</td><td>—</td><td>10:25 집 출발 · 버스 11:00</td><td>저녁 도착이라 첫날은 차탄 숙소 직행</td></tr><tr><td><b>트리니티 11:50 → 14:25</b></td><td>1,102,700원</td><td>+145,700원</td><td>07:05 집 출발 · 버스 07:40</td><td>오후 3시대 렌터카 → 세나가지마나 아메리칸빌리지 일몰까지 가능</td></tr><tr><td><b>이스타 ZE631 11:25 → 14:00</b></td><td>1,176,200원</td><td>+219,200원</td><td>06:35 집 출발 · 버스 07:10</td><td>위와 비슷, 30분 일찍 도착</td></tr><tr><td><b>진에어 10:10 → 12:35</b></td><td>1,226,000원</td><td>+269,000원</td><td>05:25 집 출발 · 버스 06:00</td><td>첫날 점심부터 일정 가능. 새벽 출발 부담</td></tr><tr><td><b>진에어 LJ391 09:20 → 11:40</b></td><td>1,226,000원</td><td>+269,000원</td><td>04:35 집 출발 · 버스 05:10</td><td>하루를 가장 길게 쓰지만 새벽 4시대 출발</td></tr><tr><td><b>트리니티 08:15 → 10:35</b></td><td>1,269,500원</td><td>+312,500원</td><td>03:25 집 출발 필요</td><td>8837 첫차(04:10 무렵)로는 시간이 안 맞아 택시·자가용 필요. 비추천</td></tr></tbody></table></div>
     <p class="desc" style="margin-top:8px">2026-12-12 스카이스캐너 조회값(세금 포함, 수하물 별도 확인). 집 출발은 출발 2시간 30분 전 공항 도착 + 8837 약 1시간 40분 + 도보 20~25분으로 역산한 목표 시각입니다. 위 '예약 후보 선택'의 항공편 목록에서 골라 일정과 예산에 바로 반영해 볼 수 있습니다. <a href="https://www.skyscanner.co.kr/transport/flights/sela/oka/270114/270118/?adultsv2=2&amp;cabinclass=economy&amp;rtn=1&amp;preferdirects=true&amp;departure-times=0-899,800-830&amp;sortby=cheapest" target="_blank" rel="noopener">스카이스캐너에서 이 조건으로 보기</a></p>
   </div>
+</details>
 
-  <div class="panel" id="rentacar" style="margin-top:16px">
+  <details class="more"><summary>렌터카 예약 팁 · 보험·면허·셔틀 (업체 비교는 5박 확정안 탭)</summary>
+<div class="panel" id="rentacar" style="margin-top:16px">
     <h4>렌터카 — 어디서 예약할까 (미예약)</h4>
     <ul class="dots">
       <li><b>5박 확정 후(12/12):</b> 첫날은 차 없이 나하에서 자고 <b>1/14 오전 10:30쯤 수령 → 1/18 오전 반납</b>이라 아래 "20시 영업" 조건은 더 이상 필요 없습니다. 업체별 가격과 추천(후지렌터카 야리스, NOC 면제 포함 21,300엔)은 <a href="#carCompare">5박 확정안의 렌터카 표</a>를 보세요.</li>
@@ -442,6 +472,7 @@ footer a { color: var(--faint); }
     </ul>
     <p class="desc" style="margin-top:8px">1월 실제 요금은 확인하지 못했습니다(예약 사이트가 자동 조회를 막음). 참고로 업체 소개 기준 소형차 24시간 요금은 토요타 8,580엔~, 후지 4,000엔~, ABC 7,150엔~, 오릭스 9,900엔이며 보험 포함 여부는 업체마다 다릅니다(2026-07 기준 글). 예약 화면에서 날짜를 넣어 다시 확인하세요.</p>
   </div>
+</details>
 
 </section>
 
@@ -571,9 +602,10 @@ footer a { color: var(--faint); }
 </section>
 
   <section class="extra" id="pay">
-    <h3>결제수단별 최적 조합 (2026-12-12 확인)</h3>
-    <p class="lead">숙소는 플랫폼 기본가가 먼저 다르고, 그 위에 결제수단 할인이 붙습니다. 그래서 <b>기본가가 가장 낮은 플랫폼을 고른 뒤 그 플랫폼의 할인을 얹는 순서</b>가 유리합니다. 아래 금액은 2026-12-12 09:40~11:00에 확인한 값이고, 프로모션 기간이 짧아 결제 화면에서 조건을 다시 봐야 합니다.</p>
-    <div class="panel" style="margin-top:16px">
+    <h3>결제수단 · 현지 결제</h3>
+    <p class="lead">현지에서 쓸 카드·ATM 정리입니다. 숙소·항공 결제 비교는 예약이 끝나 접어 두었습니다.</p>
+    <details class="more"><summary>지난 비교 · 숙소별 최저가 결제 조합</summary>
+<div class="panel" style="margin-top:16px">
       <h4>숙소별 최저가 조합 (2박, 성인 2명·방 1개)</h4>
       <div class="scroll"><table class="fltable">
         <thead><tr><th style="width:9em">숙소</th><th style="width:15em">추천 조합</th><th style="width:14em">예상 2박</th><th>조건·주의</th></tr></thead>
@@ -586,8 +618,10 @@ footer a { color: var(--faint); }
       </table></div>
       <p class="desc">베셀을 아고다로 결제하면 같은 날 528,004원이라 20만 원 이상 차이가 나고, 알라 마하이나도 아고다 같은 객실(493,184원)보다 부킹닷컴 회원가가 약 14만 원 쌉니다. 오리온은 조식 포함 조건이라 단순 최저가 비교가 아닙니다.</p>
     </div>
-    <div class="grid2" style="margin-top:16px">
-      <div class="panel">
+</details>
+    <div style="margin-top:16px">
+      <details class="more"><summary>지난 비교 · 12월 사전 예약 할인</summary>
+<div class="panel">
         <h4>12월 중 사전 예약 (숙소·항공)</h4>
         <ul class="dots">
           <li><b>아고다</b> — 토스·네이버·카카오페이 11% 링크(~12/31). 결제 화면에서 <b>지금 결제하기</b>를 고르고 통화는 <b>KRW</b>로 유지.</li>
@@ -596,6 +630,7 @@ footer a { color: var(--faint); }
           <li><b>신한 SOL트래블 체크</b> — 12월 안에 국내 30만 원 실적을 채우면 인천공항 라운지 무료 이용(연 2회) 조건을 맞춥니다.</li>
         </ul>
       </div>
+</details>
       <div class="panel">
         <h4>오키나와 현지 결제 · ATM</h4>
         <ul class="dots">
@@ -608,7 +643,8 @@ footer a { color: var(--faint); }
         <p class="desc">빠니보틀 MASTER는 해외이용수수료 약 1.2%가 붙어 실질 1.8%이고, 12/31 이후 실적·프로모션 연장 여부는 확인이 필요합니다. 토스페이 플러스 KB카드는 모바일 단독이라 해외 오프라인 결제에 쓸 수 없습니다.</p>
       </div>
     </div>
-    <div class="panel" style="margin-top:16px">
+    <details class="more"><summary>지난 비교 · 예약 전 확인 순서</summary>
+<div class="panel" style="margin-top:16px">
       <h4>예약 전 확인 순서</h4>
       <ol class="dots">
         <li>숙소별로 위 비교표의 가장 싼 플랫폼을 연다. 집계값이면 예약 화면에서 같은 객실·같은 취소 조건인지 확인.</li>
@@ -617,6 +653,7 @@ footer a { color: var(--faint); }
         <li>예약하면 숙소비 실제 금액을 <a href="#hotels">숙소 (예약 완료)</a>의 '숙소비 실제 금액' 칸에 넣어 예산을 맞춘다.</li>
       </ol>
     </div>
+</details>
   </section>
 
   <section class="extra" id="mom">
@@ -823,7 +860,7 @@ footer a { color: var(--faint); }
         { id: "rentacar", time: "12:40", title: "렌터카 픽업", desc: "공항 셔틀로 영업소 이동. 대기 포함 30분~1시간 걸릴 수 있습니다. 국제운전면허증 + 한국 면허증 원본 + 여권.", badges: [["todo", "렌터카 미예약"]] },
         { id: "senaga", time: "13:30", title: "세나가지마 우미카지테라스 · 늦은 점심", desc: "공항에서 차로 약 15분. 바다를 내려다보는 하얀 상점가. " + link("구글 지도", "Senagajima Umikaji Terrace"),
           detail: "<strong>임신부 팁</strong><br>언덕을 따라 계단식으로 상점이 이어집니다. 아래쪽 주차장에 세우고 위층까지 무리해서 오르지 마세요. 비행기 이착륙이 바로 보이는 자리가 많습니다." },
-        { id: "chatan-in", time: "15:30", title: "차탄 숙소 체크인 · 휴식", desc: "공항 쪽에서 약 40분. 낮잠 한 번.", badges: [["todo", "숙소 미예약"]] },
+        { id: "chatan-in", time: "15:30", title: "차탄 숙소 체크인 · 휴식", desc: "공항 쪽에서 약 40분. 낮잠 한 번." },
         { id: "sunset", time: "17:30", title: "아메리칸 빌리지 · 선셋비치 일몰", desc: "1월 일몰은 18시 무렵. 바닷바람이 차니 겉옷 필수. " + link("구글 지도", "American Village Chatan") },
         { id: "dinner1", time: "18:30", title: "저녁 — 아메리칸 빌리지", desc: "후보: " + link("차탄 하버 브루어리", "Chatan Harbour Brewery Restaurant") + "(하버 선셋 뷰, 17~22시), " + link("더 칼리프 키친", "The Calif Kitchen Okinawa Chatan") + "(데포 아일랜드 바다 앞, 22시까지)." }
       ], stay: "차탄 1박차 · 리가로열 리조트 차탄 (예약 완료)" },
@@ -852,9 +889,9 @@ footer a { color: var(--faint); }
         { id: "churaumi", time: "13:00", title: "츄라우미 수족관", desc: "1월 08:30~18:30, 최종입장 17:30, 휴관일 없음. 쿠로시오 대수조 앞 의자에서 쉬어 가기. " + link("구글 지도", "Okinawa Churaumi Aquarium"), badges: [["mom", "실내·의자 많음"], ["money", "요금 공식 확인"]],
           detail: "<strong>관람 포인트</strong><br>고래상어와 만타가 있는 쿠로시오 대수조가 중심입니다. 수조 옆 카페 '오션 블루'에서 앉아서 볼 수 있습니다. 돌고래 쇼(오키짱 극장)는 야외 관람석이라 바람막이를 챙기세요.<br><strong>표</strong><br>요금은 공식 사이트에서 확인하고, 온라인·편의점 사전 구매 할인이 있는지 봅니다." },
         { id: "bise", time: "15:45", title: "(선택) 비세 후쿠기 가로수길 산책 (20~30분)", desc: "평탄한 나무 터널 길. 짧게 걷고 돌아옵니다. " + link("구글 지도", "Bise Fukugi Tree Road") },
-        { id: "motobu-in", time: "16:30", title: "모토부·나고 리조트 체크인 · 휴식", badges: [["todo", "숙소 미예약"]] },
+        { id: "motobu-in", time: "16:30", title: "모토부·나고 리조트 체크인 · 휴식" },
         { id: "dinner3", time: "18:30", title: "저녁 — 리조트 또는 나고", desc: "아구 돼지 샤브샤브처럼 익힌 메뉴 추천. 피곤하면 리조트 안에서." }
-      ], stay: "모토부·나고 1박차 (미예약 · 가정)" },
+      ], stay: "모토부·나고 1박차 (비교안)" },
     { id: "d4", tab: "Day 4", title: "고우리섬 · 벚꽃 · 리조트 휴식", area: "북부",
       note: "이번 여행에서 가장 느린 날. 오전에 짧게 드라이브하고 오후는 통째로 쉽니다.",
       route: ["모토부 숙소", "야에다케 벚꽃길", "고우리 대교", "고우리섬", "모토부 숙소"],
@@ -916,7 +953,7 @@ footer a { color: var(--faint); }
     C: { rec: 7, alt: 8, why: "나하는 공항까지 15~20분이라 13:35 귀국으로도 아침이 여유롭고, 트리니티 조합보다 2인 약 4만원 저렴합니다.", sub: "차탄 2 + 나하 2", first: "chatan", last: "naha", desc: "<b>옵션 C (12/12 결정):</b> 차탄 2박 + 나하 2박. 쇼핑·카페·골목 위주이고 운전이 가장 짧습니다. 츄라우미 수족관과 고우리섬은 빠집니다. 슈리성 정전 예약은 4일차로 잡습니다." },
     D: { rec: 8, alt: 7, why: "온나에서 공항까지 약 1시간이고, 귀국일 공항 가는 길에 육아용품을 사려면 오후편이 필요합니다. 진에어 13:35면 그날 쇼핑 시간이 없습니다.", sub: "차탄 2 + 온나 2", first: "chatan", last: "onna", desc: "<b>옵션 D:</b> 차탄 2박 + 온나 2박. 1~2일차는 A와 같고, 3일차에 수족관을 본 뒤 온나로 옮깁니다. 바다 전망 휴양과 공항 거리(약 1시간)의 절충안입니다." }
   };
-  var D1_ONNA = { id: "d1", tab: "Day 1", area: "나하→온나", stay: "온나 1박차 (미예약 · 가정)" };
+  var D1_ONNA = { id: "d1", tab: "Day 1", area: "나하→온나", stay: "온나 1박차 (비교안)" };
   var D5_ONNA = { id: "d5", tab: "Day 5", title: "여유롭게 공항 이동 → 귀국", area: "온나→나하", stay: "귀국" };
   var D5_ONNA_SHOP = { id: "d5", tab: "Day 5", title: "육아용품 쇼핑하고 공항으로 → 귀국", area: "온나→우라소에→나하", stay: "귀국" };
   var D5_NAHA = { id: "d5", tab: "Day 5", title: "나하에서 느긋하게 → 귀국", area: "나하", stay: "귀국" };
@@ -1013,9 +1050,9 @@ footer a { color: var(--faint); }
         route: ["차탄 숙소", "미치노에키 교다", "키시모토 식당", "츄라우미 수족관", "비세 후쿠기 가로수길", "온나 숙소"],
         items: DAYS[2].items.filter(function (it) { return it.id !== "motobu-in" && it.id !== "dinner3"; }).concat([
           { id: "to-onna3", time: "16:15", title: "온나로 이동 (약 1시간)" },
-          { id: "onna-in", time: "17:15", title: "온나 리조트 체크인 · 휴식", badges: [["todo", "숙소 미예약"]] },
+          { id: "onna-in", time: "17:15", title: "온나 리조트 체크인 · 휴식" },
           { id: "dinner3", time: "18:45", title: "저녁 — 리조트 안", desc: "이동한 날이라 숙소 안에서. 익힌 메뉴 추천." }
-        ]), stay: "온나 1박차 (미예약 · 가정)" },
+        ]), stay: "온나 1박차 (비교안)" },
       Object.assign({}, B_D4, { stay: "온나 2박차" }), D5_ONNA_SHOP]
   };
   var curPlan = store.get("oki-trip-plan-v3", "E"); if (PLAN_KEYS.indexOf(curPlan) < 0) curPlan = "E";
@@ -1208,7 +1245,7 @@ footer a { color: var(--faint); }
       {id:"arrive",time:f[3],title:"나하공항 도착 · 입국",desc:"Visit Japan Web QR 준비."},
       {id:"rentacar",time:hm(arr+75),title:"렌터카 픽업 (예상)",desc:"입국·셔틀·대기 상황에 따라 지연될 수 있습니다.",badges:[["todo","렌터카 미예약"]]}
     ].concat(onna?[
-      {id:"onna-in",time:hm(arr>=960?arr+145:Math.max(900,arr+160)),title:"온나 리조트 체크인 · 휴식",desc:arr>=960?"저녁 도착이라 렌터카 픽업 후 숙소로 바로 갑니다(약 1시간~1시간 10분, 야간 고속도로).":"이른 도착이면 가는 길에 세나가지마를 들를 수 있습니다.",badges:[["todo","숙소 미예약"]]},
+      {id:"onna-in",time:hm(arr>=960?arr+145:Math.max(900,arr+160)),title:"온나 리조트 체크인 · 휴식",desc:arr>=960?"저녁 도착이라 렌터카 픽업 후 숙소로 바로 갑니다(약 1시간~1시간 10분, 야간 고속도로).":"이른 도착이면 가는 길에 세나가지마를 들를 수 있습니다."},
       {id:"dinner1",time:hm(arr>=960?arr+175:Math.max(1110,arr+220)),title:arr>=960?"늦은 저녁 — 리조트 안에서 가볍게":"저녁 — 리조트 또는 숙소 근처",desc:"온나는 밤늦게 여는 식당이 적습니다. 리조트 레스토랑 라스트오더를 미리 확인하고, 늦으면 편의점이나 룸서비스로."}
     ]:[
       {id:"chatan-in",time:hm(arr>=960?arr+120:Math.max(900,arr+150)),title:"리가로열 리조트 차탄 체크인 · 휴식",desc:arr>=960?"저녁 도착이라 렌터카 픽업 후 숙소로 바로 갑니다(약 40~60분).":"이른 도착이면 세나가지마를 선택할 수 있으나 늦은 도착이면 숙소 직행.",badges:[["mom","예약 완료 · 체크인 15:00~"]]},
