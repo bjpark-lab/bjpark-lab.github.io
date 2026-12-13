@@ -1335,7 +1335,9 @@ footer a { color: var(--faint); }
     var d6=cl(D5_NAHA,6); d6.items=d6.items.map(function(it){return it.id==="flight-back"?Object.assign({},it,{badges:TK}):it.id==="return-car"?Object.assign({},it,{title:"렌터카 반납 · 스카이 나하공항점 → 셔틀",desc:"나하시 구시 1-23-8 (공항 남쪽). 가득 주유 후 반납, 셔틀로 공항(08:30~20:00 운행)."}):it;});
     d6.map=(d6.map||[]).reduce(function(a,p){return p[0].indexOf("렌터카 반납")>=0?a.concat([["렌터카 반납 (스카이 나하공항점)","Sky Rent a Car Naha Airport"],["나하공항","Naha Airport"]]):a.concat([p]);},[]);
     d6.route=(d6.route||[]).map(function(r){return r==="렌터카 반납"?"스카이 나하공항점 반납":r;});
-    PLANS.E=[E_D1,E_D2,cl(PLANS.C[1],3),cl(PLANS.C[2],4),cl(PLANS.C[3],5),d6];
+    var d4=cl(PLANS.C[2],4); d4.items=d4.items.reduce(function(a,it){a.push(it); if(it.id==="to-naha3") a.push({id:"rycom4",time:"12:30",title:"(선택) 이온몰 라이카무 · 점심·구경 (EIBUN 대신)",desc:"나하 가는 길 중간(기타나카구스쿠), 온나노에키에서 차로 약 45분. 12:30~14:30 몰 안 식당가·푸드코트에서 점심 겸 구경하고 14:30 출발, 15:15쯤 체크인합니다. 이 옵션을 고르면 EIBUN 점심은 생략. 다음 날 파르코시티 쇼핑이 있으니 가볍게 둘러보기만. "+link("구글 지도","AEON Mall Okinawa Rycom"),badges:[["","선택 옵션"]]}); return a;},[]);
+    d4.map=(d4.map||[]).reduce(function(a,p){a.push(p); if(p[1]==="Onna no Eki Nakayukui Market") a.push(["(선택) 이온몰 라이카무","AEON Mall Okinawa Rycom"]); return a;},[]);
+    PLANS.E=[E_D1,E_D2,cl(PLANS.C[1],3),d4,cl(PLANS.C[3],5),d6];
   }
   function syncFlight(){
     var f=FLIGHTS[selection.f];
@@ -1440,7 +1442,7 @@ footer a { color: var(--faint); }
     "Shuri Sabo Misato Udun": [26.2195, 127.7150], "Kokusai Street Naha": [26.2153, 127.6890], "Akachan Honpo Urasoe Parco City": [26.2600, 127.7040],
     "Michi-no-Eki Kyoda": [26.5880, 127.9750], "Kishimoto Shokudo Motobu": [26.6560, 127.8970], "Okinawa Churaumi Aquarium": [26.6943, 127.8779],
     "Bise Fukugi Tree Road": [26.7040, 127.8800], "Yaedake Sakura no Mori Park": [26.6350, 127.9300], "Kouri Bridge": [26.6910, 128.0140],
-    "Kouri Shrimp": [26.7020, 128.0170], "Cape Manzamo": [26.5050, 127.8500], "Onna no Eki Nakayukui Market": [26.4970, 127.8540],
+    "Kouri Shrimp": [26.7020, 128.0170], "Cape Manzamo": [26.5050, 127.8500], "Onna no Eki Nakayukui Market": [26.4970, 127.8540], "AEON Mall Okinawa Rycom": [26.3148, 127.7958],
     "Senagajima Umikaji Terrace": [26.1760, 127.6420], "Minatogawa Stateside Town": [26.2640, 127.7270], "Araha Beach Chatan": [26.3030, 127.7540],
     "Blue Seal Makiminato": [26.2650, 127.7240], "Okinawa Soba EIBUN Naha": [26.2140, 127.6930], "Tsuboya Yachimun Street": [26.2125, 127.6920],
     "Okinawa Outlet Mall Ashibinaa": [26.1690, 127.6620], "Sunset Beach Chatan": [26.3170, 127.7540],
