@@ -848,7 +848,7 @@ footer a { color: var(--faint); }
   function gmap(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
   function link(label, q) { return '<a href="' + gmap(q) + '" target="_blank" rel="noopener">' + label + "</a>"; }
   function mapEmbed(points) {
-    var q = points.map(function (p) { return encodeURIComponent(p[1]); });
+    var q = points.map(function (p) { var c = (typeof COORD !== "undefined") && COORD[p[1]]; return c ? c[0].toFixed(4) + "," + c[1].toFixed(4) : encodeURIComponent(p[1]); });
     return "https://maps.google.com/maps?saddr=" + q[0] + "&daddr=" + q.slice(1).join("+to:") + "&output=embed";
   }
   function dirUrl(points) {
