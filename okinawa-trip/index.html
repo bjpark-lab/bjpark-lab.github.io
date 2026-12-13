@@ -1029,7 +1029,7 @@ footer a { color: var(--faint); }
   PLAN_FOOD.E = [[["d1", "Day 1", "나하 도착 저녁", "아사히바시 숙소 기준"], ["d2", "Day 2", "남부 바다 카페 → 차탄", "이동하는 날"]].concat(PLAN_FOOD.C[0].slice(1).map(function (h) { var n = Number(h[0].slice(1)) + 1; return ["d" + n, "Day " + n, h[2], h[3]]; })),
     [["d1", "국제거리 주변", "Kokusai Street Naha", "숙소에서 도보 약 10분", "도착 첫날은 가볍게. 늦으면 편의점·숙소 근처."],
      ["d2", "하마베노차야", "Hamabe no Chaya", "나하에서 약 40분", "바다 바로 앞 카페. 영업일·대기 확인."],
-     ["d2", "카페 쿠루쿠마", "Cafe Kurukuma", "하마베노차야에서 약 10분", "언덕 위 바다 전망 카페(태국 요리)."]].concat(PLAN_FOOD.C[1].map(function (f) { return ["d" + (Number(f[0].slice(1)) + 1)].concat(f.slice(1)); }))];
+     ["d2", "카페 야부사치", "Cafe Yabusachi Nanjo", "하마베노차야에서 차로 약 3분", "햐쿠나 비치를 내려다보는 바다 전망 카페. 11시~일몰, 수요일 휴무(1/14 목 영업). 런치 하프 뷔페 2,310엔~."]].concat(PLAN_FOOD.C[1].map(function (f) { return ["d" + (Number(f[0].slice(1)) + 1)].concat(f.slice(1)); }))];
   PLAN_FOOD.D[1] = FOOD.filter(function (f) { return f[0] === "d1" || f[0] === "d2"; }).concat(
     [["d3", "키시모토 식당", "Kishimoto Shokudo Motobu", "차탄에서 약 1시간 20분", "100년 넘은 오키나와 소바 노포. 장작불 국물."]],
     PLAN_FOOD.B[1].filter(function (f) { return f[0] === "d4"; }),
@@ -1240,7 +1240,7 @@ footer a { color: var(--faint); }
       { id: "slow0", time: "09:00", title: "늦잠 · 근처 카페 아침", desc: "호텔 조식은 불포함(1인 ¥2,500). 아사히바시·국제거리 쪽 카페에서 가볍게." },
       { id: "checkout0", time: "10:00", title: "체크아웃 · 유이레일로 렌터카 영업소", desc: "아사히바시역 → 나하공항역(약 12분) 또는 아카미네역(다이하츠 송영)에서 영업소 셔틀. 짐이 많으면 택시." },
       { id: "car0", time: "10:45", title: "렌터카 픽업", desc: "추천: 다이하츠 렌터카 토르(슬라이드 도어, NOC 포함, 4일 22,400엔, " + '<a href="https://kr.tabirai.net/car/okinawa/search/step3.aspx?SCL=7643&amp;SSP=78&amp;SYF=20270114&amp;SYT=20270118&amp;SAFG=3&amp;SATG=3&amp;SAF=147103&amp;SAT=147103&amp;SSM=2&amp;STP=3&amp;PRV=&amp;SYFT=10%3A30&amp;SYTT=10%3A30&amp;TIME=&amp;SPF=147&amp;SPT=147&amp;STPM=3&amp;PID=5230" target="_blank" rel="noopener">타비라이 예약 페이지</a>' + "). 국제운전면허증 + 한국 면허증 원본 + 여권. <a href=\"#carCompare\">렌터카 비교</a>", badges: [["todo", "렌터카 미예약"]] },
-      { id: "nanjo0", time: "12:00", title: "남부 바다 전망 카페 · 점심", desc: "난조 해안 카페(차로 약 40분). 예: " + link("하마베노차야", "Hamabe no Chaya") + "(바다 바로 앞), " + link("카페 쿠루쿠마", "Cafe Kurukuma") + "(언덕 위 전망). 영업일·대기 확인." },
+      { id: "nanjo0", time: "12:00", title: "남부 바다 전망 카페 · 점심", desc: "난조 해안 카페(차로 약 40분). 예: " + link("하마베노차야", "Hamabe no Chaya") + "(바다 바로 앞), " + link("카페 야부사치", "Cafe Yabusachi Nanjo") + "(햐쿠나 비치 전망, 수요일 휴무). 영업일·대기 확인." },
       { id: "chatan-in0", time: "15:30", title: "리가로열 리조트 차탄 체크인 · 낮잠", desc: "난조에서 차로 약 1시간. 체크인 15:00부터.", badges: [["mom", "예약 완료 · 체크인 15:00~"]] },
       { id: "sunset0", time: "17:45", title: "선셋 비치 일몰 산책", desc: "1월 일몰은 18시 무렵. 바닷바람이 차니 겉옷. " + link("구글 지도", "Sunset Beach Chatan") },
       { id: "dinner0b", time: "18:30", title: "저녁 — 아메리칸 빌리지", desc: "후보: " + link("Transit Café", "Transit Cafe Chatan") + "(바다 전망, 예약 권장), " + link("하마야 소바", "浜屋そば 北谷") + "." }
@@ -1369,7 +1369,7 @@ footer a { color: var(--faint); }
     "Senagajima Umikaji Terrace": [26.1760, 127.6420], "Minatogawa Stateside Town": [26.2640, 127.7270], "Araha Beach Chatan": [26.3030, 127.7540],
     "Blue Seal Makiminato": [26.2650, 127.7240], "Okinawa Soba EIBUN Naha": [26.2140, 127.6930], "Tsuboya Yachimun Street": [26.2125, 127.6920],
     "Okinawa Outlet Mall Ashibinaa": [26.1690, 127.6620], "Sunset Beach Chatan": [26.3170, 127.7540],
-    "Hotel Resol Trinity Naha": [26.2128, 127.6795], "Hamabe no Chaya": [26.1500, 127.8000], "Cafe Kurukuma": [26.1440, 127.7960]
+    "Hotel Resol Trinity Naha": [26.2128, 127.6795], "Hamabe no Chaya": [26.1500, 127.8000], "Cafe Yabusachi Nanjo": [26.1410, 127.7775]
   };
   CH_Q.forEach(function (q) { COORD[q] = [26.3165, 127.7555]; });
   MO_Q.forEach(function (q) { COORD[q] = [26.6950, 127.8810]; }); COORD["Hilton Okinawa Sesoko Resort"] = [26.6440, 127.8650];
