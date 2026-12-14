@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>[2026 마이 블로그 리포트] 데이터로 엮어보는 내 블로그 책 · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 경제/주식/국제정세/사회</p>
+      <h1>[2026 마이 블로그 리포트] 데이터로 엮어보는 내 블로그 책</h1>
+      <p class="date">2026.12.14 17:45</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTQy/MDAxNzk3MjM3OTM1Mjc5.0i5gTGTmElGRn_YhuU8ZvTqXQSDtDCSOC4NWiePKX8Eg.U3oIj6kh9ZzLX-qEhqHcqSqTtClCFKTJmXSxVB6XTtcg.JPEG/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_14-12-2026_173412_event.blog.naver.com.jpeg?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">이 블로그 글은 네이버가 선정한 ‘2026년 주목받는 블로그’에 소개된 내용을 담고 있습니다. 해당 블로그는 1년간 총 808편의 글을 발행하며 하루 평균 2편 이상의 꾸준한 기록을 남겼습니다. 연간 방문객은 408만 명으로, 검색어를 통한 유입보다 ‘메르의 블로그’를 직접 검색해 방문하는 재방문 고객이 많은 것이 특징입니다. 블로그 이웃은 30대부터 50대, 20대 순으로 분포하며, 작성자는 이들을 함께 험난한 경제 상황을 헤쳐 나가는 동료로 생각합니다. 작성자는 독자들에게 &#x27;선생님&#x27;보다는 &#x27;메르님&#x27;이라는 호칭이 적당하다는 의견을 덧붙였습니다. 또한, 상식과 다른 일이 잦은 국내 경제 환경 속에서 서로 의지할 수 있는 동료의 소중함을 강조했습니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">네이버의 2026년 주목받는 블로그에 소개가 되었다. 이웃인 과천댁님도 들어있어 반갑다. 네이버가 알아서 만든 책표지는 다음과 같다. 네이버가 제목을 짓는 실력은 많이 없어 보인다.</p><p class="summary-paragraph">1년간 네이버가 알아서 기록한 기록들이다. 365일동안 808편을 발행했다면, 하루에 2편이상의 글을 쓴 셈이다. 하루 10만명정도가 방문하는데, 1년에 408만명이 보러왔다는 것은 재방문 고객이 많았다는 말이다. 검색을 해서 들어왔다고 해도 제목이나 검색어가 아니라 &quot;메르의 블로그&quot;를 검색하고 들어온 것으로 나온다.</p><p class="summary-paragraph">이웃을 연령대로 보면 30대&gt;40대&gt;50대&gt;20대 순으로 많았다. 가끔 댓글에서 나에게 &#x27;선생님&#x27;이라고 부르는 경우가 있다. &#x27;메르님&#x27; 정도가 블로그에서는 적당한 호칭이 아닌가 싶다. 나는 블로그 이웃을 &#x27;같은 길을 걸어가는 동료&#x27;라고 생각한다.</p><p class="summary-paragraph">같이 걸어가야 하는 길이 너무 험한게 문제다. 상식과 다른 일이 수시로 일어나는 국가, 파편이 어디로 튈지 모르는 국장의 한복판을 우리는 걸어가고 있는 것이다. 길이 험할수록, 등을 맡길수 있는 동료를 소중히 여겨야한다고 생각한다.</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfNzcg/MDAxNzk3MjM3OTA1NTI5.SIBDe-IAnKxI7dWzpFGVrezNuSIRQ8rkFdEPlmIEEaIg.CWGY6lHn_0_3EBHok-d74-e__364eTkwz4eRpnYvQ90g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMjIg/MDAxNzk3MjM3OTA1NzI1.uzAdnRgf3GIlh_tZ9yd35s7KNucxn65MCTdIkn2HKuMg.95uxl__jMtwz0i8MkFY3ZnZmw3bGbBIrN57nhnT4Do4g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfNzQg/MDAxNzk3MjQxNjE3NTIw.uY6BP3eiTNJ-8k5vrnerrYobJT2f8_R-AYvPvO_5GZ4g.IE8z4nnQsOwjGPm2JwBbkKHT4MjuEXsegJU9_iRqQiAg.PNG/1neh9mrv.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fssl.pstatic.net%2Fstatic%2Fblog%2Fevent%2Freport%2F2026_my_blog_og.png%22&amp;type=ff500_300" alt="원문 이미지"></figure></section>
+    <section class="final-comment" aria-labelledby="comment-title"><p class="summary-label">AUTHOR COMMENT</p><h2 id="comment-title">한줄 코멘트</h2><p>한줄 코멘트. 구석진 자리에, 외형은 허술하지만, 한번 방문한 사람들이 슬리퍼를 끌고 다시 찾아오는, 오래된 동네 맛집 같은 블로그가 되려고 한다. 블로그는 단골손님 장사라고 생각한다.</p></section>
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224515896745" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>

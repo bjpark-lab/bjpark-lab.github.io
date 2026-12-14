@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>피클 이야기 · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 건강/의학/맛집/일상/역사등</p>
+      <h1>피클 이야기</h1>
+      <p class="date">2026.12.14 11:00</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfNTUg/MDAxNzk3MjA2MTYzMzkw.1lCV8WrXtd-AKD97_gAE-dA9ZfNbDNgeOJoA9GKYwRQg.12riXAjfr_2Na1AUuu_yHpHjjh4yAvFlbVbp4gAy-a0g.JPEG/nthvyy2p.jpg?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">2026년 6월 CNN은 미국에서 피클 맛 스낵, 음료, 치약까지 등장하는 등 피클이 &#x27;올해의 주인공&#x27;으로 떠오른 열풍을 보도했습니다. 신세대가 기존의 단맛 대신 신맛이나 매운맛 같은 강렬한 맛을 선호하게 된 것이 주요 원인으로 꼽힙니다. 원래 피클은 유럽 유대인들이 소금물에 발효시켜 즐기던 음식이었으며, 1893년 시카고 세계박람회에서 하인즈가 &#x27;피클 핀&#x27;이라는 기념품을 배포하며 미국 내 대중적인 브랜드로 자리 잡았습니다.
+
+한국에서는 피자가 대중화되던 1980년대 후반, 치즈의 느끼함을 잡아줄 존재로 피클이 피자와 함께 제공되기 시작했습니다. 이는 과거 한국 경양식집에서 단무지나 김치를 곁들였던 문화와 유사한 맥락입니다.
+
+한편, 최근 한국에서 &#x27;피클&#x27;은 미국 실리콘밸리 스타트업이 개발한 AI 비서 앱을 지칭하기도 합니다. 이 서비스는 사용자를 대신해 식당 예약, 웹사이트 검색, 상담원 연결 등을 직접 전화로 수행하는 기능을 제공합니다. 현재는 기업이 비용 절감을 위해 AI를 도입하는 것과 달리, 고객들도 AI를 이용해 고객센터와 대리 상담을 시도하면서 기업과 소비자 간의 새로운 대립 구도가 형성되고 있습니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">2026년 6월 CNN은 피클이 &#x27; 올해의 주인공(main character)&#x27; 이 됐다고 보도했다. 미국에서 피클 열풍이 불고있다는 내용이다. 그 피클 아니다. 피클 맛 감자칩,팝콘등은 기본이고 맥도날드의 피클 셰이커 감자튀김, 스무디킹의 피클 스무디, 심지어 피클맛 치약까지 나온다고 한다.</p><p class="summary-paragraph">단맛에 질린 신세대가 신맛이나 매운맛 같은 센 맛을 찾는다는게 피클 열풍의 이유로 꼽히고 있다. 피클(pickle)의 어원은 소금물을 뜻하는 네덜란드어 &#x27;페켈(pekel)&#x27;이다. 냉장고가 없던 시절 채소는 금방 상했다. 소금물에 담그면 부패를 일으키는 미생물의 번식이 억제되고, 젖산균이 채소의 당분을 젖산으로 바꿔 시큼하게 만들어 준 것이다.</p><p class="summary-paragraph">19세기 말부터 20세기 초,유럽 유대인들이 대거 뉴욕으로 이주했다. 이들에게는 가을에 오이와 양배추, 비트를 소금물에 발효시켜 겨울을 나는 풍습이 있었다. 이들이 들여온 게 &#x27; 코셔 딜 피클 &#x27;이다. 소금물에 마늘과 딜(허브)을 넣어 자연 발효시킨 오이를 말한다.</p><p class="summary-paragraph">&#x27;코셔&#x27;는 유대식 조리법이라는 뜻이다. 피클을 전국 브랜드로 만든 사람은 헨리 J. 하인즈다. 냉장실에 오뚜기 대신에 들어있는 하인즈 캐첩의 그 하인즈 맞다. 1893년 시카고 세계박람회에서 하인즈 부스는 농업관 2층 구석에 배정됐다.</p><p class="summary-paragraph">관람객이 올라오지 않을 자리였다. 하인즈는 동네 소년들을 시켜 &#x27; 부스에 오면 기념품을 공짜로 준다 &#x27;는 쪽지를 박람회장 곳곳에 뿌렸다. 기념품은 피클 모양의 작은 장식, 이른바 &#x27; 피클 핀 &#x27;이었다. 결과는 대성공이었다.</p><p class="summary-paragraph">박람회가 끝날 때까지 피클 핀 100만 개가 나갔다. 피클 핀은 지금까지 1억 개 넘게 만들어졌고, 하인즈는 지금도 요청하면 무료로 보내 준다고 한다. 한국인에게 피클은 &#x27; 피자 상자 옆 작은 통 &#x27;이다. 그런데 이 조합은 한국 밖에서는 낯설다.</p><p class="summary-paragraph">미국에서 피클은 햄버거와 샌드위치의 짝꿍이지 피자 짝꿍이 아니다. 한국에서 서양 음식 옆에 새콤한 절임을 붙이는 습관은 1960년대부터 퍼진 경양식집에서 시작되었다. 얇게 편 돈가스에 수프와 빵, 그리고 단무지나 김치가 곁들여졌다. 부산에는 부전시장의 가미에 가면 비슷한 느낌을 받을 수 있다.</p><p class="summary-paragraph">8천원을 받는 돈까스 정식도 나쁘지 않지만, 찹스테이크와 맥주를 시키면 추억의 맛을 느낄수 있다. . 직접 내려주는 핸드드립 커피도 그냥 준다. 하여튼, 한국 경양식에 피클은 없었다.</p><p class="summary-paragraph">피클이 대중화된 결정적 계기는 피자다. 1985년 서울 이태원에 피자헛 1호점이 문을 열었고, 1990년에는 도미노피자와 미스터피자가 뒤따랐다. 1980년대 한국인에게 녹은 치즈의 느끼함은 낯설었다. 김치처럼 입을 개운하게 해 줄 게 필요했는데, 서양 음식에 김치를 낸다는 것은 없어 보였다.</p><p class="summary-paragraph">치킨에 치킨 무, 짜장면에 단무지를 붙여주듯이, 한국의 피자집들은 달고 새콤한 오이 피클을 기본으로 제공하기 시작한 것이다. 요즘 한국에서 피클을 검색하면 이 피클이 아니라, 식당에 예약 전화를 대신 걸어 주고 표를 끊어 주는 AI 비서 앱이 검색된다. 만든 곳은 미국 실리콘밸리의 스타트업 피클(Pickle, Inc.)이다. 2024년 9월 미국 델라웨어에 법인을 세웠고 샌프란시스코를 근거지로 한다.</p><p class="summary-paragraph">대표 박채근(대니얼 박)은 1998년생으로, 경희대 의대를 휴학하고 창업했다. 직원은 대표를 포함해 6명이고 그중 엔지니어가 3명이다. 피클은 챗GPT보다 똑똑한 AI를 만드는게 아니라 전화,웹사이트 검색, 약속잡기등을 대신 해주는 서비스로 출시를 했다. AI에게 식당을 예약해 달라고 하면 식당을 검색해서 전화번호와 예약 방법을 알려주는 경우가 많았다.</p><p class="summary-paragraph">피클은 여기에서 한발 더 나아가서, AI가 직접 식당에 전화를 걸고, 예약 가능한 시간을 물어보고, 예약을 진행하는 것에 차별점을 뒀다. 전화뿐만 아니라 웹사이트에 접속하고, 상품을 검색하고, 주문이나 예약을 진행하는 기능도 가지고 있다. 피클을 활용하는 방법은 아래와 같이 다양하게 나오고 있다. 나도 피클을 깔고 사용하고 있다.</p><p class="summary-paragraph">매일 고정적으로 사용하는 것은 단 한가지다. 강아지와 저녁산책 하기전에 일기예보를 보는 것이다. 아직 피클로 전화예약은 시도하지 않았다. 내가 전화를 받는 입장이라면 느낌이 별로일것 같아서 그렇다.</p><p class="summary-paragraph">기회가 생기면 피클로 해보고 싶은 일이 있다. 은행에 전화를 할 일이 있었다. 상담원과 통화하면 바로 해결되는 일인데, 상담원 연결 기능을 찾을 수가 없었다. ARS로 계속 유도하는데, 혹시나 하고 ARS로 들어가도 문제가 해결되지 않았다.</p><p class="summary-paragraph">수십 분을 헤매다가 짜증이 상한가를 찍을 정도가 되어서야 간신히 상담원과 통화를 할 수 있었다. 다음에 이런 일이 생기면 피클에게 상담원 연결을 하거나, 상담원이 나에게 전화를 걸어주도록 해달라고 할 것 같다. 기업들은 비용을 줄이기 위해 AI가 고객을 상대하게 만들고 있다. 고객들도 시간을 아끼기 위해 AI가 고객센터에 전화를 걸게 하게 시작했다.</p><p class="summary-paragraph">이런 상황에 당황한 기업들은, AI의 대리 상담을 제한하며 고객이 직접 상담하도록 요구하고 있다. 기업이 고객을 상대하기 위해 AI를 쓰는 것은 되는데, 고객이 기업을 상대하기 위해 AI를 쓰는 것은 안 되는 묘한 상황이다.</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTE0/MDAxNzk3MjA2NjUzODUy.p0bxh_6WuFnf74D_dTXF-6GpV94OIfb7QoeIhOYOAZEg.YMgF83DhaNOaUlQfBUqUCV34UsBevIZuwxDCotBwkzcg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTYy/MDAxNzk3MjA2NjgyNzIx.m6sBnWH9BaubL4rvCg78YVFdykLODt5t-jFDq9QDBCEg.3fh97lX7tDAXBmM_ZyT6q0b-5fqKX52UtELp6TZeZKkg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMjM0/MDAxNzk3MjA2NzU4MTYx.UcEVLke6prjk-TyQP9KtDND7e7d1rUxi5FqwL3JZS-cg.mzawKdhizqXTw-RHldAP5eKLU_vlXlHMBFdsAQcw9gUg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMjEg/MDAxNzk3MjA2NzI0NTc2.cSSR-BC6bOufC_0Me0Jz5jgSg9uMz1VvPpFbfzxRELYg.pRijwWdhqYwz2ynfD_slO-FAWA27WdlNkShrQZvrbykg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTc3/MDAxNzk3MjA2Nzk4MDUx.OEOv0KR3aKxsJdNs0I55qVX34z8w6MbXZcVoEkcw1iYg.I6iEb1NzfN6Ouc2HBt0GIYmv0lnqOBAXYSP-JzAOHXsg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTI2/MDAxNzk3MjA2ODI4Mzk0.RdMEMCR7US7fcCvzthXXLPrpTAm4a3ti8X8pUhxfdD8g.x57StO02pmCBVx3tOGNqDdEv_pWn0MvLzW2rSbxxuYwg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTIw/MDAxNzk3MjA1Nzk0MzU4.aM-eDc2nj6J9-c2a9MvKx9M0Ks89Rk6emOpSTQbkZ7Mg.CMchtpr5pSYgTwUCs8eDFo2q5DZm8dPaFxYFLK-OaKAg.JPEG/1511552.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfNzAg/MDAxNzk3MjEyNzczMjg2.YtC7ZKmKGMUzdbQJgqVLh64Ixl_RXfWj4vm9ih5ADEcg.O39Gvobd0roqSm3b4pdEv09Jj65F12QcZXFUr0QTKI0g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTY1/MDAxNzk3MjEyODYxOTQ4.eEzvEZBAaNNkPaxaPzS_CpOzwdE1L5C7OtOj3ov9iCYg.s8vj3xbeH-OrlcxtPUxNefcl3KjYfOlACy3b5LD-lxYg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMjI3/MDAxNzk3MjEzMDE0MDQx.T9iNfrsp_MmCNm7Qxog0WF2pa8q6Oe_Ftm0y9TttTz0g.KHwwOBnqQ8rIBAN1VKK5qrLiqBpmzfSE0ZdyBoIDcy4g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMjE5/MDAxNzk3MjA2ODU5NjE3.l-3Kc9LOhZmKjo-CIeT6AcSdXCwCrBibcmuVzdSxWygg.Z5Fq1zUHhDEVxY6ciHuvcLA4XATxWtKeJSrYoCZMyPEg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMjU4/MDAxNzk3MjA2ODk4MTgx.mocKkcdtC3G6fGc58gtb6Kez6mPdBVIqyddsugC3Rrog.G814f-5lPVP_SOSxaSjivbOQF-67eq1yof-zKhBOC2Eg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMTkz/MDAxNzk3MjA0NDM1MzA1.Nx1LyeK6d5OSd_jKzob1GLuD0huMUEggOvwV0QIWfnEg.YffaqWskrzM7-HO9GFnNaGcY1kJLfU10TIfrmFJflLIg.PNG/%ED%94%BC%ED%81%B4_%ED%99%9C%EC%9A%A9_%EA%B0%80%EC%9D%B4%EB%93%9C_%EC%9D%B8%ED%8F%AC%EA%B7%B8%EB%9E%98%ED%94%BD.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfNzYg/MDAxNzk3MjA0NTQ4OTI0.waNYjXdr67I6vVXkT9iUoBKI_z6mOVSFUsEgKOmjDkIg.oHbIzXAwWbpcmN_po_5GD_8gyiRGnl9Vk1GAqQZmdt4g.JPEG/65A0AE7F-33FE-4520-A54A-0A280D7C2B64.JPG?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfMjYz/MDAxNzk3MjA0NzAzODUw.OU-PkDXPVXEUwkrG3XjUbZnRiMcpUJ-Hy2jhbxYqwg0g.5YNGMGChFIHmWdxUhMzVaI48mQZX77ctbbOurO9nqc0g.JPEG/6F60F9C8-99A0-45C7-94F3-A2EA0D6977B6.JPG?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfODQg/MDAxNzk3MjA2OTQ2MzA2.dHrgvlGcVDhp8wiAmffh9D9Y6MgfHQIaCnISlhuCCywg.tm3HpdgPxSZSrWNKXAZnPYYX-pNO-M6rPSF_i8IouRwg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTRfNjYg/MDAxNzk3MjA3MTMzMzg2.aVc8xPfH3JSMn28uC8gLjvzv9TPv7zatvcn1BcgfV74g.rw5y1kYf-fgu4KCu18clx5OMYxM-GACABjyxO_yeb6Ag.JPEG/vikl68qr.jpg?type=w800" alt="원문 이미지"></figure></section>
+    <section class="final-comment" aria-labelledby="comment-title"><p class="summary-label">AUTHOR COMMENT</p><h2 id="comment-title">한줄 코멘트</h2><p>한줄 코멘트. 아직은 &#x27;사람은 사람과 통화하고, AI는 AI끼리 통화하게 하는 정도 &#x27;가 마음이 편하다. 오랜만에 저녁에 피자나 먹을까...</p></section>
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224515194749" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
