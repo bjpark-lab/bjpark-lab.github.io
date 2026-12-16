@@ -74,9 +74,22 @@ function reader(n){
  <div class="practice"><small>HANDS-ON</small><h2>직접 해보기</h2><p>${task}</p>
  <div class="where">${n===1?'터미널 준비는 03강에서 진행합니다.':n===3?'압축을 푼 vision-ai 폴더에서 시작하세요.':n>=13&&n<=18?'Docker 실습은 13강의 초기 설정을 먼저 확인하세요.':'03강을 마친 뒤 vision-ai 폴더와 가상환경에서 실행하세요.'} ${href('code','설치 안내 ↗')}</div>
  ${block(cmd)}<p class="ex"><b>확인할 결과</b>　${expected}</p>${src(file)}</div>
+ ${n===10?trial():''}
  <div class="quiz"><small>CHECK　 /　01</small><h3>${quiz}</h3>${answers.map((v,i)=>`<button class="choice" data-right="${Number(i===right)}"><b>${'ABC'[i]}</b>${v}</button>`).join('')}<p id="answer" aria-live="polite">${state.correct.includes(n)?'지난번에 맞힌 문제입니다. 다시 풀어 보세요.':''}</p><template id="explain">${exp}</template></div>
  <details class="notes" ${state.notes[n]?'open':''}><summary>학습 메모　${state.notes[n]?'저장됨':''}</summary><textarea id="memo" maxlength="3000" aria-label="개인 학습 메모" placeholder="측정한 값과 다음에 확인할 점을 적어 보세요. 기밀 정보는 입력하지 마세요.">${esc(state.notes[n]||'')}</textarea><span>현재 브라우저에만 저장됩니다. 커리큘럼에서 내보낼 수 있습니다.</span></details>
  <div class="bottomnav">${href(n>1?'lesson/'+(n-1):'study',n>1?'← 이전':'목차','btn white')}<button class="btn" id="complete">${done(n)?'✓ 완료 해제':'학습 완료'}</button>${href(n<24?'lesson/'+(n+1):'study',n<24?'다음 →':'진도 보기','btn white')}</div></article></div>`;
+}
+function trial(){
+ return `<section class="panel trial"><small>YOLO11n　 /　합성 시험 결과</small>
+ <h2>박스는 모두 찾았는데 왜 한 건을 놓쳤을까?</h2>
+ <p>CPU에서 8에포크 학습한 뒤 검출 점수 0.50, END 이후 연속 2회로 경보 조건을 고정했습니다. 적시 경보는 500~1,250 ms 사이 첫 경보를 셉니다.</p>
+ <table><thead><tr><th>데이터</th><th>박스 검출</th><th>적시 경보</th><th>가성</th></tr></thead>
+ <tbody><tr><td>검증 A~C</td><td>78 / 78</td><td>6 / 6</td><td>3건</td></tr><tr><td>미래 A~C</td><td>73 / 73</td><td>5 / 6</td><td>3건</td></tr><tr><td>신규 D</td><td>52 / 52</td><td>4 / 4</td><td>2건</td></tr></tbody></table>
+ <p class="fine">박스 검출은 유효 프레임의 최상위 후보를 IoU 0.5로 대조한 결과입니다. 각 행의 전체 사이클은 24, 24, 16개입니다. 표는 한 번의 참조 실행 기록입니다.</p>
+ <h3>시험 사이클 C24의 촬영 기록</h3>
+ <div class="timeline">${Array.from({length:7},(_,i)=>`<div class="${i>=2?'lost':''}"><b>${i*250}</b>${i>=2?'누락':'관측'}</div>`).join('')}</div>
+ <p>단위는 ms입니다. 이송이 끝난 500 ms부터 5장을 의도적으로 누락시켰습니다. 수집된 사진만 평가하면 이 사각지대가 사라집니다. 사건 평가는 독립적으로 기록한 이상 6건을 모두 분모에 남깁니다.</p>
+ <div class="inlinks">${href('lab','두 모델의 검증 점수 비교 →','textlink')}${src('results/yolo-cpu.json')}</div></section>`
 }
 function bindReader(n){
  QA('.choice').forEach(el=>el.onclick=()=>{
@@ -124,19 +137,21 @@ const stats=list=>`<div class="stats">${list.map(([v,t])=>`<div><span>${t}</span
 function labs(p){
  let head=sub('INTERACTIVE　 /　PLAYGROUND','가상 실험실','설치 없이 값을 바꾸며 결과를 비교하세요. 브라우저에서는 합성 데이터와 계산식만 사용합니다.')+tabs(experiments,p);
  if(p==='lab')return head+
- `<div class="simgrid"><section class="panel"><small>01　 /　POLICY</small><h2>경보 조건</h2>${slider('th','검출 점수 문턱',.05,1,.8,.01)}${slider('k','연속 검출 횟수',1,4,2)}<label class="check"><input id="gate" type="checkbox" checked> END 로그가 온 뒤부터 판정</label><button class="btn white" id="reset">기본값 복원</button></section>
+ `<div class="simgrid"><section class="panel"><small>01　 /　POLICY</small><h2>경보 조건</h2>${window.YOLO_VAL?'<label class="modelpick">탐지 모델<select id="detector"><option value="base">고정 창 분류기</option><option value="yolo">YOLO11n</option></select></label>':''}${slider('th','검출 점수 문턱',.05,1,.8,.01)}${slider('k','연속 검출 횟수',1,4,2)}<label class="check"><input id="gate" type="checkbox" checked> END 로그가 온 뒤부터 판정</label><button class="btn white" id="reset">기본값 복원</button></section>
  <section class="panel"><small>02　 /　VALIDATION</small><h2>24개 사이클의 결과</h2><div id="stat" aria-live="polite"></div><div id="events" class="events"></div><div class="legend"><b>● 적시</b><b>▲ 가성</b><b>× 지연·미검</b><b>– 정상</b></div></section></div>
  <div class="panel trace"><div class="between"><div><small>03　 /　REPLAY</small><h2>사이클별 판정 근거</h2></div><select id="case" aria-label="사이클 선택">${data.map(v=>`<option value="${v[0]}">${v[0]} · ${v[1]?'실제 잔류':'정상'}${window.FRAMES[v[0]]?' · 영상':''}</option>`).join('')}</select></div>
  <div class="tracegrid"><div id="photo"></div><div><div id="scores"></div>${slider('tick','프레임 시각',0,6,4)}<p id="explanation"></p></div></div>
- <p class="fine">Python CPU 탐지기의 검증 점수를 재생합니다. 500 ms 전 경보는 가성으로 집계하며, 실제 이상이라면 적시 검출에도 실패합니다. 영상은 A16, A17, A23, B16, B20에 포함됩니다. 박스는 현재 점수 조건을 통과한 후보입니다.</p></div>
- <div class="footerline"><div><h3>가성 3건을 유지하면서 6건을 모두 잡을 수 있을까요?</h3><p>0.80과 0.40에서 B16과 B20의 최초 경보 시각을 비교하세요.</p></div>${bridge(12)}</div>`;
+ <p class="fine">같은 합성 검증 영상에서 미리 구한 점수와 박스를 재생합니다. 모델마다 점수 분포가 다르므로 같은 문턱에서 출발한 뒤 각자 조정해 보세요. 500 ms 전 경보는 가성으로 집계하며, 실제 이상이라면 적시 검출에도 실패합니다. 영상은 A16, A17, A23, B16, B20에 포함됩니다. 박스는 현재 점수 조건을 통과한 후보입니다.</p></div>
+ <div class="footerline"><div><h3>같은 영상에서 경보가 어떻게 달라질까요?</h3><p>연속 2회, 점수 0.80에서 두 모델을 비교하세요. 이후 0.50으로 낮추면 가성과 적시 경보가 어떻게 달라지나요?</p></div>${bridge(12)}</div>`;
  if(p==='iou')return head+`<section class="simgrid"><div class="panel"><small>BOX GEOMETRY</small><h2>예측 박스 이동</h2>${slider('dx','가로 이동',-90,90,40)}${slider('dy','세로 이동',-60,60,0)}${slider('side','예측 박스 한 변',40,160,120)}<button class="btn white" id="same">두 박스 일치시키기</button></div><div class="panel" id="ioView"></div></section><div class="footerline"><p>민트색은 정답, 주황색은 예측입니다. 교집합을 합집합으로 나눈 값이 IoU입니다.</p>${bridge(11)}</div>`;
  return head+`<div class="simgrid"><section class="panel"><small>BURST TEST</small><h2>피크 시간대 부하</h2>${slider('rate','초당 도착 클립',1,60,18)}${slider('fps','클립당 추론 수',1,30,8)}${slider('cap','장치당 처리량',10,400,100,10)}${slider('gpu','추론 장치 수',1,10,1)}${slider('seconds','피크 지속 시간',5,120,30,5)}</section><div class="panel"><small>QUEUE</small><h2>대기 작업 추정</h2><div id="queue"></div></div></div><div class="footerline"><p>시작 시 빈 큐, 균일한 입력, 선형 확장, 무손실을 가정합니다. 실제 지연은 재생 부하 시험으로 확인하세요.</p>${bridge(19)}</div>`;
 }
 function paintReplay(){
  const th=get('th'),k=get('k'),gate=Q('#gate').checked,tick=get('tick');
  indicate('th',th.toFixed(2));indicate('k',k+'회');indicate('tick',tick*250+' ms');
+ const yolo=Q('#detector')?.value==='yolo'?window.YOLO_VAL:null;
  let events=data.map(([id,stuck,scores,known])=>{
+ if(yolo)scores=yolo[id].map(pair=>pair[0]);
  let t=null,run=0;
  scores.forEach((v,i)=>{run=v!=null&&v>=th&&(!gate||known[i])?run+1:0;if(run>=k&&t===null)t=i*250});
  const hit=!!stuck&&t!==null&&t>=500&&t<=1250,fp=t!==null&&(!stuck||t<500);
@@ -149,8 +164,9 @@ function paintReplay(){
  let e=events.find(x=>x.id===selected);
  Q('#scores').innerHTML=`<div class="bars">${e.scores.map((v,i)=>`<button class="bar ${tick===i?'pick':''}" data-tick="${i}" aria-label="${i*250} ms 점수 ${v.toFixed(2)}"><span>${v.toFixed(2)}</span><i style="height:${100*v}%;background:${v>=th&&(!gate||e.known[i])?'#68d5ae':'#59736f'}"></i><em>${e.known[i]?'END':'MOVE'}</em></button>`).join('')}<div class="cut" style="bottom:${100*th}%"></div></div>`;
  let f=window.FRAMES[e.id]?.[tick];
- if(f){const [jpg,[x,y,x2,y2]]=f;
- Q('#photo').innerHTML=`<div class="frame"><img alt="합성 이송 영상 ${e.id}, ${tick*250} ms" src="data:image/jpeg;base64,${jpg}">${e.scores[tick]>=th?`<i style="left:${x/1.6}%;top:${y/.96}%;width:${(x2-x)/1.6}%;height:${(y2-y)/.96}%"></i>`:''}</div>`}
+ if(f){const [jpg,baseBox]=f,box=yolo?yolo[e.id][tick][1]:baseBox;
+ const [x,y,x2,y2]=box||[];
+ Q('#photo').innerHTML=`<div class="frame"><img alt="합성 이송 영상 ${e.id}, ${tick*250} ms" src="data:image/jpeg;base64,${jpg}">${box&&e.scores[tick]>=th?`<i style="left:${x/1.6}%;top:${y/.96}%;width:${(x2-x)/1.6}%;height:${(y2-y)/.96}%"></i>`:''}</div>`}
  else Q('#photo').innerHTML=`<div class="nopreview">${e.id}　/　점수 기록<br>프레임은 <button data-case="A16">A16</button> 등에서 확인하세요.</div>`;
  Q('#photo').innerHTML+=`<div class="caption">${e.id}　 /　 ${e.known[tick]?'END':'MOVE'}　 /　 점수 ${e.scores[tick].toFixed(3)}</div>`;
  Q('#explanation').innerHTML=`<b>${e.t===null?'경보 없음':'첫 경보 '+e.t+' ms'}</b>　${e.hit?'기한 안에 잔류를 잡았습니다.':e.fp?'잔류가 없거나 이송이 끝나기 전 경보입니다.':e.miss?'1,250 ms까지 이상을 잡지 못했습니다.':'정상 사이클에 경보가 없습니다.'}`;
@@ -169,7 +185,7 @@ function drawLab(p){
 const files=[['기본 실습','lab/scene.py','lab/media.py','lab/storage.py','lab/audit.py'],['모델 개발','lab/detector.py','lab/run.py','lab/yolo_lab.py','lab/anomaly.py','lab/compare.py','lab/test_lab.py'],['이벤트와 저장소','compose.yml','ops/replay.py','ops/init.sql','ops/search.json','ops/analytics.sql'],['서비스 운영','lab/api.py','Dockerfile','ops/k8s.yaml','ops/dags/vision_audit.py','ops/boards/inspection.json','capstone.md']];
 function codepage(){
  return sub('QUICK START　 /　WSL · LINUX','실습 코드','브라우저 수업과 같은 합성 데이터를 사용합니다. 전체 자료를 받아 압축을 풀거나 Git으로 이 폴더만 가져오세요.')+
- `<div class="buttons">${zip}${ext(base+'README.md','전체 실행 안내','btn white')}</div>
+ `<div class="buttons">${zip}${ext(base+'README.md','전체 실행 안내','btn white')}${ext('https://github.com/bjpark-lab/bjpark-lab.github.io/actions/workflows/vision-lab-check.yml','통합 테스트 기록','btn white')}</div>
  <section class="panel code"><h2>01　작업 폴더 준비</h2><p>ZIP을 받았다면 압축을 푼 vision-ai 폴더에서 02로 넘어갑니다. Git으로 받으려면 새 작업 폴더에서 아래를 실행하세요.</p>
  ${block('git clone --depth 1 --filter=blob:none --sparse https://github.com/bjpark-lab/bjpark-lab.github.io.git vision-study\ncd vision-study\ngit sparse-checkout set vision-ai\ncd vision-ai')}
  <h2>02　CPU로 기준선 실행</h2><p>Python 3.11~3.12 권장. 기본 실행은 NumPy와 Pillow를 사용합니다. GPU, Docker, 외부 가중치가 필요하지 않습니다.</p>
@@ -189,7 +205,7 @@ function render(){
  if(p==='flow')showStage(step);
  if(experiments.some(v=>v[0]===p)){
  QA('main input,main select').forEach(el=>el.oninput=()=>drawLab(p));
- if(p==='lab')Q('#reset').onclick=()=>{Q('#th').value=.8;Q('#k').value=2;Q('#gate').checked=true;drawLab(p)};
+ if(p==='lab')Q('#reset').onclick=()=>{if(Q('#detector'))Q('#detector').value='base';Q('#th').value=.8;Q('#k').value=2;Q('#gate').checked=true;drawLab(p)};
  if(p==='iou')Q('#same').onclick=()=>{Q('#dx').value=0;Q('#dy').value=0;Q('#side').value=120;drawLab(p)};
  drawLab(p)
  }

@@ -53,7 +53,7 @@ venv가 없다면 Ubuntu에서 `sudo apt install python3-venv`로 추가한다. 
 | 검증 | `python lab/run.py eval --split val` | work/predictions-val-report.json과 사이클별 JSONL |
 | 정책 비교 | `python lab/compare.py` | work/comparison.json |
 
-기준선은 5개 후보 창의 RGB 패치를 학습하는 로지스틱 회귀다. 모델의 입력은 픽셀만 사용한다. ground truth는 합성 장면 생성기가 별도로 남긴다. 웹 실험은 이 모델의 **저장된 검증 점수**를 읽고 브라우저에서 사건 조건을 바꾼다. 모델을 다시 학습한 뒤 페이지용 데이터를 갱신하려면 `python lab/export_demo.py`를 실행한다. 이 스크립트는 공개용 replay.js와 frames.js를 덮어쓰므로 합성 예제에만 사용한다.
+기준선은 5개 후보 창의 RGB 패치를 학습하는 로지스틱 회귀다. 모델의 입력은 픽셀만 사용한다. ground truth는 합성 장면 생성기가 별도로 남긴다. 웹 실험은 이 모델과 YOLO11n의 **저장된 검증 점수**를 읽고 브라우저에서 사건 조건을 바꾼다. 두 모델을 다시 학습한 뒤 페이지용 데이터를 갱신하려면 `python lab/export_demo.py --yolo`를 실행한다. 인자를 빼고 실행하면 고정 창 분류기만 들어간다. 이 스크립트는 공개용 replay.js와 frames.js를 덮어쓰므로 합성 예제에만 사용한다.
 
 ### 참조 실행
 
@@ -101,8 +101,8 @@ FFmpeg로 A16의 합성 MP4를 만들고 ffprobe에서 표시 시각을 읽는�
 
 ```bash
 python -m pip install 'ultralytics>=8.3,<9'
-python lab/yolo_lab.py --device cpu --epochs 1
-# 데이터와 출력이 정상이라면 학습량을 늘린다. CUDA 장치는 --device 0
+# 1에포크만 실행하면 경로를 점검할 수 있지만 검출이 전혀 없을 수 있다.
+# CUDA 장치는 --device 0
 python lab/yolo_lab.py --device cpu --epochs 8
 python lab/run.py sweep --source yolo
 ```
@@ -111,10 +111,29 @@ YOLO11n YAML로 새로 학습한다. 승인된 사전학습 파일은 `--init /p
 
 ```bash
 # 아래 경로는 예시다. 마지막 학습 출력의 weights 경로로 바꾼다.
-python lab/yolo_lab.py --weights work/runs/carrier/weights/best.pt --split test --device cpu
+WEIGHTS=work/runs/carrier/weights/best.pt
+python lab/yolo_lab.py --weights "$WEIGHTS" --split test --threshold 0.5 --k 2 --device cpu
+python lab/yolo_lab.py --weights "$WEIGHTS" --split unseen --threshold 0.5 --k 2 --device cpu
+python lab/run.py sweep --source yolo
 ```
 
-공식 검증 명령은 모든 박스를 평가한다. 공통 사건 평가는 실습 가정에 맞춰 한 프레임당 가장 높은 후보를 사용한다. work/yolo.jsonl은 마지막에 추론한 한 분할만 담는다. sweep은 val 추론 직후 실행한다.
+반복 실행 시 carrier 뒤에 번호가 붙을 수 있다. 반드시 선택한 실행의 best.pt를 쓴다. 예측값은 `work/yolo-val.jsonl`, `work/yolo-test.jsonl`, `work/yolo-unseen.jsonl`에 각각 저장한다. sweep은 검증 분할만 읽는다. 모델을 변경하면 세 분할을 모두 다시 추론하고 각 `work/yolo-분할-model.json`의 weights_sha256을 대조한다.
+
+### CPU에서 실행한 YOLO11n 결과
+
+[실험 기록](results/yolo-cpu.json)에 패키지 버전과 가중치 해시, 가성 사건 ID, C24의 관측 기록을 담았다. 합성 학습 프레임 336장, 8에포크, 입력 160, 배치 8, seed 73을 사용했다. 검증 후 점수 0.50 이상, END 수신 뒤 2회 연속, 1,250 ms 이내로 경보 조건을 고정했다.
+
+| 분할 | 유효 프레임 | mAP50 | mAP50–95 | 적시 경보 / 실제 이상 | 가성 / 전체 사이클 |
+|---|---:|---:|---:|---:|---:|
+| 검증 A~C | 168 / 168 | 0.983 | 0.757 | 6 / 6 | 3 / 24 |
+| 미래 시험 A~C | 163 / 168 | 0.973 | 0.772 | 5 / 6 | 3 / 24 |
+| 신규 카메라 D | 112 / 112 | 미산출 | 미산출 | 4 / 4 | 2 / 16 |
+
+Ultralytics의 mAP는 검증·미래 시험의 전체 박스에 대해 계산했다. 별도 보고서인 `work/yolo-분할-report.json`은 한 프레임의 상위 후보 한 개만 사용한다. AP50_all_points는 이 단순화된 평가기의 지표다.
+
+**왜 73개 객체를 모두 찾고도 사건을 놓쳤을까?** 미래 시험에서 관측된 정답 박스 73개는 모두 IoU 0.5 기준으로 검출됐다. 별도로 잘못 잡은 박스가 11개 있었다. C24는 500 ms 이후 5장 모두 관측할 수 없어 잔류를 경보할 기회가 없었다. 독립적인 사건 목록에 이 사이클을 남겨 두면 수집 누락이 최종 성능에 반영된다. 이 예제의 표본 수와 합성 조건에서 얻은 수치로 현장 성능을 추정할 수 없다.
+
+[경보 실험](https://bjpark-lab.github.io/vision-ai/#lab)에서 두 모델을 바꿔 본다. 같은 0.80, 연속 2회에서 적시 경보는 둘 다 4/6이다. 가성은 고정 창 3건, YOLO11n 1건이다. 점수를 0.50으로 내려 두 모델의 점수 분포와 경보 조건의 관계를 확인한다.
 
 ## 4. 이벤트 전달과 저장
 
@@ -152,10 +171,12 @@ python ops/setup.py
 docker compose --profile batch up -d airflow
 docker compose logs --tail 40 airflow
 docker compose exec airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated
+docker compose exec airflow airflow dags unpause vision_audit
 docker compose exec airflow airflow dags trigger vision_audit
+docker compose exec airflow airflow dags list-runs vision_audit
 ```
 
-초기화와 DAG 검색이 완료된 뒤 실행한다. <http://localhost:8088>에서 learner 계정으로 접속해 locate, count, audit의 실행 로그를 확인한다. 실제 발송과 재학습이 없는 읽기 전용 수동 실행 DAG다. 5개 누락은 생성된 테스트 조건으로, 다른 수집물에 이 값을 적용하지 않는다.
+초기화와 DAG 검색이 완료된 뒤 일시 중지를 해제하고 실행한다. 대기 상태가 지속되면 DAG가 활성화됐는지 확인한다. <http://localhost:8088>에서 learner 계정으로 접속해 locate, count, audit의 실행 로그를 확인한다. 실제 발송과 재학습이 없는 읽기 전용 수동 실행 DAG다. 5개 누락은 생성된 테스트 조건으로, 다른 수집물에 이 값을 적용하지 않는다.
 
 ## 6. API와 Kubernetes
 
@@ -190,6 +211,27 @@ docker compose --profile batch down
 kind delete cluster --name vision-study
 ```
 
-## 7. 최종 과제
+## 7. 통합 검증 기록
 
-[보고서 양식](capstone.md)을 채운다. 학습·추론의 재현 결과, 설치가 필요한 확장 과정의 실행 여부와 실제 측정하지 않은 항목을 구분한다. CPU 실습 이외의 서비스나 GPU 성능은 실습 환경에서 검증한다. 저장소에 개인 영상이나 현장 데이터, 인증 정보를 올리지 않는다.
+[Vision Lab integration](https://github.com/bjpark-lab/bjpark-lab.github.io/actions/workflows/vision-lab-check.yml)에서 각 실행의 로그를 확인할 수 있다. Docker Compose와 kind는 GitHub가 제공하는 별도 Ubuntu 실행기에서 로컬 자원만 사용한다. 실제 서비스에 배포하지 않는다.
+
+| 구간 | 확인 항목 |
+|---|---|
+| Kafka, PostgreSQL, MongoDB, Redis | 24건과 중복 1건 발행 → SQL 커밋 직후 중단 → 재시작 → 같은 25건 재발행. 최종 DB별 24건과 최초 재개 직후 캐시 키 24개 확인 |
+| Grafana | 대시보드에서 두 패널의 쿼리를 읽고 실제 PostgreSQL 데이터 소스로 질의. 카메라별 3행, 실행별 1행, 각 24사이클 확인 |
+| Airflow | vision_audit 실행 후 success 확인. DAG 내부에서 784개 중 779개 유효, 중복 0건 확인 |
+| Kubernetes | 고정 창 분류기 이미지를 빌드하고 kind에 적재. 두 개의 준비된 Pod와 Service 포트 전달, 상태 확인 API, A16 이미지 추론과 잘못된 입력의 422 응답 확인 |
+
+YOLO는 별도의 CPU 학습 실습이다. Kubernetes에서 제공하는 모델은 고정 창 분류기다. 실습용 단일 브로커와 단일 노드의 시험 범위에 상용 인프라의 부하, 고가용성, GPU 추론은 포함되지 않는다.
+
+공개 과정 검사는 배포한 ZIP의 SHA-256을 저장소와 대조한다. Chromium의 1,380, 390, 320 px 화면에서 24개 수업과 개인 메모, 진도 저장, 퀴즈, 경보 정책, IoU, 처리 용량, 전체 흐름을 확인한다. 로컬에서 같은 화면을 검사하려면 Playwright를 설치하고 아래 명령을 실행한다.
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium --only-shell
+python tests/browser_check.py
+```
+
+## 8. 최종 과제
+
+[보고서 양식](capstone.md)을 채운다. 학습·추론의 재현 결과, 설치가 필요한 확장 과정의 실행 여부와 실제 측정하지 않은 항목을 구분한다. 서비스 지연과 GPU 성능은 사용할 환경에서 별도로 측정한다. 저장소에 개인 영상이나 현장 데이터, 인증 정보를 올리지 않는다.

@@ -2,7 +2,7 @@
 import argparse, json
 from pathlib import Path
 from ultralytics import YOLO
-from scene import WORK, read, save
+from scene import WORK, read, save, sha
 from run import evaluate
 
 def main(a):
@@ -25,9 +25,11 @@ def main(a):
         ckpt=Path(model.trainer.best)
     model=YOLO(str(ckpt))
     split=a.split
+    evaluation={"weights_sha256":sha(ckpt),"split":split,"all_boxes":None}
     if split in ["val","test"]:
         m=model.val(data=str(cfg),split=split,imgsz=160,device=a.device,workers=0,
                     project=str(WORK/"runs"),name="metrics")
+        evaluation["all_boxes"]={"mAP50":float(m.box.map50),"mAP50_95":float(m.box.map)}
         print("all-box mAP50, mAP50-95",float(m.box.map50),float(m.box.map))
     # 1개 이송체 시나리오의 사건 평가는 프레임당 상위 후보 하나만 쓴다.
     subset=[r for r in rows if r["split"]==split]
@@ -40,8 +42,9 @@ def main(a):
         if len(b):
             i=int(b.conf.argmax().item())
             r.update(score=float(b.conf[i].item()),pred_box=b.xyxy[i].cpu().tolist())
-    # 각 실행은 선택한 분할만 덮어쓴다. 가중치를 바꿀 때는 모든 분할을 다시 추론한다.
-    save(WORK/"yolo.jsonl",subset)
+    # 시험 추론 후에도 검증 점수를 보존한다. 가중치를 바꾸면 각 분할을 다시 추론한다.
+    save(WORK/f"yolo-{split}.jsonl",subset)
+    (WORK/f"yolo-{split}-model.json").write_text(json.dumps(evaluation,indent=2),encoding="utf-8")
     evaluate(split,a.threshold,a.k,"yolo")
     print("weights",ckpt)
 

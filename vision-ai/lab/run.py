@@ -103,7 +103,8 @@ def box_metrics(rows,threshold):
                 AP50_all_points=round(float(np.dot(hits,envelope))/n_gt,4) if n_gt else None)
 
 def evaluate(split,threshold,k,source="predictions",sweep=False):
-    rows=[r for r in read(WORK/(source+".jsonl")) if r["split"]==split]
+    path=WORK/(f"yolo-{split}.jsonl" if source=="yolo" else "predictions.jsonl")
+    rows=[r for r in read(path) if r["split"]==split]
     truth=[r for r in read(WORK/"truth.jsonl") if r["split"]==split]
     if not rows or len(rows)!=sum(1 for r in read(WORK/"manifest.jsonl") if r["split"]==split):
         raise ValueError("incomplete prediction split. Run the matching inference first.")
