@@ -1,10 +1,10 @@
 # Vision Lab
 
-[학습 홈](https://bjpark-lab.github.io/vision-ai/) · [전체 흐름](https://bjpark-lab.github.io/vision-ai/#flow) · [검출 점수 재생](https://bjpark-lab.github.io/vision-ai/#lab) · [실습 자료 ZIP](https://bjpark-lab.github.io/vision-ai/vision-ai-lab.zip)
+[학습 홈](https://bjpark-lab.github.io/vision-ai/) · [심화 목차](https://bjpark-lab.github.io/vision-ai/#advanced) · [전체 흐름](https://bjpark-lab.github.io/vision-ai/#flow) · [검출 점수 재생](https://bjpark-lab.github.io/vision-ai/#lab) · [실습 자료 ZIP](https://bjpark-lab.github.io/vision-ai/vision-ai-lab.zip)
 
-합성 이송 장치에서 **동작이 끝났는데도 부품이 남아 있는지** 판단하는 한국어 실습 과정. 24강, 약 13시간 분량이다. 수업마다 개념, 실행 명령, 결과 읽기, 확인 문제와 개인 메모가 있다. 진도와 메모는 브라우저에 보관한다. 다른 기기에서는 커리큘럼 화면에서 진도 JSON을 내보내고 가져온다.
+합성 이송 장치에서 **동작이 끝났는데도 부품이 남아 있는지** 판단하는 한국어 실습 과정. 전체 48강이다. 기본 24강은 약 13시간, 심화 24강은 약 18시간이다. 수업마다 개념, 실행 명령, 결과 읽기, 확인 문제와 개인 메모가 있다. 진도와 메모는 브라우저에 보관한다. 다른 기기에서는 커리큘럼 화면에서 진도 JSON을 내보내고 가져온다.
 
-실습의 모든 영상, 로그, 카메라와 사건은 합성이다. 어떠한 실제 설비 제어나 메신저 발송도 수행하지 않는다.
+기본 과정은 합성 영상과 로그를 쓴다. 심화 과정에서는 개인 학습용 공개 산업 사진도 사용한다. [실습 설치와 데이터 이용 조건](advanced/README.md)을 먼저 확인한다. 어떠한 실제 설비 제어나 메신저 발송도 수행하지 않는다.
 
 | 과정 | 내용 | 준비물 |
 |---|---|---|
@@ -14,6 +14,14 @@
 | [13~16](https://bjpark-lab.github.io/vision-ai/#lesson/13) | Kafka, PostgreSQL, MongoDB, Redis | Docker Compose v2 |
 | [17~20](https://bjpark-lab.github.io/vision-ai/#lesson/17) | Airflow, Grafana, FastAPI, Kubernetes | Docker, kind, kubectl |
 | [21~24](https://bjpark-lab.github.io/vision-ai/#lesson/21) | 검색과 집계, 정상 기반 비교, 드리프트, 종합 실험 | Python, 선택 분석 도구 |
+| [25~28](https://bjpark-lab.github.io/vision-ai/#lesson/25) | 색상, 미세 결함과 필터, 형태학, 좌표 복원 | OpenCV |
+| [29~32](https://bjpark-lab.github.io/vision-ai/#lesson/29) | CNN, 특징 피라미드, 박스 손실, NMS | PyTorch와 YOLO11n |
+| [33~36](https://bjpark-lab.github.io/vision-ai/#lesson/33) | 산업 사진 그룹 분리, 전이학습, 가성 조사 | KSDD와 ResNet18 |
+| [37~40](https://bjpark-lab.github.io/vision-ai/#lesson/37) | 주석 검수, 중복 격리, 어려운 정상 학습, 병목 | COCO, 선택 CVAT, Profiler |
+| [41~44](https://bjpark-lab.github.io/vision-ai/#lesson/41) | 배치 지연, 출력 비교, 의미·인스턴스 분할 | ONNX Runtime, U-Net, YOLO Seg |
+| [45~48](https://bjpark-lab.github.io/vision-ai/#lesson/45) | 정상 특징, 카메라 이동, 칼만 필터, 지연 신호 | PatchCore·PaDiM 원리와 센서 결합 |
+
+[심화 실행 순서](advanced/README.md) · [실제 실행 수치](results/advanced.json) · [48강 최종 검토서](advanced/decision.md)
 
 ## 1. 준비
 
@@ -224,7 +232,7 @@ kind delete cluster --name vision-study
 
 YOLO는 별도의 CPU 학습 실습이다. Kubernetes에서 제공하는 모델은 고정 창 분류기다. 실습용 단일 브로커와 단일 노드의 시험 범위에 상용 인프라의 부하, 고가용성, GPU 추론은 포함되지 않는다.
 
-공개 과정 검사는 배포한 ZIP의 SHA-256을 저장소와 대조한다. Chromium의 1,380, 390, 320 px 화면에서 24개 수업과 개인 메모, 진도 저장, 퀴즈, 경보 정책, IoU, 처리 용량, 전체 흐름을 확인한다. 로컬에서 같은 화면을 검사하려면 Playwright를 설치하고 아래 명령을 실행한다.
+공개 과정 검사는 배포한 ZIP의 SHA-256을 저장소와 대조한다. Chromium의 1,380, 390, 320 px 화면에서 48개 수업과 기존 24강 기록 유지, 심화 실험, 개인 메모, 진도 저장, 퀴즈, 경보 정책, IoU, 처리 용량, 전체 흐름을 확인한다. 로컬에서 같은 화면을 검사하려면 Playwright를 설치하고 아래 명령을 실행한다.
 
 ```bash
 python -m pip install playwright
@@ -232,6 +240,6 @@ python -m playwright install chromium --only-shell
 python tests/browser_check.py
 ```
 
-## 8. 최종 과제
+## 8. 기본 과정 최종 과제
 
 [보고서 양식](capstone.md)을 채운다. 학습·추론의 재현 결과, 설치가 필요한 확장 과정의 실행 여부와 실제 측정하지 않은 항목을 구분한다. 서비스 지연과 GPU 성능은 사용할 환경에서 별도로 측정한다. 저장소에 개인 영상이나 현장 데이터, 인증 정보를 올리지 않는다.

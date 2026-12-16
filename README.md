@@ -14,9 +14,10 @@ Personal AI engineering knowledge base built with the Chirpy Jekyll theme and Gi
 
 ### Vision Lab
 
-A Korean 24-lesson course on equipment anomaly detection, from synthetic video and causal log alignment through detector training, event evaluation, streaming and deployment.
+A 48-lesson course in Korean on equipment anomaly detection. The advanced labs cover industrial surface images, label audits, segmentation, tracking and delayed sensor events.
 
 - [Interactive course](https://bjpark-lab.github.io/vision-ai/)
+- [Advanced lessons 25–48](https://bjpark-lab.github.io/vision-ai/#advanced)
 - [Local labs and setup](vision-ai/README.md)
 
 ### Stanford AI 30-Day Study

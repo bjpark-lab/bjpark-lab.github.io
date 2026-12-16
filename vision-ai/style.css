@@ -230,3 +230,69 @@ pre{font-size:13px;padding:40px 12px 15px}
 .timeline div{padding:9px 0;border-radius:6px;background:#d4f6e6;color:#086846;text-align:center;font-size:14px}
 .timeline b{display:block;font:600 14px/1.7 var(--mono)}.timeline .lost{background:#ffe3db;color:#843825}
 @media(max-width:500px){.trial th,.trial td{font-size:12px;padding:8px 1px}.timeline{gap:2px}.timeline div,.timeline b{font-size:11px}}
+/* Lessons 25–48 */
+.deep-entry,.paths a,.deep-panel{border-radius:var(--radius);border:1px solid var(--light);background:white}
+.deep-entry{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e4f3e9;border-color:#cae5d6;padding:24px 30px;margin-top:20px}
+.deep-entry h2{font-size:23px;margin:4px 0}
+.deep-entry p,.paths span{color:#405e55;font-size:15px}
+.deep-entry .btn{flex-shrink:0}
+.deep-jump{margin-top:20px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.paths a{display:grid;gap:4px;padding:22px}
+.paths a:hover{border-color:var(--green)}
+.paths b{font-size:20px}
+.code.advanced-code h2{margin-top:7px}
+.deep-figure,.deep-panel{margin:26px 0 18px}
+.deep-figure{padding:20px;border-radius:var(--radius);background:#132826;color:#f3f9fa}
+.deep-figure img{max-width:100%;max-height:290px;display:block;margin:auto}
+.deep-figure figcaption{font-size:14px;line-height:1.65;text-align:center;padding-top:12px;color:#d1e4df}
+.deep-panel{padding:clamp(15px,3vw,28px);font-variant-numeric:tabular-nums;min-width:0}
+.deep-panel h3{font-size:21px;margin:6px 0 16px}
+.deep-panel .fine{margin:12px 0 0}
+.deep-panel table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+.deep-panel th,.deep-panel td{border-bottom:1px solid #e2e9e6;text-align:right;padding:10px 3px}
+.deep-panel th:first-child{text-align:left}
+.deep-panel thead{color:var(--green)}
+.deep-tools{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin:18px 0}
+.deep-tools label{min-width:0;flex:1 1 120px;color:var(--gray);font-size:14px;font-weight:650}
+.deep-tools label.drag{flex-basis:100%}
+.deep-tools output{float:right;color:var(--green);font-family:var(--mono)}
+.deep-tools select{display:block;margin-top:6px;width:100%;padding:9px 10px}
+#deep-out svg{width:100%;max-height:340px;display:block;margin:10px auto}
+.d-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.d-numbers>div{display:flex;flex-direction:column;background:#f1f6f3;padding:12px;border-radius:11px;text-align:center}
+.d-numbers b{font:700 25px/1.4 var(--mono);color:var(--green)}
+.d-numbers span{font-size:13px;color:var(--gray)}
+.scoreboard{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.scoreboard span,.deep-panel td span{font-weight:700;text-align:center;font-size:13px;border-radius:4px;line-height:2}
+.deep-panel td span{padding:3px 6px}
+.flag-TN{color:#556661;background:#ebefed}
+.flag-FP{color:#962b19;background:#ffe5df}
+.flag-FN{color:#814c10;background:#ffe7be}
+.flag-TP{color:#00583d;background:#c8efdd}
+.d-bar{display:flex;gap:12px;font-size:14px;align-items:center;margin:9px 0}
+.d-bar b{text-align:right;min-width:57px}
+.d-bar>div{flex:1;height:9px;border-radius:8px;background:#edf1ee;overflow:hidden}
+.d-bar i{display:block;height:100%;background:#047657}
+.d-bar:last-child i{background:#bc571f}
+.hint p{margin-top:5px}
+@media(max-width:820px){
+ .paths{grid-template-columns:1fr;gap:8px}
+ .paths a{padding:14px 18px}
+ .paths b{font-size:18px}
+ .deep-entry{align-items:start;flex-direction:column;padding:20px}
+}
+@media(max-width:620px){
+ .scoreboard{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .deep-panel h3{font-size:18px}
+ .deep-panel table,.deep-panel td span,.scoreboard span{font-size:12px}
+ .deep-panel td span{padding:3px}
+ .d-numbers>div{padding:8px 0}
+ .d-numbers span{font-size:12px}
+ .d-numbers b{font-size:21px}
+ .deep-panel .fine,.deep-figure figcaption{font-size:13px}
+ .deep-tools .btn{min-height:42px;font-size:14px;padding:10px 14px}
+ .deep-figure{padding:12px}
+ .deep-panel,.deep-figure{margin-left:-8px;margin-right:-8px}
+ .heading{flex-wrap:wrap;gap:6px}
+}

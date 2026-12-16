@@ -41,7 +41,7 @@ with sync_playwright() as pw:
             diff=pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
             assert diff<=1,("overflow",w,page,diff)
         fit('home')
-        assert pg.locator('.module a.row').count()==24
+        assert pg.locator('.module a.row').count()==48
         pg.locator('a[href="#lab"]').last.click()
         pg.locator('#detector').wait_for()
         def check(t,f):
@@ -85,10 +85,65 @@ with sync_playwright() as pw:
         pg.reload()
         assert pg.locator('#memo').input_value()=='확인'
         assert '해제' in pg.locator('#complete').inner_text()
-        for i in range(1,25):
+        # Preserve a completed course and its notes when more lessons appear.
+        pg.evaluate("""()=>localStorage.setItem('vision-lab.learn.1',JSON.stringify({
+          done:Array.from({length:24},(_,i)=>i+1),last:24,notes:{10:'확인'},correct:[10]
+        }))""")
+        pg.goto(URL+'#home')
+        pg.reload()
+        pg.locator('.resume').wait_for()
+        assert '25' in pg.locator('.resumebody').inner_text()
+        pg.locator('a[href="#advanced"]').first.click()
+        pg.locator('#filter').wait_for()
+        assert pg.locator('#catalog .row').count()==24
+        fit('advanced')
+        pg.locator('#filter').fill('칼만')
+        pg.locator('#catalog a[href="#lesson/47"]').click()
+        pg.locator('#dTime').wait_for()
+        assert '거절' in pg.locator('#deep-out').inner_text()
+        pg.goto(URL+'#lesson/24')
+        pg.locator('.bottomnav a[href="#lesson/25"]').click()
+        pg.locator('.deep-figure img').wait_for()
+        pg.locator('#complete').click()
+        assert pg.evaluate("""()=>{const s=JSON.parse(localStorage.getItem('vision-lab.learn.1'));
+          return s.done.length===25&&s.notes['10']==='확인'&&s.correct[0]===10}""")
+        def change(selector,value):
+            pg.locator(selector).evaluate("(v,a)=>{v.value=a;v.dispatchEvent(new Event('input'))}",value)
+        def numbers():
+            return pg.locator('.d-numbers b').all_inner_texts()
+        for i in range(1,49):
             pg.goto(URL+'#lesson/'+str(i))
             pg.wait_for_function("n=>document.querySelector('article small')?.textContent.includes('LESSON　'+n)",arg=str(i).zfill(2))
             assert pg.locator('.choice').count()==3
+            if i >= 25:
+                assert pg.locator('.article .hint').count()==1
+                assert pg.locator('.article a.file').first.get_attribute('href').split('/')[-1].endswith('.py')
+            if i in [25,26,27,28,29,30,44]:
+                pg.wait_for_function("document.querySelector('.deep-figure img')?.naturalWidth>0")
+            if i==32:
+                assert 'NMS 제거' in pg.locator('#deep-out').inner_text()
+                change('#dIou',.70)
+                assert 'NMS 제거' not in pg.locator('#deep-out').inner_text()
+            if i==36:
+                assert numbers()==['9','1','0']
+                change('#dCut',.93)
+                assert numbers()==['8','1','1']
+                pg.locator('#dReset').click()
+                assert numbers()==['9','1','0']
+            if i==43:
+                assert numbers()==['9','46','0']
+                pg.select_option('#dSize','128')
+                assert numbers()==['7','1','2']
+            if i==47:
+                change('#dTime',1600)
+                assert '114.50' in pg.locator('#deep-out').inner_text()
+                assert '74.62' in pg.locator('#deep-out').inner_text()
+            if i==48:
+                assert '미검' in pg.locator('#deep-out').inner_text()
+                change('#dDelay',300)
+                assert '1300' in pg.locator('#deep-out').inner_text()
+                pg.select_option('#dK','4')
+                assert '1500' in pg.locator('#deep-out').inner_text()
             fit(i)
         pg.goto(URL+'#code')
         pg.locator('.files').wait_for()
@@ -98,7 +153,7 @@ with sync_playwright() as pw:
                 pg.locator('a[download]').click()
             assert hashlib.sha256(download.value.path().read_bytes()).hexdigest()==digest
             print('Verified the ZIP downloaded from the code page')
-        print(w,'px: 24 lessons, progress, quiz, replay, IoU, capacity, flow and code OK',flush=True)
+        print(w,'px: 48 lessons, advanced labs, progress, quiz, replay, IoU, capacity, flow and code OK',flush=True)
         assert not errors
         pg.close()
     br.close()

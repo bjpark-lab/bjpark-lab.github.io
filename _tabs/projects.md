@@ -10,7 +10,7 @@ order: 1
 
 ### Vision Lab · 설비 이상 감지
 
-합성 이송 장치의 잔류 이상을 찾는 24강 실습입니다. 영상과 로그 수집, YOLO 학습, Kafka부터 Kubernetes까지 다루며, 브라우저에서 경보 조건을 바꿔볼 수 있습니다.
+설비 이상 감지를 배우는 48강 실습입니다. 기본 과정은 영상 수집과 YOLO 학습부터 Kafka, Kubernetes까지 다룹니다. [심화 25~48강](/vision-ai/#advanced)에서는 산업 표면 사진의 오탐을 분석하고 센서 고장과 경보 지연을 재현합니다.
 
 [설비 Vision AI 실습 열기](/vision-ai/){: .btn .btn-primary }
 
