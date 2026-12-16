@@ -12,6 +12,13 @@ Personal AI engineering knowledge base built with the Chirpy Jekyll theme and Gi
 
 ## Learning projects
 
+### Vision Lab
+
+A Korean 24-lesson course on equipment anomaly detection, from synthetic video and causal log alignment through detector training, event evaluation, streaming and deployment.
+
+- [Interactive course](https://bjpark-lab.github.io/vision-ai/)
+- [Local labs and setup](vision-ai/README.md)
+
 ### Stanford AI 30-Day Study
 
 A 30-day learning path covering CS224N, CS336, CS329Z, and CS329A topics with daily PC/mobile study pages, active recall, practical exercises, and progress tracking.

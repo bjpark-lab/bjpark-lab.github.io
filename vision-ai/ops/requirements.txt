@@ -1,0 +1,4 @@
+kafka-python>=2.2.10,<3
+pymongo>=4.8,<5
+psycopg[binary]>=3.2,<4
+redis>=5,<8

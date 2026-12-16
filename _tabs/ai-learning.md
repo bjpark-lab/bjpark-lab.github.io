@@ -6,6 +6,12 @@ order: 0
 
 AI/LLM/Agent 학습 자료를 모아두는 허브입니다.
 
+## Vision Lab · 설비 이상 감지
+
+합성 이송 장치의 잔류 이상을 찾는 24강 실습입니다. 영상과 로그 수집, YOLO 학습, Kafka부터 Kubernetes까지 다루며, 브라우저에서 경보 조건을 바꿔볼 수 있습니다.
+
+[설비 Vision AI 실습 열기](/vision-ai/){: .btn .btn-primary }
+
 ## We Must Pace the Frontier
 
 Dario Amodei의 frontier pacing 논지와 Amodei · Altman · Hassabis의 접근을 비교한 11장 슬라이드 브리핑입니다.

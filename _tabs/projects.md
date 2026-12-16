@@ -8,6 +8,12 @@ order: 1
 
 ## AI Engineering
 
+### Vision Lab · 설비 이상 감지
+
+합성 이송 장치의 잔류 이상을 찾는 24강 실습입니다. 영상과 로그 수집, YOLO 학습, Kafka부터 Kubernetes까지 다루며, 브라우저에서 경보 조건을 바꿔볼 수 있습니다.
+
+[설비 Vision AI 실습 열기](/vision-ai/){: .btn .btn-primary }
+
 ### We Must Pace the Frontier
 
 Dario Amodei의 frontier pacing 논지, capability checkpoint, 그리고 Amodei · Altman · Hassabis의 접근을 11장 슬라이드로 정리했습니다.
