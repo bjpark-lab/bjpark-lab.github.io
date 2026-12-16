@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>생산자물가(PPI)도 한번 뜯어보자 · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 경제/주식/국제정세/사회</p>
+      <h1>생산자물가(PPI)도 한번 뜯어보자</h1>
+      <p class="date">2026.12.17 07:20</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMjMz/MDAxNzk3NDU2MTQ4MDU2.7qLuL6Vb3QpMcUaRNYbSNaymfc1uGmzHQX5DfoG0TJYg.nV7kMyvuH674-71Oh-6A7xTZ_G9t0MkUzAv_1ysIokwg.PNG/image.png?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">생산자물가지수(PPI)는 생산자가 받는 가격의 변화를, 소비자물가지수(CPI)는 소비자가 지불하는 가격의 변화를 나타내는 지표입니다. 생산자 물가 상승은 재고 소진이나 계약 만료 등에 따라 시차를 두고 소비자 물가 상승으로 이어질 수 있습니다. 물가를 파악할 때는 변동성이 큰 에너지와 식품을 제외한 근원 물가 지표를 함께 확인하여 전체적인 추세를 확인합니다.
+
+2026년 12월 15일 발표된 미국 11월 PPI 결과, 헤드라인 PPI는 에너지 가격 하락으로 인해 하락세를 보였습니다. 하지만 근원 PPI는 예상치인 0.2%를 상회한 0.4%를 기록하며 시장의 예상을 벗어났습니다. 특히 AI 데이터센터 수요 증가로 회로기판 및 각종 전자부품 가격이 급등하는 등, 에너지를 제외한 기업들의 생산 비용은 여전히 빠르게 오르고 있는 것으로 나타났습니다.
+
+기업은 이러한 생산 비용 상승분을 판매 가격에 반영하여 소비자 물가를 올리거나, 반영하지 못해 이익률이 낮아질 수 있는 상황입니다. 연준은 물가 판단의 핵심 지표로 개인소비지출(PCE)을 중시하지만, PPI의 세부 항목이 PCE 산정에 반영되기에 이번 PPI 결과는 연준의 금리 결정에 중요한 영향을 미칩니다. 분석가들은 이번 지표가 연준의 금리 인상 기조를 강화할 근거가 될 것으로 보고 있습니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">PPI에 체크할 포인트가 보여서, 간략하게 정리해 봅니다. 밀가루 공장에서 밀가루를 만들어 제빵업체에 공급한다고 가정해 봄. 제빵업체는 밀가루에 설탕과 버터 등을 섞어서 빵을 만든 뒤 마트에 납품함. 마트는 납품받은 빵 가격에 마진을 붙여 소비자에게 판매함.</p><p class="summary-paragraph">생산자가 물건을 팔면서 받는 가격의 변화를 보는 것이 PPI이고, 소비자가 물건을 사면서 지불하는 가격의 변화를 보는 것이 CPI임. 밀가루 가격이 올라가더라도 제빵업체가 당장 빵 가격을 올리지는 않을 수 있음. 기존에 사놓은 밀가루 재고가 남아 있을 수도 있고, 마트와 납품가격을 일정 기간 고정하는 계약을 했을 수도 있기 때문임. 밀가루 가격이 계속 올라가면 제빵업체는 이익이 줄어드는 것을 감수하거나, 빵의 납품가격을 올려야 함.</p><p class="summary-paragraph">생산자물가의 상승이 시차를 두고 소비자물가의 상승으로 이어질 수 있는 이유임. 물가를 볼 때 헤드라인(Headline)과 근원(Core)이라는 표현이 자주 나옴. 헤드라인은 에너지와 식품 등을 포함한 전체 물가를 말함. 에너지와 식품 가격이 전쟁이나 기상 상황 등에 따라 단기간에 크게 움직이는 성향이 있음.</p><p class="summary-paragraph">휘발유 가격이 크게 하락하면 다른 물건들의 가격이 올라도 전체 물가가 내려가는 일이 생길 수 있음. 이런 영향을 제외하고 물가의 추세를 보기 위해 식품과 에너지를 뺀 근원 물가지수를 별도로 발표함. 2026년 12월 15일, 미국 노동통계국이 11월 생산자물가지수를 발표함. 헤드라인 PPI는 전월 대비 -0.1%로 예상치와 같았고, 전년 대비 상승률도 10월 6.3%에서 11월 5.7%로 낮아졌음.</p><p class="summary-paragraph">휘발유 -15.6%, 원유 -13.0%등 에너지가 급락하다보니, 헤드라인 PPI가 마이너스로 나올것은 예상에 이미 들어있었음. 예상과 달랐던 것은 근원 PPI임. 근원 PPI의 예상은 0.2% 였는데, 0.4%가 나온것임. 완성품 가격이 앞으로 어떻게 움직일지 보려면 완성품을 만드는 데 들어가는 재료값을 먼저 봐야 함.</p><p class="summary-paragraph">기업들이 생산에 사용하는 가공 중간재는 1년 전보다 14.1%가 올랐고, 식품과 에너지를 제외한 가격은 한 달 만에 0.9%가 올랐음. 기업 입장에서 보면 기름값은 내려갔지만, 물건을 만드는 데 들어가는 다른 비용들은 빠르게 올라가고 있다는 말임. 기업들이 이 비용을 판매가격에 반영하면 소비자물가가 오르고, 반영하지 못하면 기업들의 이익률이 낮아질 수 있음. 이번 PPI에서 유난히 눈에 띄는 품목은 인쇄회로 조립품, 회로기판, 모듈 및 모뎀 가격으로 한 달 만에 31.2%가 상승함.</p><p class="summary-paragraph">반도체가 아무리 많아도 반도체를 연결하고 전기를 공급하며 데이터를 주고받게 해주는 기판과 부품들이 없으면 서버를 만들 수 없음. AI 데이터센터에 필요한 하드웨어 수요가 늘어나면서 회로기판, 모듈, 각종 전자부품등의 가격도 빠르게 오른것임. 지난번에 언급한 FC-BGA 기판 부족 이야기와 같은 흐름임 메모리 다음으로 수급이 꼬일 영역은? : 네이버 블로그</p><p class="summary-paragraph">연준이 물가를 판단할 때는 CPI나 PPI보다 PCE를 중요하게 생각함. 연준이 목표로 하는 2%의 물가상승률도 PCE 기준임. 연준이 PCE를 주로 보지만, PPI가 연준의 금리 결정에 중요하지 않은 것은 아님. PCE를 계산할 때 의료서비스 등 일부 항목에서 PPI의 가격 정보를 사용하기 때문임.</p><p class="summary-paragraph">PPI가 발표되면 투자은행들은 세부 항목을 분석해서 다음에 발표될 근원 PCE가 얼마나 올라갈지 추정하기 시작함. 이번 PPI는 연준이 금리 인상 기조를 강화할 근거를 더해준 숫자임. 한 줄 코멘트. 기름값이 하락하며 헤드라인 PPI는 낮아졌지만, 근원 PPI가 예상의 두 배까지 오른 겉바속촉 PPI 였음. 저녁에 보드람치킨이나 포장해갈까...</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMjQ1/MDAxNzk3NDU2MTc1MjE2.DzppSDMhfiTtMTJ7W8tBLFpe6ovHR3AYFofZT0nGsuIg.zPAR6fNHy6HxDvZlPam53aZOiD0_ucOAkWaJvIEqBJkg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfODYg/MDAxNzk3NDU2MjE1ODMz.VlatjPn3FtSKtrxcwWQkZFV10w4_VEz9R0Eu6kfNSvQg.iyPJ8Y5kq9Vwl8IQJgQiL7BWYupsckp1hnrirLaCiWAg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMTMg/MDAxNzk3NDU1NTg3MTA0.0GfVEZWjLP-k1AFh9OST0wrGptPi1TV-SwYmBrgPPJ0g.40R5dI7D-795Pv6S8uJsJB0tL4DvUlYHCGnidjURH5og.JPEG/1510729.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMjg4/MDAxNzk3NDU2Mjc3NDcz.nxR5jKr5riVj2hnErcOFrh_iD1w47HdUbWSpQL3l08sg.evxEQqEhPmJl95lv8eJEW7XXwQBMQgksem7_rhSW1yog.JPEG/kes6xcgn.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMjM3/MDAxNzk3NDU2MzI0OTAw.af_OAV7kh9wrvdUe9Q2EBve6IyiCJz1OPSnsfNd5Yp4g.ZOjXxyq6jSdNorp4lHtZ2HzCHkMCleXD6TaNSj0HYD4g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fblogthumb.pstatic.net%2FMjAyNjEwMjVfMjQx%2FMDAxNzkyOTE1MDU4NTc0.EnpEbB_BhplkzcSe_lzJxeAEJjB7Db9X1n2mYDQxdK4g.TmynX_V0T2_Zbf7OdEjbOyU5tA_nYMpidV0igqV_m14g.JPEG%2Fdbwxvcr0.jpg%3Ftype%3Dw2%22&amp;type=ff500_300" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTdfMTI5/MDAxNzk3NDU1MzcwMjY4.3xt6Xgc5O-ygUh7ovM1UehtFVP25YOsMVZRnqcVDRNsg.nYIVsrd3KIK1h3ktKadQNLaJlWAynXHwhG9lMLKdmowg.JPEG/vjbwvxwh.jpg?type=w800" alt="원문 이미지"></figure></section>
+    
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224519716372" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
