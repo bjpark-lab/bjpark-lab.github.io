@@ -1,0 +1,137 @@
+name: Vision Lab integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vision-lab-check.yml'
+      - 'vision-ai/Dockerfile'
+      - 'vision-ai/compose.yml'
+      - 'vision-ai/ops/**'
+      - 'vision-ai/lab/**'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: vision-ai
+    shell: bash
+env:
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  stack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate fixtures and prepare local services
+        run: |
+          python -m pip install -q -r lab/requirements.txt -r ops/requirements.txt
+          python lab/run.py all
+          python ops/setup.py
+          docker compose --profile batch config --quiet
+          docker compose up -d --wait --wait-timeout 210 postgres kafka mongo redis grafana
+      - name: Interrupt after SQL commit and replay with duplicate
+        run: |
+          python ops/replay.py publish
+          if python ops/replay.py consume --fail > stop.log 2>&1; then exit 1; fi
+          grep 'RuntimeError: intentional stop after SQL' stop.log
+          test "$(docker compose exec -T postgres psql -U learner -d lab -Atc 'SELECT count(*) FROM inspection')" = 1
+          python ops/replay.py consume | tee consume.log
+          grep 'consumed 25 postgres 24 mongo 24' consume.log
+          docker compose exec -T postgres psql -U learner -d lab -c 'TABLE by_camera'
+          test "$(docker compose exec -T redis redis-cli dbsize)" = 24
+          python ops/replay.py publish
+          python ops/replay.py consume | tee repeat.log
+          grep 'consumed 25 postgres 24 mongo 24' repeat.log
+      - name: Query the provisioned Grafana dashboard through its datasource
+        run: |
+          python - <<'PY'
+          import base64,json,pathlib,urllib.request
+          env = dict(s.split('=',1) for s in pathlib.Path('.env').read_text().splitlines())
+          auth = base64.b64encode(('admin:'+env['LAB_GRAFANA']).encode()).decode()
+          def call(path, data=None):
+              body = None if data is None else json.dumps(data).encode()
+              req = urllib.request.Request('http://127.0.0.1:3030/api/'+path, data=body,
+                  headers={'Authorization':'Basic '+auth,'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=15) as r: return json.load(r)
+          panels = call('dashboards/uid/carrier-lab')['dashboard']['panels']
+          assert len(panels)==2
+          for panel,size in zip(panels,[3,1]):
+              target=panel['targets'][0]
+              target['datasource']={'uid':'inspection-pg','type':'postgres'}
+              result=call('ds/query', {'queries':[target],'from':'now-1h','to':'now'})['results']['A']
+              if result.get('error'): raise ValueError(result['error'])
+              values=result['frames'][0]['data']['values']
+              assert len(values[0])==size and sum(map(int,values[2 if size==3 else 1]))==24,values
+              print('Grafana panel',panel['id'],size,'rows, 24 cycles')
+          PY
+      - name: Trigger the Airflow DAG and check its final state
+        run: |
+          docker compose --profile batch up -d airflow
+          af() { docker compose --profile batch exec -T airflow airflow dags "$@"; }
+          for i in {1..30}; do
+            if af list -o plain 2>/dev/null | grep -w vision_audit; then break; fi
+            sleep 5
+          done
+          af unpause vision_audit
+          af trigger -r lab-ci vision_audit
+          for i in {1..30}; do
+            state=$(af state vision_audit lab-ci | tail -1)
+            echo "vision_audit: $state"
+            if [[ "$state" == success ]]; then exit 0; fi
+            if [[ "$state" == failed ]]; then exit 1; fi
+            sleep 5
+          done
+          exit 1
+      - name: Service status
+        if: failure()
+        run: docker compose --profile batch ps -a
+      - name: Shut down runner-local services
+        if: always()
+        run: if test -f .env; then docker compose --profile batch down; fi
+  kubernetes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the CPU detector image
+        run: |
+          python -m pip install -q -r lab/requirements.txt
+          python lab/run.py all
+          docker build -t vision-lab:1 .
+      - name: Load the image and wait for two ready pods
+        run: |
+          kind version
+          kind create cluster --name vision-study --wait 120s
+          kind load docker-image vision-lab:1 --name vision-study
+          kubectl --context kind-vision-study apply -f ops/k8s.yaml
+          kubectl --context kind-vision-study rollout status deployment/carrier-detector --timeout=180s
+          kubectl --context kind-vision-study get pods
+          test "$(kubectl --context kind-vision-study get deploy carrier-detector -o jsonpath='{.status.readyReplicas}')" = 2
+      - name: Verify service probes, prediction and input validation
+        run: |
+          kubectl --context kind-vision-study port-forward svc/carrier-detector 8090:80 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          url=http://127.0.0.1:8090
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$url/live" | jq -e '.alive'
+          curl -fsS "$url/ready" | tee ready.json | jq -e '.size==[160,96]'
+          curl -fsS --data-binary @work/data/images/val/A16_4.jpg "$url/predict" | tee prediction.json
+          jq -e --slurpfile r ready.json '.model==$r[0].version and .score>0.5 and (.pred_box|length)==4' prediction.json
+          test "$(curl -s -o /dev/null -w '%{http_code}' -d invalid "$url/predict")" = 422
+      - name: Inspect failed rollout
+        if: failure()
+        run: kubectl --context kind-vision-study describe pods || true
+      - name: Remove runner-local cluster
+        if: always()
+        run: kind delete cluster --name vision-study
