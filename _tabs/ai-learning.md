@@ -8,7 +8,7 @@ AI/LLM/Agent 학습 자료를 모아두는 허브입니다.
 
 ## Vision Lab · 설비 이상 감지
 
-설비 이상 감지를 배우는 48강 실습입니다. 기본 과정은 영상 수집과 YOLO 학습부터 Kafka, Kubernetes까지 다룹니다. [심화 25~48강](/vision-ai/#advanced)에서는 산업 표면 사진의 오탐을 분석하고 센서 고장과 경보 지연을 재현합니다.
+설비 이상 감지를 배우는 48강 실습입니다. 기본 과정은 영상 수집과 YOLO 학습부터 Kafka, Kubernetes까지 다룹니다. 심화 과정(25~48강)에서는 산업 표면 사진의 오탐을 분석하고 센서 고장과 경보 지연을 재현합니다.
 
 [설비 Vision AI 실습 열기](/vision-ai/){: .btn .btn-primary }
 
