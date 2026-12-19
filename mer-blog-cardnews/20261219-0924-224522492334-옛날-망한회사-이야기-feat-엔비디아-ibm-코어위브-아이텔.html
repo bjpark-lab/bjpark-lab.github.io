@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>옛날 망한회사 이야기 (feat 엔비디아, IBM, 코어위브, 아이텔) · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 피드메이커4기(경제)</p>
+      <h1>옛날 망한회사 이야기 (feat 엔비디아, IBM, 코어위브, 아이텔)</h1>
+      <p class="date">2026.12.19 09:24</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMjQz/MDAxNzk3NjM1Mzc1MDEz.ayXe3BCxdtl4w9LJ_SEHkJEkG4cQb3P11qZb_PY-PlYg.ry5qqKpIclqvG6c1Rq2CMUriVnxaNNkkYYlUcQ-uCv4g.PNG/image.png?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">AI 생성 요약 · 원문 링크에서 전체 맥락 확인</p>
+        <p class="summary-paragraph">1960년대 IBM은 기업 대상 컴퓨터 리스 사업을 주도했으며, 1967년 설립된 아이텔(Itel)은 IBM보다 낮은 가격으로 컴퓨터를 임대하는 사업을 시작했습니다. 이 모델은 리스 계약 종료 시점의 컴퓨터 중고 가치인 &#x27;잔존가치&#x27;를 활용해 수익을 내는 구조였으나, 기술 발전으로 구형 컴퓨터 가격이 폭락할 경우 큰 손실이 발생할 위험이 있었습니다. 이를 보완하기 위해 로이즈(Lloyd&#x27;s of London)는 리스 해지 시 손실을 보상하는 보험을 제공하여 은행의 대출을 용이하게 했습니다.
+
+그러나 1979년 IBM이 고성능의 4300 시리즈를 저렴하게 출시하면서, 기업들이 기존 리스를 대거 해지하는 사태가 벌어졌습니다. 이로 인해 아이텔은 막대한 손실을 보았고 보험사와의 갈등까지 겹치면서 결국 1981년 파산보호를 신청했습니다. 
+
+최근에는 GPU를 구매해 빌려주는 네오클라우드 기업들이 부상하며 유사한 사업 모델을 운영하고 있습니다. 특히 엔비디아는 금융회사의 위험을 줄이기 위해 GPU 잔존가치를 직접 보증하는 방식을 도입하고 있습니다. 기술의 급격한 발전은 산업 전체에는 성장을 가져오지만, 특정 기업에게는 자산 가치 하락과 재무적 위험을 초래할 수 있습니다.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">주말이라 가벼운 내용입니다. 1960년대에 컴퓨터는 기업들에게도 아주 비싼 물건이었음. 당시 컴퓨터 시장을 주도하고 있던 IBM은 컴퓨터를 쉽게 팔기위해 매달 사용료를 받으며 컴퓨터를 빌려주는 것을 시작함. 1967년 12월, 미국 샌프란시스코에 아이텔(Itel)이라는 회사가 만들어짐.</p><p class="summary-paragraph">창업자인 피터 레드필드와 게리 프리드먼은 IBM 컴퓨터를 빌려주는 사업에 뛰어들었음. 은행에서 돈을 빌려 IBM 컴퓨터를 구입한 뒤, 컴퓨터가 필요한 기업에 빌려주는 사업이었음. 1974년 아이텔이 컴퓨터 전문잡지에 게재한 광고를 보면 이상한 것을 발견할 수 있음. IBM에서 월 81,846달러에 빌릴 수 있는 컴퓨터 시스템을 아이텔에서는 월 48,406달러에 빌릴 수 있다는 내용임.</p><p class="summary-paragraph">IBM컴퓨터를 IBM보다 더 싸게 빌려준다는 것임. 아이텔이 IBM보다 싸게 컴퓨터를 빌려주고도 돈을 벌 수 있었던 이유가 있었음. 중고 컴퓨터 가격임. 리스회사가 1억원짜리 GV80을 구입해서 4년 동안 빌려준다고 가정해 봄.</p><p class="summary-paragraph">4년 동안 자동차를 빌려주고 6천만원을 받은 뒤, 리스가 끝난 자동차를 중고차 시장에서 5천만원에 팔면 천만원이 남게 됨. 이자나 보험료등이 있어서 실제 금액은 달라지겠지만 간략하게 가정해본 것임. 4년 뒤 자동차를 팔아서 받을 수 있을 것으로 예상하는 5천만원을 잔존가치(Residual Value)라고 부름. 테슬라의 전기차가 인기를 끌고, 캠핑 유행등이 지나면서 GV80 중고차 가격이 5천만원에서 3천만원까지 급락했다고 가정을 해봄.</p><p class="summary-paragraph">4년을 탄 GV80이 중고차 시장에서 3천만원으로 거래가 된다면, 이번에는 천만원을 손해본다는 계산이 나옴. 4년뒤 중고차의 잔존가치가 어떻게 나오냐에 따라서 돈을 벌수도 있고 손해를 볼 수도 있는 것임. 아이텔은 몇년 뒤 리스 계약이 끝날때의 컴퓨터 잔존가치를 예상해서 재무제표에 자산으로 올렸음. 예상했던 가격에 중고 컴퓨터를 팔 수 있다면 별문제가 없지만, 컴퓨터 가격이 폭락하면 이야기가 달라짐.</p><p class="summary-paragraph">아이텔은 빌려준 컴퓨터를 담보로 은행대출을 많이 받고 있었음. 은행들은 컴퓨터를 담보로 돈을 빌려주는 것을 부담스러워했음. IBM이 신상 컴퓨터를 내놓을 때마다 기존 컴퓨터 가격이 떨어졌기 때문임. 1974년, 이런 고민을 해결해 주겠다는 곳이 등장함.</p><p class="summary-paragraph">영국 로이즈(Lloyd&#x27;s of London)의 보험사들이었음. 로이즈는 아이텔 같은 컴퓨터 리스회사들을 위해 리스해지보험(Lease Cancellation Insurance)을 내놓음. 고객이 리스를 중도해지하면, 리스회사는 컴퓨터를 돌려받아 다른 고객을 구하거나 중고 컴퓨터로 팔아야 함. 이 과정에서 발생하는 리스료 손실을 로이즈가 보상해 주는 상품이었음.</p><p class="summary-paragraph">보험이 생기자 은행들도 안심하기 시작함. 보험에 가입한 컴퓨터를 담보로 기존 4년 정도였던 대출기간을 7년까지 늘려주기도 했음. 아이텔은 은행에서 더 많은 돈을 빌려 더 많은 컴퓨터를 구입할 수 있게 됨. 로이즈의 보험사들 입장에서도 처음에는 나쁘지 않은 장사였음.</p><p class="summary-paragraph">보험사고가 발생할 확률을 계산해서 보험료를 받으면 될 것 같았기 때문임. 하지만, 이 보험에는 일반적인 자동차보험이나 화재보험과 다른 점이 있었음. 자동차 1만대에 보험을 들어준다고 1만대가 한꺼번에 사고를 내지는 않음. 컴퓨터는 달랐음.</p><p class="summary-paragraph">IBM이 혁신적인 컴퓨터를 내놓으면, 로이즈가 보험을 들어준 수많은 컴퓨터의 리스계약이 동시에 해지될 수 있었던 것임. 1979년 1월 30일, IBM이 4300 시리즈를 발표함. 기존 System/370보다 가격 대비 성능이 4배이상 좋아진 컴퓨터였음. 당시 가격을 보면 충격을 이해할 수 있음.</p><p class="summary-paragraph">비슷한 성능의 기존 IBM 370/138 프로세서의 가격은 27만1천달러였는데, 새로 나온 IBM 4331은 7만6천달러였던 것임. 27만달러짜리 컴퓨터를 빌려 쓰던 기업들은 비싼 리스료를 내고 구형 컴퓨터를 계속 빌려 쓸 이유가 없어지게 됨. 위약금 없이 리스를 중도해지할 수 있는 기업들부터 컴퓨터를 반납하기 시작함. 아이텔은 반납된 컴퓨터를 다른 기업에 빌려주거나 중고로 팔려고 했지만, 예전 가격을 받기는 불가능했음.</p><p class="summary-paragraph">장부에 자산으로 올려놓았던 컴퓨터의 잔존가치도 사라지기 시작함. 로이즈의 보험사들 역시 물어줘야 할 보험금이 6억달러까지 불어날 상황이 됨. 보험사들은 손해를 볼 것 같으면 쉽게 보험금을 주지 않으려는 성향이 있음. 아이텔이 보험금을 청구했지만 보험사들은 지급을 미뤘고, 소송 끝에 아이텔은 손해액의 일부만 받게 됨.</p><p class="summary-paragraph">1979년 한 해에만 아이텔은 4억달러가 넘는 순손실을 기록했고, 1981년 1월 19일, 파산보호를 신청하게 됨. 47년이 지난 지금, 아이텔과 비슷한 장사를 하는 회사들이 있음. 코어위브(CoreWeave)가 대표적인 회사임. 코어위브는 GPU를 구입해 데이터센터에 설치하고, AI 개발에 필요한 컴퓨팅 능력을 기업들에게 빌려주는 사업을 하고 있음.</p><p class="summary-paragraph">이런 회사들을 네오클라우드(Neocloud)라고 부름. 네오클라우드가 대규모로 GPU를 구입하려면 돈이 필요함. 금융회사들은 GPU 및 고객과 맺은 장기 사용계약 등을 담보로 잡고 돈을 빌려줌. 돈을 빌려주는 금융회사 입장에서는 빌려준 돈을 못 받게 됐을 때 담보로 잡은 GPU를 얼마에 팔 수 있을지가 중요함.</p><p class="summary-paragraph">엔비디아가 성능이 훨씬 좋은 신제품을 계속 출시하다 보니, 금융회사들 입장에서는 몇 년 뒤 GPU 가격을 예측하기가 쉽지 않음. 고성능 GPU를 담보로 거액을 빌려준 뒤, 정작 돈을 떼였을 때는 담보 가치가 크게 떨어져 있을 수 있기 때문임. 엔비디아가 이런 금융회사들의 고민을 해결해 주기 시작함. 2026년 12월 16일, 파이낸셜타임스는 엔비디아가 앤트로픽에 170억달러 규모의 GPU를 판매하는 금융거래를 추진한다고 보도함.</p><p class="summary-paragraph">금융회사들이 안심하고 돈을 빌려줄 수 있도록 엔비디아가 GPU의 잔존가치를 보증하는 구조임. 1970년대에 로이즈가 해주던 것과 비슷한 역할을 엔비디아가 직접 하려는 것임. 코어위브의 재무제표를 보면 눈에 띄는 부분이 하나 있음. 데이터센터에 사용하는 컴퓨팅 장비의 감가상각 기간을 기존 5년에서 6년으로 늘린것임.</p><p class="summary-paragraph">6억원짜리 GPU를 5년간 감가상각하면 3년 뒤 장부에 2.4억원이 남게 되는데, 감가상각 기간을 6년으로 늘리면 3억원이 남게 됨. 중고시장에서 이 장비의 가격이 2.5억원으로 떨어지면, 장부에는 3억원짜리 장비인데, 막상 팔려고 하면 2.5억원밖에 못 받는 것임. 잔존가치가 장부가격 보다 낮아지면, 손실이 발생하는 구조임. (영국 로이드 일때문에 갔다가, 시간이 좀 남아서 돌아다닐때 런던 타워에서 직찍한 사진)</p><p class="summary-paragraph">한 줄 코멘트. 아이텔은 망했지만, 컴퓨터 산업은 망하지 않았음. 컴퓨터 가격이 싸지면서 컴퓨터를 사용하는 곳은 오히려 빠르게 늘어남. 아이텔이 컴퓨터 산업의 미래를 잘못 본 것도 아니었음. 컴퓨터가 이렇게 빨리 싸질 줄 몰랐던 것임. 기술의 발전이 산업 전체에는 호재지만, 모든 회사에 호재는 아님. 가볍게 쓰려고 했는데 쓰다보니 가볍지 않은 것 같다는..</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMSAg/MDAxNzk3NjM1NDIxMTgw.ycAQkdi_RijyfBaIKuIeBDcskVS-2q5kY0GwNw2NWrYg.VYntfZReCuPv-ItZW5Afn532FdLf3IKMCfqMfLr_YH0g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMjM5/MDAxNzk3NjM1NDUwNzYw.aUdBcZbJAlQsn02sFGOhxfnmNNpfR_1xajPwTdZAhnYg.MYbGxIehFlfOKaBjsoGnJKtgYIvcFpKZO4R8ziSvFU0g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMjk2/MDAxNzk3NjM2MTY2MjYx.zFGcIKeAA9kASESeEHYGIj0GsjH8ayMyQSLl7-8yUFAg.aGeUIcWJ0G-kWSAlc25JpUIJi1rIUya1iOUtLfIalp8g.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMTQ4/MDAxNzk3NjM4OTMwMDYy.0gwHZbsQjdZK1-ulJdqUqcmbWQTQ4_TfBuSPGrKHaccg.ctoI8-aCu9NKzAKhGSEh_DNiePWcFlsEKCDVx3x8Ptog.JPEG/3260800_uploaded_5058751.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMjcz/MDAxNzk3NjM2MjEzMjE3.vYqh0rMPf_vAC40D3Pru56MRNazS4LgGHvU5iQjmYHYg.VyCrEzMsD5QQest2FshAd6HPpTTUsqO050AqGB8L-iYg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMTc0/MDAxNzk3NjM5MTM1ODIw.ConhtiTic2kNdFhdvZlX80AjvDrDlH0msFef7Iu3-q8g.WjB5n_DLBIECAkS9zKo6ZHwT6KFJkMvhiNqXJk4Tch8g.JPEG/9evhrba3.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMjg5/MDAxNzk3NjM1NTIxODk3.V9V-aiBdoZylQ06eZCqdVDQ2AIzJy5vkJo2WbjcRUqUg.HnmSGdDoOknjmoq_FVnVBzPPBqC8PDf-OHiLAHz7zTog.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMTc1/MDAxNzk3NjM1NTg3Mzk1.qEbJ8wVxu-2SSY5SBLGIvR_kyok4rxBD47axa7vJtHwg.TELaPX54mgFZcP_UOpjyHo5bo0FQ5fmbyGZdYG5bTmkg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMTYz/MDAxNzk3NjM1NTU3NDU3.pYASaTMd1i2nhCVxosLIF0-L33xUzlqNj3-PxLHZF2Mg.S6oeCGaP4Xp55jrCO8oPKY9R-FH4JzkiUez2y3oCegkg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMTI3/MDAxNzk3NjM1NjIxNDg1._vfXG_p0Dbgyu3sWy6c-dD5vKl68eXO2DBBLnJIVIPwg.uZ6lmZPTVVZjCaZEsfGeYo6NBlMH6kR5pty6v2pNlBMg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfOTcg/MDAxNzk3NjM3MzEyNTg2.ijDdTkBNJfnOZFGIqcLSAH2S8WeZfGV26MgfqESHpn4g.wg6mRbvqYMearyDrlECw8WLU9Jedvms9XpzCNzraqDog.JPEG/r3bkmsus.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMzgg/MDAxNzk3NjM2MTA3MzU1.W0q0Tp_Dwub1JEk9OdfYyUaMn8aowrfRmucHbepvR4Ag.lyCUSMsbqXEYOKXP_3snwoXlcR4uJyLZkKQoN1EN4Hgg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTlfMjE0/MDAxNzk3NjM4ODEyNzg0.KAhV48ZteEX97jbamc6oMNzwc4BMUHiUA8ddvRe76NQg.7D7VMTxc6wpNRmQXyfAHX6UW12Zwo1tZg5VW5rIv8oEg.JPEG/%EC%82%AC%EC%A7%84121_19800108020611.jpg?type=w800" alt="원문 이미지"></figure></section>
+    
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224522492334" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
