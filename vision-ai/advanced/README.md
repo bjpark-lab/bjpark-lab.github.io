@@ -22,7 +22,7 @@
 ```bash
 python3.12 -m venv .venv-deep
 source .venv-deep/bin/activate
-python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0 torchvision==0.28.0
 python -m pip install -r advanced/requirements.txt
 python -m pip check
 python lab/run.py all
