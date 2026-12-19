@@ -1,6 +1,6 @@
 # CPU lab tested on CPython 3.12, Linux x86_64. Install torch CPU wheels first.
-torch==2.9.1
-torchvision==0.24.1
+torch==2.13.0
+torchvision==0.28.0
 numpy==2.3.5
 Pillow==13.0.0
 opencv-python==5.1.0.95

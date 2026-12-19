@@ -18,7 +18,7 @@ const href=(path,str,cl='')=>`<a class="${cl}" href="#${path}">${str}</a>`;
 const ext=(url,label,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 const src=f=>ext(base+f,f,'file');
 const sub=(k,t,d)=>`<div class="title"><small>${k}</small><h1>${t}</h1><p>${d}</p></div>`;
-const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=48a" download>실습 자료 받기 ↓</a>`;
+const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=48b" download>실습 자료 받기 ↓</a>`;
 const tabs=(list,p)=>`<div class="tabs">${list.map(([k,t])=>href(k,t,p===k?'sel':'')).join('')}</div>`;
 const bridge=n=>href('lesson/'+n,`${pad(n)}강　${lesson[n-1][0]} →`,'textlink');
 const progress=()=>`<div class="progress"><i style="width:${state.done.length/lesson.length*100}%"></i></div>`;
@@ -213,7 +213,7 @@ function codepage(){
  <div class="hint">work/preview.png를 열고 work/predictions-val-report.json의 결과를 확인하세요. ${bridge(3)}</div>
  <h2>03　원하는 확장 실습 선택</h2><p>각 환경의 설치 명령과 결과 확인법은 아래 수업에 있습니다. 서비스는 개인 PC의 로컬 실습용이며 실제 설비와 연결하지 않습니다.</p><div class="jump">${[5,6,10,13,17,19,20,24].map(bridge).join('')}</div></section>
  <section class="panel code advanced-code"><small>ADVANCED　 /　 25–48</small><h2>04　심화 실습 준비</h2><p>기본 환경과 섞이지 않게 vision-ai 폴더에서 Python 3.12 가상환경을 따로 만듭니다. 아래는 WSL 또는 Linux CPU 기준입니다. GPU, CVAT, TensorRT는 선택 과제입니다.</p>
- ${block('python3.12 -m venv .venv-deep\nsource .venv-deep/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1\npython -m pip install -r advanced/requirements.txt\npython lab/run.py all\npython advanced/optics.py 25')}
+ ${block('python3.12 -m venv .venv-deep\nsource .venv-deep/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0 torchvision==0.28.0\npython -m pip install -r advanced/requirements.txt\npython lab/run.py all\npython advanced/optics.py 25')}
  <p>33강부터 개인 학습용 KolektorSDD 원본과 공개 ResNet18 가중치를 별도로 사용합니다. 사내 영상, 로그와 계정 정보는 올리지 마세요. 설치 없이 36·43·47·48강의 결과를 브라우저에서 탐색할 수 있습니다.</p>
  <div class="jump">${href('advanced','심화 목차 →','textlink')}${ext(base+'advanced/README.md','단계별 실행 안내','textlink')}${ext(base+'advanced/decision.md','최종 검토서','textlink')}</div></section>
  <div class="heading"><h2>파일별 소스</h2></div><section class="grid files">${files.map(([label,...items])=>`<div class="panel"><h3>${label}</h3>${items.map(src).join('')}</div>`).join('')}</section>`;
