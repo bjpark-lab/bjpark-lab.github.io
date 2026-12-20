@@ -1148,9 +1148,9 @@ footer a { color: var(--faint); }
 
   var PREP = [
     ["지금", "산부인과 담당의 상담: 여행 가능 여부, 출발 시점의 주수, 영문 소견서 필요 여부", -25],
-    ["지금", "항공권 예약 (통로석) + 그 항공사의 임신부 규정 확인", -25],
-    ["지금", "숙소 비교 및 예약: 체크인·체크아웃과 취소 조건 확인", -25],
-    ["지금", "렌터카 비교 및 예약: 수령·반납 지점과 보험 확인", -25],
+    ["완료", "항공권 발권 완료 (통로석 + 항공사 임신부 규정 확인)", -25],
+    ["완료", "숙소 3곳 예약 완료 (나하 1박 · 차탄 2박 · 나하 2박). 무료 취소 마감일 확인", -25],
+    ["완료", "렌터카 예약 완료 (시내 수령 → 공항 근처 반납, NOC 포함 현장 결제)", -25],
     ["완료", "슈리성 정전 예약 완료 (5일차 10:30~10:59 입장, 성인 2매 ¥2,000). 봉신문·정전 입구에서 QR 제시", -25],
     ["숙소 확정 후", "식당 예약: 슈리사보 미사토우둔 점심(슈리성 날) · 마지막 밤 저녁 · (선택) 차탄 하버 브루어리 창가석", -7],
     ["완료", "국제운전면허증 발급 완료 (부부 각 1장, 12-12). 렌터카 수령 때 국제면허 + 한국 면허증 원본 + 여권을 함께 챙기기", -7],
@@ -1166,12 +1166,12 @@ footer a { color: var(--faint); }
   ];
 
   var BUDGET = [
-    ["항공 (왕복 2인)", 700000, "1월 비수기 직항 기준 대략치"],
-    ["숙소 5박", 850000, "나하 1박 + 차탄 2박 + 나하 2박 예산 예시"],
-    ["렌터카 4일 (NOC 포함)", 200000, "예산 예시"],
+    ["항공 (왕복 2인)", 900000, "직항 왕복 2인, 발권 완료 (약 90만 원)"],
+    ["숙소 5박", 870000, "나하 1박 + 차탄 2박 + 나하 2박, 예약 완료 (약 87만 원)"],
+    ["렌터카 4일 (NOC 포함)", 196000, "예약 완료, 약 2.1만 엔 현장 결제"],
     ["주유·고속도로", 80000, ""],
     ["식비", 700000, "2인 5일"],
-    ["입장료", 80000, "슈리성 정전 ¥2,000(2인, 결제 완료) 등"],
+    ["입장료", 30000, "슈리성 정전 ¥2,000(2인, 결제 완료) + 기타 입장 여유분"],
     ["여행자 보험", 60000, "2인"],
     ["eSIM·국제운전면허", 40000, ""],
     ["예비비", 300000, "병원·택시 등"]
@@ -1551,8 +1551,8 @@ footer a { color: var(--faint); }
   }
   function renderPrep() {
     document.getElementById("prepList").innerHTML = PREP.map(function (p, i) {
-    var k = "prep-" + i, on = !!checks[k];
-    return '<li><button class="check" type="button" role="checkbox" aria-checked="' + on + '" aria-label="' + p[1] + '" data-k="' + k + '"></button><span class="when">' + p[0] + "</span><span>" + p[1] + "<br>" + dl(p[2]) + "</span></li>";
+    var k = "prep-" + i, on = (k in checks) ? !!checks[k] : p[0] === "완료";
+    return '<li><button class="check" type="button" role="checkbox" aria-checked="' + on + '" aria-label="' + p[1] + '" data-k="' + k + '"></button><span class="when">' + p[0] + "</span><span>" + p[1] + "<br>" + (p[0] === "완료" ? "" : dl(p[2])) + "</span></li>";
   }).join("");
   }
   renderPrep();
@@ -1564,7 +1564,7 @@ footer a { color: var(--faint); }
   });
   document.getElementById("prepList").addEventListener("click", function (e) {
     var c = e.target.closest(".check"); if (!c) return; var k = c.getAttribute("data-k");
-    checks[k] = !checks[k]; if (!checks[k]) delete checks[k]; save(); c.setAttribute("aria-checked", !!checks[k]);
+    var pi = +k.slice(5), cur = (k in checks) ? !!checks[k] : !!(PREP[pi] && PREP[pi][0] === "완료"); checks[k] = !cur; save(); c.setAttribute("aria-checked", !cur);
   });
 
   /* budget and saved candidate selection */
@@ -1588,7 +1588,7 @@ footer a { color: var(--faint); }
     ["Chatan","Motobu","Onna","Naha"].forEach(function(x){document.getElementById("field"+x).hidden=vis.indexOf(x)<0;});
     document.getElementById("onnaLabel").textContent="온나 호텔 "+onNights+"박 (1박 가격)";
     var fixed=f[1]+lodging.reduce(function(a,b){return a+b[1];},0);
-    var budget=[["항공 (왕복 2인)",f[1],f[0]]].concat(lodging,[["렌터카 4일·NOC 포함",200000,"대여 예산 예시"],["주유·주차·톨비",100000,"추정"],["식사·카페",selection.food,"입력값"],["관광·입장료",100000,"추정"],["육아용품",selection.shopping,"입력값"],["보험·기타 예비비",150000,"보험·통신 등 추정, 의료비 별도"]]);
+    var budget=[["항공 (왕복 2인)",f[1],f[0]]].concat(lodging,[["렌터카 4일·NOC 포함",196000,"예약 완료 · 약 2.1만 엔 현장 결제"],["주유·주차·톨비",100000,"추정"],["식사·카페",selection.food,"입력값"],["관광·입장료",100000,"슈리성 정전 ¥2,000 결제 완료 포함, 나머지 추정"],["육아용품",selection.shopping,"입력값"],["보험·기타 예비비",150000,"보험·통신 등 추정, 의료비 별도"]]);
     var total=budget.reduce(function(sum,b){return sum+b[1];},0);
     document.getElementById("budgetBox").innerHTML=budget.map(function(b){return '<div class="budget-row"><span>'+b[0]+'<small>'+b[2]+'</small></span><span class="amt">'+won(b[1])+'</span></div>';}).join("")+'<div class="budget-row total"><span>총 예상 비용</span><span class="amt">'+won(total)+'</span></div>';
     document.getElementById("totalStat").innerHTML=won(total)+"<small>선택 연동 · 추정</small>";
