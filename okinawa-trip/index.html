@@ -1109,9 +1109,9 @@ footer a { color: var(--faint); }
     PLAN_FOOD.B[1].filter(function (f) { return f[0] === "d4"; }),
     [["d5", "PARCO CITY 식당가·푸드코트", "Urasoe Nishikaigan PARCO CITY", "온나에서 약 50분 · 공항까지 20~25분", "육아용품 쇼핑하면서 점심."], ["d5", "포크타마고 오니기리", "Pork Tamago Onigiri Naha Airport", "나하공항 안", "출국 전 간식."]]);
 
-  /* Reservation needs, checked 2026-12-11 (rurubu, gurunavi, tabelog, gltjp). level: need = 예약 권장/필요, walk = 예약 불가·줄 서기, free = 예약 없이 */
+  /* Reservation needs, checked 2026-12-11 (rurubu, gurunavi, tabelog, gltjp). level: done = 예약 완료, need = 예약 권장/필요, walk = 예약 불가·줄 서기, free = 예약 없이 */
   var RESV = {
-    "슈리사보 미사토우둔": ["need", "<b>예약 완료 (1/17 12:00, 2인 · 반개실·금연 테이블, 좌석만 예약)</b> · 구루나비 온라인 또는 전화 098-894-4177 · 11:00~16:00(금·토 21:00까지)", "https://r.gnavi.co.jp/eg7t58en0000/"],
+    "슈리사보 미사토우둔": ["done", "<b>예약 완료 (1/17 12:00, 2인 · 반개실·금연 테이블, 좌석만 예약)</b> · 구루나비 온라인 또는 전화 098-894-4177 · 11:00~16:00(금·토 21:00까지)", "https://r.gnavi.co.jp/eg7t58en0000/"],
     "차탄 하버 브루어리": ["free", "매일 17:00~22:00 · 일몰 시간대 창가석은 예약 권장", ""], "더 칼리프 키친": ["free", "22:00까지 · 예약 없이", ""],
     "Seaside Cafe Hanon": ["need", "구글 예약 가능 · 09:00~17:00(토·일 08:30~19:00) · 연중무휴", "https://www.google.com/maps/search/?api=1&query=Seaside%20Cafe%20Hanon%20Chatan"],
     "키시모토 식당": ["walk", "예약 불가 · 점심 줄 있음(주차 26대) · 11시 전 도착 권장", ""],
@@ -1142,7 +1142,7 @@ footer a { color: var(--faint); }
   }
   function resvTag(name) {
     var r = RESV[name]; if (!r) return "";
-    var label = r[0] === "need" ? "예약 권장" : r[0] === "walk" ? "예약 불가·웨이팅" : "예약 없이";
+    var label = r[0] === "done" ? "예약 완료" : r[0] === "need" ? "예약 권장" : r[0] === "walk" ? "예약 불가·웨이팅" : "예약 없이";
     return '<div class="resv ' + r[0] + '"><span class="badge ' + (r[0] === "need" ? "todo" : r[0] === "walk" ? "money" : "mom") + '">' + label + "</span> " + r[1] + (r[2] ? ' · <a href="' + r[2] + '" target="_blank" rel="noopener">예약 페이지</a>' : "") + "</div>";
   }
 
