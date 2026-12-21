@@ -13,7 +13,7 @@ section{background:white;border:1px solid #dce4e6;margin-top:17px}section>p,asid
 @media print{body{background:white;font-size:12px}main{width:100%;margin:0}header{background:white;color:#102e36;padding:5px}header p,small{color:#415660}.tools,button,details{display:none!important}section{break-inside:avoid;padding:12px}.layout{grid-template-columns:1.1fr 1fr;gap:15px}.inputs{gap:7px;grid-template-columns:1fr 1fr}.inputs>label,.report p,.value,.info,footer{font-size:12px}.entry,input{padding:1px 3px}input{font-size:14px}.report strong{font-size:20px}.report{padding:9px}.bar{display:none}#rate{break-before:page}}
 </style></head>
 <body><main>
-<a style="display:inline-block;color:#066751;margin-bottom:14px" href="../index.html#platform">← Vision Lab 플랫폼 과정</a>
+<a style="display:inline-block;color:#066751;margin-bottom:14px" id="course-home" href="../index.html">← Vision Lab</a>
 <header><div><small>VISION AI　 /　 ANNUAL PLANNING</small><h1>비전 플랫폼 연간 계획 계산기</h1><p>자동화 목표, 전환 인력, 추론 처리량, 현장 검수 시간을 같은 기준으로 비교합니다.</p></div>
 <div class="tools"><button type="button" id="clear">예시 복원</button><button type="button" id="print">인쇄 · PDF</button></div></header>
 <div class="info"><b>계산 예시</b>　초기 수치는 계획 수립을 위한 가정입니다. 파란 숫자를 바꿔 보세요. 외부 전송이나 자동 저장은 없으며 창을 닫으면 입력값이 사라집니다.</div>
@@ -35,6 +35,8 @@ section{background:white;border:1px solid #dce4e6;margin-top:17px}section>p,asid
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+$('course-home').hash='platform';
+$('course-home').textContent='← Vision Lab 플랫폼 과정';
 const groups={
 cin:[['n','전체 운영 과제',300,'개',1,1],['s','4계열 표준 과제',240,'개',0,1],['e','자동화 적격 과제',120,'개',0,1],['a','올해 검증 완료',0,'개',0,1],['t','목표 커버리지',30,'%',0,1,100]],
 hin:[['f','전담 인원 합계',2,'명',0,.1],['w','남은 순근무주',40,'주',0,.5,52],['p','전환 투입률',20,'%',0,1,100],['d','과제당 전환 공수',2,'인일',.01,.01]],
