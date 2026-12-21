@@ -1,8 +1,8 @@
 # Vision Lab
 
-[학습 홈](https://bjpark-lab.github.io/vision-ai/) · [심화 목차](https://bjpark-lab.github.io/vision-ai/#advanced) · [전체 흐름](https://bjpark-lab.github.io/vision-ai/#flow) · [검출 점수 재생](https://bjpark-lab.github.io/vision-ai/#lab) · [실습 자료 ZIP](https://bjpark-lab.github.io/vision-ai/vision-ai-lab.zip)
+[학습 홈](https://bjpark-lab.github.io/vision-ai/) · [플랫폼 49~80강](https://bjpark-lab.github.io/vision-ai/#platform) · [심화 목차](https://bjpark-lab.github.io/vision-ai/#advanced) · [전체 흐름](https://bjpark-lab.github.io/vision-ai/#flow) · [검출 점수 재생](https://bjpark-lab.github.io/vision-ai/#lab) · [실습 자료 ZIP](https://bjpark-lab.github.io/vision-ai/vision-ai-lab.zip)
 
-합성 이송 장치에서 **동작이 끝났는데도 부품이 남아 있는지** 판단하는 한국어 실습 과정. 전체 48강이다. 기본 24강은 약 13시간, 심화 24강은 약 18시간이다. 수업마다 개념, 실행 명령, 결과 읽기, 확인 문제와 개인 메모가 있다. 진도와 메모는 브라우저에 보관한다. 다른 기기에서는 커리큘럼 화면에서 진도 JSON을 내보내고 가져온다.
+합성 이송 장치에서 **동작이 끝났는데도 부품이 남아 있는지** 판단하는 한국어 실습 과정. 전체 80강이다. 기본 24강은 약 13시간, 심화 24강은 약 18시간, 플랫폼 32강은 약 32시간이다. 수업마다 개념, 실행 명령, 결과 읽기, 확인 문제와 개인 메모가 있다. 진도와 메모는 브라우저에 보관한다. 다른 기기에서는 커리큘럼 화면에서 진도 JSON을 내보내고 가져온다.
 
 기본 과정은 합성 영상과 로그를 쓴다. 심화 과정에서는 개인 학습용 공개 산업 사진도 사용한다. [실습 설치와 데이터 이용 조건](advanced/README.md)을 먼저 확인한다. 어떠한 실제 설비 제어나 메신저 발송도 수행하지 않는다.
 
@@ -20,6 +20,16 @@
 | [37~40](https://bjpark-lab.github.io/vision-ai/#lesson/37) | 주석 검수, 중복 격리, 어려운 정상 학습, 병목 | COCO, 선택 CVAT, Profiler |
 | [41~44](https://bjpark-lab.github.io/vision-ai/#lesson/41) | 배치 지연, 출력 비교, 의미·인스턴스 분할 | ONNX Runtime, U-Net, YOLO Seg |
 | [45~48](https://bjpark-lab.github.io/vision-ai/#lesson/45) | 정상 특징, 카메라 이동, 칼만 필터, 지연 신호 | PatchCore·PaDiM 원리와 센서 결합 |
+| [49~52](https://bjpark-lab.github.io/vision-ai/#lesson/49) | CUDA 시간 측정, 동시성, RTSP, 영상 디코딩 | PyTorch CPU, FFmpeg |
+| [53~56](https://bjpark-lab.github.io/vision-ai/#lesson/53) | Triton 저장소, 동적 배치, 다중 모델, 장치 분할 | ONNX Runtime, 선택 Triton |
+| [57~60](https://bjpark-lab.github.io/vision-ai/#lesson/57) | 정밀도와 지연, 부하 재생, 주기 단축 | NumPy, 서빙 실험실 |
+| [61~64](https://bjpark-lab.github.io/vision-ai/#lesson/61) | YOLO 분류, SegFormer, PatchCore, EfficientAD | CPU 실습 환경과 공개 가중치 |
+| [65~68](https://bjpark-lab.github.io/vision-ai/#lesson/65) | 모델 어댑터, 스냅샷, 표본 추출, 라벨 검증 | Python, 모델 결과 |
+| [69~72](https://bjpark-lab.github.io/vision-ai/#lesson/69) | 드리프트, 등록, 자동 학습, 승격 심사 | Python, MLflow, 선택 Airflow |
+| [73~76](https://bjpark-lab.github.io/vision-ai/#lesson/73) | GPU 할당, 관측, 과제별 할당량, 장애 대응 | Python, 브라우저 |
+| [77~80](https://bjpark-lab.github.io/vision-ai/#lesson/77) | 상태 판정, 읽기 전용 MCP, 승인 모의실험과 종합 검토 | Python, 선택 MCP |
+
+[플랫폼 실행 안내](platform/README.md) · [서빙 실험](https://bjpark-lab.github.io/vision-ai/#serving) · [자동 학습 심사](https://bjpark-lab.github.io/vision-ai/#training) · [설계 문서 4종](platform/templates) · [연간 계획 계산기](https://bjpark-lab.github.io/vision-ai/platform/capacity.html)
 
 [심화 실행 순서](advanced/README.md) · [실제 실행 수치](results/advanced.json) · [48강 최종 검토서](advanced/decision.md)
 
@@ -232,7 +242,7 @@ kind delete cluster --name vision-study
 
 YOLO는 별도의 CPU 학습 실습이다. Kubernetes에서 제공하는 모델은 고정 창 분류기다. 실습용 단일 브로커와 단일 노드의 시험 범위에 상용 인프라의 부하, 고가용성, GPU 추론은 포함되지 않는다.
 
-공개 과정 검사는 배포한 ZIP의 SHA-256을 저장소와 대조한다. Chromium의 1,380, 390, 320 px 화면에서 48개 수업과 기존 24강 기록 유지, 심화 실험, 개인 메모, 진도 저장, 퀴즈, 경보 정책, IoU, 처리 용량, 전체 흐름을 확인한다. 로컬에서 같은 화면을 검사하려면 Playwright를 설치하고 아래 명령을 실행한다.
+공개 과정 검사는 배포한 ZIP의 SHA-256을 저장소와 대조한다. Chromium의 1,380, 390, 320 px 화면에서 80개 수업과 기존 24강 및 48강 기록 유지, 심화 실험, 역할별 경로, 서빙과 자동 학습, 장애 훈련, 설계 문서, 개인 메모, 진도 저장, 퀴즈, 경보 정책, IoU, 처리 용량, 전체 흐름을 확인한다. 로컬에서 같은 화면을 검사하려면 Playwright를 설치하고 아래 명령을 실행한다.
 
 ```bash
 python -m pip install playwright

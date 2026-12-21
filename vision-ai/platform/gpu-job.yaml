@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: vision-device-check
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 120
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+      - name: device
+        image: vision-device-check:local
+        imagePullPolicy: Never
+        command: ["python","-c","import torch; print(torch.cuda.get_device_name(0))"]
+        resources:
+          requests: {cpu: 200m, memory: 512Mi, nvidia.com/gpu: 1}
+          limits: {cpu: "1", memory: 1Gi, nvidia.com/gpu: 1}

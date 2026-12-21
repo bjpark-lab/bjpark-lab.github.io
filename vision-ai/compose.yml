@@ -79,6 +79,7 @@ services:
     ports: ["127.0.0.1:8088:8080"]
     volumes:
       - ./ops/dags:/opt/airflow/dags:ro
+      - ./platform:/opt/airflow/training:ro
       - ./work:/opt/airflow/work:ro
 volumes:
   pg:

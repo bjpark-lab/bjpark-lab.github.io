@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Vision AI 연간 계획 계산기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#142d35;font:15px/1.62 'Pretendard','Malgun Gothic','Noto Sans CJK KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{max-width:1150px;width:93%;margin:36px auto 64px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.05em}h2{font-size:20px;letter-spacing:-.04em}header,section{border-radius:15px;padding:25px 26px}header{background:#113642;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}header p{color:#cce2df;margin-top:7px;font-size:14px}small{color:#9fe5ce;letter-spacing:.12em;font:600 12px/1.6 monospace}.tools{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:1px solid #bed0d2;border-radius:8px;padding:6px 12px;font-weight:600;color:#124343;background:white;cursor:pointer;white-space:nowrap}button:hover{background:#e9fbf3}header button{color:#f3ffff;background:transparent;border-color:#6f999e}header button:hover{background:#275767}button:focus-visible,input:focus-visible{outline:3px solid #82c3b8;outline-offset:2px}
+.info{background:#fff7e5;color:#774008;padding:13px 18px;margin:16px 0;border-radius:9px;font-size:14px}
+section{background:white;border:1px solid #dce4e6;margin-top:17px}section>p,aside p,footer{color:#50636a;font-size:14px;margin-top:5px}.k{margin-right:9px;color:#087461;font:bold 16px monospace}.layout{display:grid;grid-template-columns:1.08fr 1fr;gap:25px;align-items:start;margin-top:18px}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px}.inputs>label{display:flex;flex-direction:column;justify-content:end;gap:4px;font-size:14px;font-weight:550}.entry{display:flex;align-items:center;gap:6px;background:#f6fafc;border:1px solid #d6e1e8;padding:4px 10px 4px 6px;border-radius:7px}input{width:100%;min-width:0;appearance:textfield;background:none;border:0;color:#165e99;font:bold 17px/1.55 'Segoe UI',sans-serif;outline-offset:1px;padding:3px 6px}input::placeholder{font-size:14px;font-weight:500}input:invalid{background:#fff2ef;color:#aa3e2d}.entry span{font-size:12px;color:#586d77;white-space:nowrap}.inputs>.tools{grid-column:1/-1}.report{background:#f0f7f4;padding:16px 19px;border-radius:11px}.report h3{font-size:14px;color:#196651}.report strong{display:block;font-size:26px;line-height:1.3;margin:5px 0 10px;letter-spacing:-.03em}.report p{font-size:14px;margin:8px 0 0;color:#354f58}.value{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:14px;border-top:1px solid #d4e4df}.value b{text-align:right}.report .warning{color:#963e11;font-weight:600}.bar{height:9px;border-radius:5px;background:#d9e6e1;position:relative;margin:14px 0 18px}.bar span{background:#15816f;border-radius:6px;display:block;height:100%}.bar i{position:absolute;width:3px;top:-5px;bottom:-5px;background:#b1530c}.warning{color:#963e11}details{margin-top:15px;color:#52696f;font-size:14px}summary{cursor:pointer;font-weight:650;color:#175d55}details p{margin-top:6px}footer{padding:16px 3px}b{font-weight:680}
+@media(max-width:800px){header{flex-direction:column;align-items:start}.layout{grid-template-columns:1fr;gap:16px}main{width:94%;margin:14px auto}header,section{padding:18px}.inputs{gap:11px}.inputs>label{font-size:13px}.entry{gap:2px;padding:4px}.value{font-size:13px}input{font-size:16px}.report{padding:14px}}
+@media(max-width:355px){.inputs{grid-template-columns:1fr}}
+@page{size:A4;margin:11mm}
+@media print{body{background:white;font-size:12px}main{width:100%;margin:0}header{background:white;color:#102e36;padding:5px}header p,small{color:#415660}.tools,button,details{display:none!important}section{break-inside:avoid;padding:12px}.layout{grid-template-columns:1.1fr 1fr;gap:15px}.inputs{gap:7px;grid-template-columns:1fr 1fr}.inputs>label,.report p,.value,.info,footer{font-size:12px}.entry,input{padding:1px 3px}input{font-size:14px}.report strong{font-size:20px}.report{padding:9px}.bar{display:none}#rate{break-before:page}}
+</style></head>
+<body><main>
+<a style="display:inline-block;color:#066751;margin-bottom:14px" href="../index.html#platform">← Vision Lab 플랫폼 과정</a>
+<header><div><small>VISION AI　 /　 ANNUAL PLANNING</small><h1>비전 플랫폼 연간 계획 계산기</h1><p>자동화 목표, 전환 인력, 추론 처리량, 현장 검수 시간을 같은 기준으로 비교합니다.</p></div>
+<div class="tools"><button type="button" id="clear">예시 복원</button><button type="button" id="print">인쇄 · PDF</button></div></header>
+<div class="info"><b>계산 예시</b>　초기 수치는 계획 수립을 위한 가정입니다. 파란 숫자를 바꿔 보세요. 외부 전송이나 자동 저장은 없으며 창을 닫으면 입력값이 사라집니다.</div>
+<noscript>계산하려면 브라우저에서 JavaScript를 켜세요.</noscript>
+<section><h2><span class="k">01</span>운영 과제 중 몇 개를 자동화할 수 있나</h2><p>연초 운영 과제를 고정합니다. 동일 과제를 여러 카메라에 복제해도 한 번만 셉니다. 표준화와 자동화는 각각 구합니다.</p>
+<div class="layout"><div class="inputs" id="cin"></div><aside class="report" id="co" aria-live="polite"></aside></div>
+<details><summary>집계 조건과 계산식</summary><p>운영 과제는 담당 팀, 판정 목적, 승인 기준이 같은 하나의 출시 단위입니다. 대상 수에는 수동 과제도 포함합니다. 적격 과제는 검수된 학습 데이터, 독립 평가 자료, 지원되는 학습 경로가 준비된 과제입니다. 검증 완료는 올해 해당 경로로 후보 생성과 필수 평가를 마치고 재현 가능한 결과를 등록한 고유 과제입니다. 성능 미달로 기각된 후보도 평가가 유효하면 셉니다. 학습 자체가 실패했거나 평가 자료가 부족하면 제외합니다.</p><p>목표 과제 수는 전체 × 목표율을 올림합니다. 표준화율은 네 계열의 표준 구성으로 과제 판정을 완결하는 비율입니다. 표준 과제와 자동화 적격 과제는 별도 분류입니다.</p></details></section>
+<section><h2><span class="k">02</span>남은 기간에 전환할 수 있는 과제 수</h2><p>공통 기능 개발, 서빙 운영, 장애 대응, 에이전트 실증을 뺀 뒤 개별 과제 전환에 배정할 비율만 넣으세요.</p>
+<div class="layout"><div class="inputs" id="hin"></div><aside class="report" id="ho" aria-live="polite"></aside></div>
+<details><summary>인력 상한 해석</summary><p>전환 가능 인일 = 전담 인원 × 남은 순근무주 × 주 5일 × 전환 투입률입니다. 추가 완료 가능 수는 남은 적격 수와 작업일 기준 가능 수 중 작은 값입니다. 완료 과제 수에 이를 더해 예상 상한을 계산합니다. 평가 대기, GPU 대기와 검수 적체는 별도 제약입니다. 실제 인일은 각 담당자의 작업시간을 합산합니다.</p></details></section>
+<section id="rate"><h2><span class="k">03</span>카메라 확대와 주기 단축을 동시에 반영하면</h2><p>주기적으로 영상을 평가하는 카메라군을 계산합니다. 피크 시간대 동시 활성률과 프레임당 모델 호출 수가 현재와 목표에서 같다고 가정합니다.</p>
+<div class="layout"><div class="inputs" id="gin"></div><aside class="report" id="go" aria-live="polite"></aside></div>
+<details><summary>측정 방법과 계산 범위</summary><p>요청률 = 등록 대수 × 피크 동시 활성률 × 프레임당 호출 수 ÷ 주기(초)입니다. 이벤트형은 피크 구간에 실제 도착한 요청을 따로 집계하세요. 한 GPU당 처리량에는 목표 모델 구성과 입력 크기로 실제 도착 간격을 재생하고 지연·누락 기준을 지킨 최대 지속 요청 수를 입력합니다. 추가 여유율을 이미 반영한 처리량이면 여유율을 0으로 둡니다.</p><p>계산량 기준 대수 = 목표 요청률 ÷ [실측 처리량 × (1 − 여유율)]을 올림한 값입니다. 메모리 상주량, 모델 쏠림, 연결 장애, 장애 대체 용량, CPU 디코딩과 네트워크는 반영하지 않습니다. 전체 구성의 피크 부하 재생을 거쳐야 합니다.</p></details></section>
+<section><h2><span class="k">04</span>현장 검수가 밀리지 않는가</h2><p>중복을 묶은 사건 기준입니다. 의무 검토와 비알림 감사를 먼저 확보하고 남는 시간을 학습용 선별에 배분합니다.</p>
+<div class="layout"><div class="inputs" id="rin"></div><aside class="report" id="ro" aria-live="polite"></aside></div>
+<details><summary>검수 시간 계산식</summary><p>일일 수요 = (의무 검토 + 독립 감사 + 추가 선별) × 건당 분 × (1 + 이중 검수 비율)입니다. 두 번째 검수자의 소요 시간이 같다고 가정합니다. 추가 선별 가능량은 일일 검수 가능 시간을 위 시간으로 나눈 뒤 내림하고 의무 검토와 감사를 차감합니다. 필수 검토가 이미 한도를 넘으면 인력 또는 운영 범위를 재조정하세요.</p></details></section>
+<footer>연간 계획용 근사치입니다. 확인되지 않은 실제 설비 수치, 민감한 영상이나 로그는 넣지 마세요. 사내에서 사용할 때는 조직의 반입 규정을 따르세요.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const groups={
+cin:[['n','전체 운영 과제',300,'개',1,1],['s','4계열 표준 과제',240,'개',0,1],['e','자동화 적격 과제',120,'개',0,1],['a','올해 검증 완료',0,'개',0,1],['t','목표 커버리지',30,'%',0,1,100]],
+hin:[['f','전담 인원 합계',2,'명',0,.1],['w','남은 순근무주',40,'주',0,.5,52],['p','전환 투입률',20,'%',0,1,100],['d','과제당 전환 공수',2,'인일',.01,.01]],
+gin:[['c','현재 카메라',1000,'대',1,1],['b','목표 카메라',3000,'대',1,1],['t0','현재 추론 주기',2,'초',.001,.001],['t1','목표 추론 주기',1,'초',.001,.001],['active','피크 동시 활성률',40,'%',0,.1,100],['calls','프레임당 모델 호출',1.2,'회',.01,.01],['q','실측 처리량 / GPU',null,'요청/s',.01,.01],['reserve','추가 여유율',20,'%',0,1,99]],
+rin:[['must','의무 검토',12,'건/일',0,1],['audit','독립 감사',8,'건/일',0,1],['extra','학습용 추가 선별',16,'건/일',0,1],['time','검수 한 건',2,'분',.01,.01],['sec','이중 검수 비율',25,'%',0,1,100],['budget','팀 전체 검수 가능 시간',75,'분/일',0,1]]
+};
+for(const [id,rows] of Object.entries(groups)){
+ for(const [k,title,val,unit,lo,step,hi] of rows){
+   const el=document.createElement('label');el.htmlFor=k;el.textContent=title;
+   const div=document.createElement('div');div.className='entry';
+   const x=document.createElement('input');x.id=k;x.type='number';x.min=lo;x.max=hi??100000000;x.step=step;x.required=k!=='q';x.value=val??'';x.placeholder='측정 전';x.addEventListener('input',render);
+   let u=document.createElement('span');u.textContent=unit;div.append(x,u);el.append(div);$(id).append(el);
+ }
+}
+function controls(id,items){
+ const box=document.createElement('div');box.className='tools';
+ for(const [str,k,val] of items){const btn=document.createElement('button');btn.textContent=str;btn.onclick=()=>{$(k).value=val;render()};box.append(btn)}
+ $(id).append(box);
+}
+controls('cin',[['목표 30%','t',30],['목표 50%','t',50]]);
+controls('hin',[['1인','f',1],['2인','f',2],['공수 0.5인일','d',.5],['공수 2인일','d',2]]);
+const fmt=(v,k=1)=>v.toLocaleString('ko-KR',{maximumFractionDigits:k});
+const pct=(u,v)=>v===0?'산정 불가':fmt(100*u/v)+'%';
+const title=(label,x)=>'<h3>'+label+'</h3><strong>'+x+'</strong>';
+const line=(k,v)=>'<div class="value"><span>'+k+'</span><b>'+v+'</b></div>';
+const msg=(s,warning=false)=>'<p class="'+(warning?'warning':'')+'">'+s+'</p>';
+const invalid=msg('입력값의 범위와 빈칸을 확인하세요.',true);
+const check=id=>groups[id].every(([k])=>$(k).validity.valid);
+function render(){
+ const z=Object.fromEntries(Object.values(groups).flat().map(([k])=>[k,$(k).valueAsNumber]));
+ const {n,s,e,a,t,f,w,p,d,c,b,t0,t1,active,calls,q,reserve,must,audit,extra,time,sec,budget}=z;
+ const target=Math.ceil(n*t/100),gap=Math.max(0,target-a),pass=check('cin')&&s<=n&&a<=e&&e<=n;
+ $('co').innerHTML=!pass?msg('전체 ≥ 적격 ≥ 검증 완료, 전체 ≥ 표준이 되도록 입력하세요. 전체는 1개 이상, 목표는 0~100%입니다.',true):
+ title('전체 자동화 검증률',pct(a,n)+'　·　'+fmt(a)+' / '+fmt(n)+'개')+
+ line('4계열 표준화율',pct(s,n))+line('적격 과제 내 검증률',pct(a,e))+line('목표 수 / 추가 필요',fmt(target)+'개 / '+fmt(gap)+'개')+
+ (target>e?msg('현재 적격 과제로는 목표에 '+fmt(target-e)+'개 부족합니다. 자료와 지원 경로부터 확보하세요.',true):msg('현재 적격 과제의 최대 커버리지는 '+pct(e,n)+'입니다.'));
+ const days=f*w*5*p/100;
+ const possible=Math.min(e,a+Math.floor(days/d+1e-9));
+ $('ho').innerHTML=!pass||!check('hin')?invalid:
+ title('인력과 적격 수를 반영한 연말 상한',fmt(possible)+'개　·　'+pct(possible,n))+
+ '<div class="bar" role="img" aria-label="연말 상한 '+pct(possible,n)+' 목표 '+t+'%"><span style="width:'+possible*100/n+'%"></span><i style="left:calc('+t+'% - 1px)"></i></div>'+
+ line('전환에 쓸 수 있는 시간',fmt(days,2)+' 인일')+line('목표에 필요한 추가 시간',fmt(gap*d,2)+' 인일')+
+ line('목표 달성을 위한 건당 공수 상한',gap?fmt(days/gap,3)+' 인일':'이미 달성')+
+ msg(possible<target?'목표선까지 '+fmt(target-possible)+'개 부족합니다. 적격 수와 처리 여력을 각각 점검하세요.':'가정한 범위에서 목표 수가 확보됩니다. 검수와 GPU 대기는 별도로 확인하세요.',possible<target);
+ const r0=c*active/100*calls/t0,r1=b*active/100*calls/t1;
+ $('go').innerHTML=!check('gin')?invalid:
+ title('목표 피크 요청률',fmt(r1,3)+' 요청/s')+line('현재 피크 요청률',fmt(r0,3)+' 요청/s')+line('현재 대비 부하',r0?fmt(r1/r0,2)+'배':'산정 불가')+
+ line('계산량 기준 GPU 대수',Number.isFinite(q)?fmt(Math.ceil(r1/(q*(1-reserve/100))))+'대':'실측 필요')+
+ msg(Number.isFinite(q)?'가중치 구성과 도착 패턴이 바뀌면 다시 측정하세요. 메모리와 장애 대체 용량을 별도로 확인합니다.':'같은 모델 구성으로 지연·누락 기준을 지키는 GPU당 지속 처리량을 측정해야 합니다.');
+ const per=time*(1+sec/100),cap=Math.floor(budget/per+1e-9),left=cap-must-audit,req=per*(must+audit+extra);
+ $('ro').innerHTML=!check('rin')?invalid:
+ title('하루 검수 수요 / 확보 시간',fmt(req,2)+' / '+fmt(budget)+'분')+line('검수 처리 한도',fmt(cap)+'건/일')+line('추가 선별 가능량',fmt(Math.max(0,left))+'건/일')+line('예상 미처리 증가',fmt(Math.max(0,extra-left))+'건/일')+
+ msg(left<0?'의무 검토와 감사부터 하루 '+fmt(-left)+'건 초과합니다.':left<extra?'선별을 하루 '+fmt(extra-left)+'건 줄이거나 검수 시간을 추가하세요.':'현재 가정에서 검수 시간이 충분합니다. 교대별 편차는 따로 확인하세요.',left<extra);
+}
+$('clear').onclick=()=>{for(const [k,,v] of Object.values(groups).flat())$(k).value=v??'';render()};
+$('print').onclick=()=>window.print();render();
+</script></body></html>

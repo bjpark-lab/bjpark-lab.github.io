@@ -4,8 +4,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const base='https://github.com/bjpark-lab/bjpark-lab.github.io/blob/main/vision-ai/';
 const modules=['시스템 이해','영상과 데이터','모델 개발','이벤트와 저장소','배치와 서비스','평가와 확장','OpenCV와 좌표','CNN과 YOLO','산업 사진 실험','검수와 재학습','추론과 분할','이상과 추적'];
 const chapters=['시스템 경계와 첫 실행','영상 수집과 전처리','탐지 모델 학습과 평가','이벤트 전달과 저장','모니터링과 배포','운영 검증과 종합 실험','OpenCV 영상 전처리','CNN과 YOLO 내부 구조','산업 표면 결함 실험','주석 검수와 모델 검증','추론 최적화와 분할','이상 탐지와 상태 추정'];
-const lesson=window.LESSONS.concat(window.DEEP), data=window.REPLAY, key='vision-lab.learn.1';
-const nav=[['home','홈'],['study','커리큘럼'],['flow','전체 흐름'],['lab','실험실'],['code','실습 코드']];
+modules.push('GPU와 수집','다중 모델 서빙','성능과 용량','모델 4계열','데이터와 라벨','자동 학습','운영과 장애','상태와 승인');
+chapters.push('GPU와 영상 수집 경로','다중 모델 서빙과 배치','정밀도와 처리 용량 설계','분류·분할과 정상 기반 학습','공통 계약과 라벨 품질','자동 학습과 배포 심사','공용 GPU와 장애 대응','에이전트와 설계 검토');
+const lesson=window.LESSONS.concat(window.DEEP,window.PLATFORM), data=window.REPLAY, key='vision-lab.learn.1';
+const nav=[['home','홈'],['study','커리큘럼'],['platform','플랫폼'],['flow','전체 흐름'],['lab','실험실'],['code','실습 코드']];
 const experiments=[['lab','경보 정책'],['iou','박스 IoU'],['capacity','처리 용량']];
 const valid=n=>Number.isInteger(n)&&n>=1&&n<=lesson.length;
 let state={done:[],last:1,notes:{},correct:[]}, step=0, toastTimer, active=0, storageOK=true;
@@ -18,14 +20,14 @@ const href=(path,str,cl='')=>`<a class="${cl}" href="#${path}">${str}</a>`;
 const ext=(url,label,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 const src=f=>ext(base+f,f,'file');
 const sub=(k,t,d)=>`<div class="title"><small>${k}</small><h1>${t}</h1><p>${d}</p></div>`;
-const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=48a" download>실습 자료 받기 ↓</a>`;
+const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80b" download>실습 자료 받기 ↓</a>`;
 const tabs=(list,p)=>`<div class="tabs">${list.map(([k,t])=>href(k,t,p===k?'sel':'')).join('')}</div>`;
 const bridge=n=>href('lesson/'+n,`${pad(n)}강　${lesson[n-1][0]} →`,'textlink');
 const progress=()=>`<div class="progress"><i style="width:${state.done.length/lesson.length*100}%"></i></div>`;
 function grid(filter='',section='all'){
  let s='';
  chapters.forEach((name,i)=>{
- if(section==='deep'&&i<6||section==='start'&&i>=6)return;
+ if(section==='platform'&&i<12||section==='deep'&&(i<6||i>=12)||section==='start'&&i>=6)return;
  const sub=lesson.slice(i*4,i*4+4).map((a,j)=>[a,i*4+j+1]).filter(([a,n])=>[name,modules[i],n+'강',...a].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
  if(!sub.length)return;
  s+=`<article class="module"><div class="mhead"><small>PART ${pad(i+1)}</small><span>${lesson.slice(4*i,4*i+4).filter((_,j)=>done(i*4+j+1)).length} / 4</span></div><h3>${name}</h3>${sub.map(([a,n])=>href('lesson/'+n,`<b>${done(n)?'✓':pad(n)}</b><span>${a[0]}</span><em>${a[16]}분</em>`,'row '+(done(n)?'finished':''))).join('')}</article>`;
@@ -34,19 +36,22 @@ function grid(filter='',section='all'){
 }
 function dashboard(){
  const n=next();
- return `<section class="hero"><div class="intro"><small>VISION LAB　/　01–48</small><h1>설비 이상 감지<br>실습 노트</h1><p>이송이 끝났는데 부품이 남아 있다면?<br>카메라 영상과 설비 로그로 이상을 찾고,<br class="onlybig"> 탐지 모델을 학습해 직접 배포해 봅니다.</p><div class="buttons">${href('lesson/'+n,!state.done.length&&n===1?'첫 수업 시작하기　→':'학습 이어가기　→','btn bright')}${href('lab','경보 실험 해보기','btn ghost')}</div></div><figure><img src="conveyor.svg" alt="카메라가 이송 구역의 부품을 찾는 실습 개념도"><figcaption><i></i> 합성 시나리오　 /　 A16　 /　 1,000 ms</figcaption></figure></section>
- <section class="resume"><div><small>MY PROGRESS</small><b>${state.done.length} <span>/ 48 강</span></b></div><div class="resumebody"><div><span>${state.done.length===lesson.length?'전체 학습 완료':`다음 수업　${pad(n)}　${lesson[n-1][0]}`}</span><strong>${Math.round(state.done.length/lesson.length*100)}%</strong></div>${progress()}</div>${href('study','진도 관리　↗','textlink')}</section>
+ return `<section class="hero"><div class="intro"><small>VISION LAB　/　01–80</small><h1>설비 이상 감지<br>실습 노트</h1><p>이송이 끝났는데 부품이 남아 있다면?<br>카메라 영상과 설비 로그로 이상을 찾고,<br class="onlybig"> 탐지 모델을 학습해 직접 배포해 봅니다.</p><div class="buttons">${href('lesson/'+n,!state.done.length&&n===1?'첫 수업 시작하기　→':'학습 이어가기　→','btn bright')}${href('lab','경보 실험 해보기','btn ghost')}</div></div><figure><img src="conveyor.svg" alt="카메라가 이송 구역의 부품을 찾는 실습 개념도"><figcaption><i></i> 합성 시나리오　 /　 A16　 /　 1,000 ms</figcaption></figure></section>
+ <section class="resume"><div><small>MY PROGRESS</small><b>${state.done.length} <span>/ 80 강</span></b></div><div class="resumebody"><div><span>${state.done.length===lesson.length?'전체 학습 완료':`다음 수업　${pad(n)}　${lesson[n-1][0]}`}</span><strong>${Math.round(state.done.length/lesson.length*100)}%</strong></div>${progress()}</div>${href('study','진도 관리　↗','textlink')}</section>
+ <div class="deep-entry p-entry"><div><small>PLATFORM　 /　 49–80</small><h2>비전 플랫폼 설계 실습</h2><p>카메라 요청이 한꺼번에 들어오면 어떤 일이 생길까요? 배치와 GPU 수를 바꾸며 판정 지연을 확인하세요.</p></div><div class="buttons">${href('platform','역할별 학습 경로 →','btn bright')}${href('serving','서빙 실험','btn ghost')}</div></div>
  <div class="deep-entry"><div><small>ADVANCED　 /　 25–48</small><h2>산업 사진으로 모델 검증하기</h2><p>작은 흠집을 찾고, 오탐을 추적하고, 센서가 고장 났을 때의 경보를 비교합니다.</p></div>${href('advanced','심화 과정 보기 →','btn')}</div>
  <div class="heading"><div><small>FOUNDATIONS　 /　 01–24</small><h2>기본 과정</h2></div><span>6개 파트　/　약 13시간</span></div>
  <div class="grid">${grid('','start')}</div>
  <div class="heading"><div><small>ADVANCED　 /　 25–48</small><h2>심화 과정</h2></div><span>6개 파트　/　약 18시간</span></div>
  <div class="grid">${grid('','deep')}</div>
+ <div class="heading"><div><small>PLATFORM　 /　 49–80</small><h2>플랫폼 과정</h2></div>${href('platform','학습 경로와 도구 →','textlink')}</div>
+ <div class="grid">${grid('','platform')}</div>
  <div class="footerline"><div><h3>로컬 실습 준비</h3><p>기본 과정은 Python과 CPU로 실행합니다. YOLO와 운영 도구는 필요한 수업에서 추가합니다.</p></div>${zip}</div>`;
 }
 function course(advanced=false){
  if(advanced){
-   const n=state.last>=25&&!done(state.last)?state.last:lesson.findIndex((a,i)=>i>=24&&!done(i+1))+1||25;
-   const completed=state.done.filter(i=>i>=25).length;
+   const n=state.last>=25&&state.last<=48&&!done(state.last)?state.last:lesson.findIndex((a,i)=>i>=24&&i<48&&!done(i+1))+1||25;
+   const completed=state.done.filter(i=>i>=25&&i<=48).length;
    return sub('ADVANCED　 /　 25–48','심화 과정','24개 실습 · 약 18시간. 25강부터 순서대로 진행하거나 33강에서 산업 사진 분석을 바로 시작하세요.')+
    `<section class="manage"><div><b>심화 완료 ${completed} / 24</b><div class="progress"><i style="width:${completed/24*100}%"></i></div></div><div class="buttons">${href('lesson/'+n,pad(n)+'강 '+(completed===24?'다시 보기':'시작하기')+' →','btn')}${href('code','설치와 코드','btn white')}${href('study','전체 진도','textlink')}</div></section>
    <div class="paths">${[[36,'검증 오탐 조사','임계값을 바꿔 보는 64장'],[43,'분할 결과 읽기','최소 면적과 미검의 관계'],[48,'센서 고장 재생','종료 로그가 늦는다면?']].map(([i,t,d])=>href('lesson/'+i,`<small>${i}강　 /　브라우저 실험</small><b>${t} ↗</b><span>${d}</span>`)).join('')}</div>
@@ -54,9 +59,9 @@ function course(advanced=false){
    <div class="grid" id="catalog">${grid('','deep')}</div>
    <div class="footerline"><div><h3>실습 환경</h3><p>합성 예제와 참조 결과가 들어 있습니다. 산업 사진과 가중치는 개인 실습 환경에서 별도로 받습니다.</p></div>${zip}</div>`;
  }
- return sub("COURSE　/　48 LESSONS","커리큘럼","회차를 순서대로 진행하거나 궁금한 도구부터 찾아보세요. 수업마다 예제, 실행 명령과 확인 문제가 있습니다.")+
- `<section class="manage"><div><b>완료 ${state.done.length} / 48　·　정답 ${state.correct.length} / 48</b>${progress()}</div><div class="buttons"><button id="backup" class="btn white">진도 내보내기</button><button class="btn white" id="restore">가져오기</button><input type="file" accept=".json,application/json" id="file" hidden></div></section>
- <div class="deep-jump">${href('advanced','25~48강 심화 과정만 보기 →','textlink')}</div>
+ return sub("COURSE　/　80 LESSONS","커리큘럼","회차를 순서대로 진행하거나 궁금한 도구부터 찾아보세요. 수업마다 예제, 실행 명령과 확인 문제가 있습니다.")+
+ `<section class="manage"><div><b>완료 ${state.done.length} / 80　·　정답 ${state.correct.length} / 80</b>${progress()}</div><div class="buttons"><button id="backup" class="btn white">진도 내보내기</button><button class="btn white" id="restore">가져오기</button><input type="file" accept=".json,application/json" id="file" hidden></div></section>
+ <div class="deep-jump p-jumps">${href('platform','49~80강 플랫폼 과정과 역할별 경로 →','textlink')}${href('advanced','25~48강 심화 과정만 보기 →','textlink')}</div>
  <input id="filter" type="search" aria-label="수업 검색" placeholder="수업 검색　 예) Kafka, 검출, ROI, 시각 정렬">
  <div class="grid" id="catalog">${grid()}</div>`;
 }
@@ -81,16 +86,16 @@ function reader(n){
  let answers=[a,b,c],right=(7*n+1)%3;
  answers=answers.slice(3-right).concat(answers.slice(0,3-right));
  let other=kind==='code'?'실습 환경':kind==='flow'?'전체 흐름':experiments.find(x=>x[0]===kind)[1]+' 실험';
- return `<div class="reader"><aside>${href('study','←　전체 커리큘럼','textlink')}<p>${state.done.length} / 48강 완료</p>${progress()}${chapters.map((v,i)=>`<details ${i===group?'open':''}><summary>${pad(i+1)}　${modules[i]}</summary>${lesson.slice(i*4,i*4+4).map((r,j)=>{const idx=i*4+j+1;return href('lesson/'+idx,`<span>${done(idx)?'✓':pad(idx)}</span> ${r[0]}`,n===idx?'selected':'')}).join('')}</details>`).join('')}</aside>
+ return `<div class="reader"><aside>${href('study','←　전체 커리큘럼','textlink')}<p>${state.done.length} / 80강 완료</p>${progress()}${chapters.map((v,i)=>`<details ${i===group?'open':''}><summary>${pad(i+1)}　${modules[i]}</summary>${lesson.slice(i*4,i*4+4).map((r,j)=>{const idx=i*4+j+1;return href('lesson/'+idx,`<span>${done(idx)?'✓':pad(idx)}</span> ${r[0]}`,n===idx?'selected':'')}).join('')}</details>`).join('')}</aside>
  <article class="article">
- <div class="breadcrumbs">${n>=25?href('advanced','심화 과정'):href('study','커리큘럼')} / ${chapters[group]}</div>
+ <div class="breadcrumbs">${n>=49?href('platform','플랫폼 과정'):n>=25?href('advanced','심화 과정'):href('study','커리큘럼')} / ${chapters[group]}</div>
  <small>LESSON　${pad(n)}　 /　${min}분</small><h1>${title}</h1><div class="prompt">${q}</div>
  <div class="words"><p>${p1}</p><p>${p2}</p><p>${p3}</p></div>
  <div class="inlinks">${href(kind,other+' 열기　↗','textlink')}${ext(url,'참고 자료','textlink')}</div>
  <div class="practice"><small>HANDS-ON</small><h2>직접 해보기</h2><p>${task}</p>
- <div class="where">${n>=25?requirementsFor(n):n===1?'터미널 준비는 03강에서 진행합니다.':n===3?'압축을 푼 vision-ai 폴더에서 시작하세요.':n>=13&&n<=18?'Docker 실습은 13강의 초기 설정을 먼저 확인하세요.':'03강을 마친 뒤 vision-ai 폴더와 가상환경에서 실행하세요.'} ${href('code','설치 안내 ↗')}</div>
+ <div class="where">${n>=49?platformEnv(n):n>=25?requirementsFor(n):n===1?'터미널 준비는 03강에서 진행합니다.':n===3?'압축을 푼 vision-ai 폴더에서 시작하세요.':n>=13&&n<=18?'Docker 실습은 13강의 초기 설정을 먼저 확인하세요.':'03강을 마친 뒤 vision-ai 폴더와 가상환경에서 실행하세요.'} ${href('code','설치 안내 ↗')}</div>
  ${block(cmd)}<p class="ex"><b>확인할 결과</b>　${expected}</p>${src(file)}</div>
- ${n===10?trial():n>=25?deepWidget(n):''}
+ ${n===10?trial():n>=49?platformLesson(n):n>=25?deepWidget(n):''}
  <div class="quiz"><small>CHECK　 /　01</small><h3>${quiz}</h3>${answers.map((v,i)=>`<button class="choice" data-right="${Number(i===right)}"><b>${'ABC'[i]}</b>${v}</button>`).join('')}<p id="answer" aria-live="polite">${state.correct.includes(n)?'지난번에 맞힌 문제입니다. 다시 풀어 보세요.':''}</p><template id="explain">${exp}</template></div>
  <details class="notes" ${state.notes[n]?'open':''}><summary>학습 메모　${state.notes[n]?'저장됨':''}</summary><textarea id="memo" maxlength="3000" aria-label="개인 학습 메모" placeholder="측정한 값과 다음에 확인할 점을 적어 보세요. 기밀 정보는 입력하지 마세요.">${esc(state.notes[n]||'')}</textarea><span>현재 브라우저에만 저장됩니다. 커리큘럼에서 내보낼 수 있습니다.</span></details>
  <div class="bottomnav">${href(n>1?'lesson/'+(n-1):'study',n>1?'← 이전':'목차','btn white')}<button class="btn" id="complete">${done(n)?'✓ 완료 해제':'학습 완료'}</button>${href(n<lesson.length?'lesson/'+(n+1):'study',n<lesson.length?'다음 →':'진도 보기','btn white')}</div></article></div>`;
@@ -108,7 +113,7 @@ function trial(){
  <div class="inlinks">${href('lab','두 모델의 검증 점수 비교 →','textlink')}${src('results/yolo-cpu.json')}</div></section>`
 }
 function bindReader(n){
- if(n>=25)bindDeep(n);
+ if(n>=25&&n<=48)bindDeep(n);
  const cur=Q('aside .selected'),pane=Q('aside');
  if(cur.offsetTop+cur.offsetHeight>pane.clientHeight)pane.scrollTop=Math.max(0,cur.offsetTop-pane.clientHeight*.55);
  QA('.choice').forEach(el=>el.onclick=()=>{
@@ -123,7 +128,7 @@ function bindReader(n){
  if(done(n)){state.done=state.done.filter(x=>x!==n)}
  else{state.done.push(n)}
  save();let y=window.scrollY;Q('#complete').textContent=done(n)?'✓ 완료 해제':'학습 완료';
- Q('aside p').textContent=state.done.length+' / 48강 완료';Q('aside .progress i').style.width=(state.done.length/lesson.length*100)+'%';Q('aside .selected span').textContent=done(n)?'✓':pad(n);window.scrollTo(0,y);toast(`${state.done.length}강 완료　/　48강`)
+ Q('aside p').textContent=state.done.length+' / 80강 완료';Q('aside .progress i').style.width=(state.done.length/lesson.length*100)+'%';Q('aside .selected span').textContent=done(n)?'✓':pad(n);window.scrollTo(0,y);toast(`${state.done.length}강 완료　/　80강`)
  }
 }
 const pathData=[
@@ -154,7 +159,7 @@ const get=id=>+Q('#'+id).value;
 const indicate=(id,value)=>Q('#'+id+'Out').textContent=value;
 const stats=list=>`<div class="stats">${list.map(([v,t])=>`<div><span>${t}</span><strong>${v}</strong></div>`).join('')}</div>`;
 function labs(p){
- let head=sub('INTERACTIVE　 /　PLAYGROUND','가상 실험실','설치 없이 값을 바꾸며 결과를 비교하세요. 브라우저에서는 합성 데이터와 계산식만 사용합니다.')+tabs(experiments,p);
+ let head=sub('INTERACTIVE　 /　PLAYGROUND','가상 실험실','설치 없이 값을 바꾸며 결과를 비교하세요. 브라우저에서는 합성 데이터와 계산식만 사용합니다.')+`<div class="p-jumps p-shortcuts">${href('serving','GPU 대기열 실험 →','textlink')}${href('training','자동 학습 심사 →','textlink')}${href('faults','장애 훈련 →','textlink')}${planLink()}</div>`+tabs(experiments,p);
  if(p==='lab')return head+
  `<div class="simgrid"><section class="panel"><small>01　 /　POLICY</small><h2>경보 조건</h2>${window.YOLO_VAL?'<label class="modelpick">탐지 모델<select id="detector"><option value="base">고정 창 분류기</option><option value="yolo">YOLO11n</option></select></label>':''}${slider('th','검출 점수 문턱',.05,1,.8,.01)}${slider('k','연속 검출 횟수',1,4,2)}<label class="check"><input id="gate" type="checkbox" checked> END 로그가 온 뒤부터 판정</label><button class="btn white" id="reset">기본값 복원</button></section>
  <section class="panel"><small>02　 /　VALIDATION</small><h2>24개 사이클의 결과</h2><div id="stat" aria-live="polite"></div><div id="events" class="events"></div><div class="legend"><b>● 적시</b><b>▲ 가성</b><b>× 지연·미검</b><b>– 정상</b></div></section></div>
@@ -203,8 +208,9 @@ function drawLab(p){
 }
 const files=[['기본 실습','lab/scene.py','lab/media.py','lab/storage.py','lab/audit.py'],['모델 개발','lab/detector.py','lab/run.py','lab/yolo_lab.py','lab/anomaly.py','lab/compare.py','lab/test_lab.py'],['이벤트와 저장소','compose.yml','ops/replay.py','ops/init.sql','ops/search.json','ops/analytics.sql'],['서비스 운영','lab/api.py','Dockerfile','ops/k8s.yaml','ops/dags/vision_audit.py','ops/boards/inspection.json','capstone.md']];
 files.push(['심화 실습과 평가','advanced/README.md','advanced/decision.md','advanced/requirements.txt','results/advanced.json','advanced/optics.py','advanced/detection.py','advanced/surface.py','advanced/features.py','advanced/experiment.py'],['주석과 모델 확장','advanced/labels.py','advanced/runtime.py','advanced/masks.py','advanced/anomaly_maps.py','advanced/motion.py','tests/check_advanced.py']);
+files.push(['서빙과 장치','platform/README.md','platform/requirements.txt','platform/serving.py','platform/load_lab.py','platform/gpu-job.yaml'],['학습과 승인','platform/models.py','platform/anomaly.py','platform/adapters.py','platform/pipeline.py','platform/registry.py','ops/dags/vision_train.py'],['운영 실습','platform/operations.py','platform/evidence_mcp.py','tests/check_platform.py']);
 function codepage(){
- return sub('QUICK START　 /　WSL · LINUX','실습 코드','기본과 심화 과정은 같은 폴더를 사용합니다. 전체 자료를 받아 압축을 풀거나 Git으로 이 폴더만 가져오세요.')+
+ return sub('QUICK START　 /　WSL · LINUX','실습 코드','기본, 심화, 플랫폼 과정은 같은 폴더를 사용합니다. 전체 자료를 받아 압축을 풀거나 Git으로 이 폴더만 가져오세요.')+
  `<div class="buttons">${zip}${ext(base+'README.md','전체 실행 안내','btn white')}${ext('https://github.com/bjpark-lab/bjpark-lab.github.io/actions/workflows/vision-lab-check.yml','통합 테스트 기록','btn white')}</div>
  <section class="panel code"><h2>01　작업 폴더 준비</h2><p>ZIP을 받았다면 압축을 푼 vision-ai 폴더에서 02로 넘어갑니다. Git으로 받으려면 새 작업 폴더에서 아래를 실행하세요.</p>
  ${block('git clone --depth 1 --filter=blob:none --sparse https://github.com/bjpark-lab/bjpark-lab.github.io.git vision-study\ncd vision-study\ngit sparse-checkout set vision-ai\ncd vision-ai')}
@@ -216,17 +222,24 @@ function codepage(){
  ${block('python3.12 -m venv .venv-deep\nsource .venv-deep/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1\npython -m pip install -r advanced/requirements.txt\npython lab/run.py all\npython advanced/optics.py 25')}
  <p>33강부터 개인 학습용 KolektorSDD 원본과 공개 ResNet18 가중치를 별도로 사용합니다. 사내 영상, 로그와 계정 정보는 올리지 마세요. 설치 없이 36·43·47·48강의 결과를 브라우저에서 탐색할 수 있습니다.</p>
  <div class="jump">${href('advanced','심화 목차 →','textlink')}${ext(base+'advanced/README.md','단계별 실행 안내','textlink')}${ext(base+'advanced/decision.md','최종 검토서','textlink')}</div></section>
+ <section class="panel code advanced-code"><small>PLATFORM　 /　 49–80</small><h2>05　플랫폼 실습 준비</h2>
+ <p>먼저 vision-ai 폴더에서 추가 패키지 없이 요청 재생과 후보 평가를 실행하세요. 80강은 요약을 work/platform/review.json에 저장합니다.</p>
+ ${block('python platform/load_lab.py --burst\npython platform/pipeline.py 71\npython platform/operations.py 80\npython tests/check_platform.py')}
+ <p>CPU 모델, ONNX, 로컬 MLflow와 MCP는 별도 가상환경에서 실행합니다. 패키지와 가중치를 받을 수 있는 개인 학습 환경을 사용하세요. 51~52강은 FFmpeg, 63~64강은 공개 가중치가 필요합니다.</p>
+ ${block('python3.12 -m venv .venv-platform\nsource .venv-platform/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.9.1 torchvision==0.24.1\npython -m pip install -r platform/requirements.txt\npython platform/serving.py repo')}
+ <div class="p-jumps">${href('platform','역할별 학습 →','textlink')}${ext(base+'platform/README.md','플랫폼 실행 안내','textlink')}${href('resources','설계 문서 4종 →','textlink')}</div></section>
  <div class="heading"><h2>파일별 소스</h2></div><section class="grid files">${files.map(([label,...items])=>`<div class="panel"><h3>${label}</h3>${items.map(src).join('')}</div>`).join('')}</section>`;
 }
 function render(){
- const id=location.hash.slice(1),[k,num]=id.split('/'), p=nav.some(x=>x[0]===k)||['lab','iou','capacity','lesson','advanced'].includes(k)?k:'home';
- let n=valid(+num)?+num:1, route=p==='lesson'||p==='advanced'?'study':['iou','capacity'].includes(p)?'lab':p;
+ const id=location.hash.slice(1),[k,num]=id.split('/'), p=platformRoute(k)||nav.some(x=>x[0]===k)||['lab','iou','capacity','lesson','advanced'].includes(k)?k:'home';
+ let n=valid(+num)?+num:1, route=platformRoute(p)||p==='lesson'&&n>=49?'platform':p==='lesson'||p==='advanced'?'study':['iou','capacity'].includes(p)?'lab':p;
  Q('#nav').innerHTML=nav.map(([s,v])=>href(s,v,s===route?'current':'')).join('');
  const main=Q('#main');
- main.innerHTML=(p==='home'?dashboard():p==='advanced'?course(true):p==='study'?course():p==='flow'?flow():p==='lesson'?reader(n):p==='code'?codepage():labs(p));
+ main.innerHTML=(platformRoute(p)?platformPage(p):p==='home'?dashboard():p==='advanced'?course(true):p==='study'?course():p==='flow'?flow():p==='lesson'?reader(n):p==='code'?codepage():labs(p));
+ if(platformRoute(p))bindPlatform(p);
  if(p==='lesson')bindReader(n);
  if(p==='study'||p==='advanced')studyControls(p==='advanced');
- if(p==='flow')showStage(step);
+ if(p==='flow'){showStage(step);Q('main .title').insertAdjacentHTML('beforeend',href('architecture','플랫폼 구조와 장애 보기 →','textlink'))}
  if(experiments.some(v=>v[0]===p)){
  QA('main input,main select').forEach(el=>el.oninput=()=>drawLab(p));
  if(p==='lab')Q('#reset').onclick=()=>{if(Q('#detector'))Q('#detector').value='base';Q('#th').value=.8;Q('#k').value=2;Q('#gate').checked=true;drawLab(p)};

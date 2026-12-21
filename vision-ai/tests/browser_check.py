@@ -41,7 +41,7 @@ with sync_playwright() as pw:
             diff=pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
             assert diff<=1,("overflow",w,page,diff)
         fit('home')
-        assert pg.locator('.module a.row').count()==48
+        assert pg.locator('.module a.row').count()==80
         pg.locator('a[href="#lab"]').last.click()
         pg.locator('#detector').wait_for()
         def check(t,f):
@@ -111,7 +111,7 @@ with sync_playwright() as pw:
             pg.locator(selector).evaluate("(v,a)=>{v.value=a;v.dispatchEvent(new Event('input'))}",value)
         def numbers():
             return pg.locator('.d-numbers b').all_inner_texts()
-        for i in range(1,49):
+        for i in range(1,81):
             pg.goto(URL+'#lesson/'+str(i))
             pg.wait_for_function("n=>document.querySelector('article small')?.textContent.includes('LESSON　'+n)",arg=str(i).zfill(2))
             assert pg.locator('.choice').count()==3
@@ -145,6 +145,100 @@ with sync_playwright() as pw:
                 pg.select_option('#dK','4')
                 assert '1500' in pg.locator('#deep-out').inner_text()
             fit(i)
+        # Finish the old 48 lessons and resume the platform track.
+        pg.evaluate("""()=>localStorage.setItem('vision-lab.learn.1',JSON.stringify({
+          done:Array.from({length:48},(_,i)=>i+1),last:48,notes:{48:'유지'},correct:[10]
+        }))""")
+        pg.goto(URL+'#home')
+        pg.reload()
+        pg.locator('.resume').wait_for()
+        assert '49' in pg.locator('.resumebody').inner_text()
+        pg.goto(URL+'#lesson/48')
+        pg.locator('.bottomnav a[href="#lesson/49"]').click()
+        pg.locator('a[href="#lesson/50"].btn').wait_for()
+        pg.locator('.choice[data-right="1"]').click()
+        pg.locator('#complete').click()
+        assert pg.evaluate("""()=>{const s=JSON.parse(localStorage.getItem('vision-lab.learn.1'));
+          return s.done.length===49&&s.notes['48']==='유지'&&s.correct.includes(49)}""")
+        pg.goto(URL+'#platform')
+        pg.locator('#track').wait_for()
+        assert pg.locator('#catalog .row').count()==32
+        for i in range(4):
+            pg.locator(f'[data-track="{i}"]').click()
+            assert pg.locator('.p-steps a').count()>=10
+            fit('track')
+        pg.locator('#filter').fill('Triton')
+        assert pg.locator('#catalog a[href="#lesson/53"]').count()==1
+        pg.goto(URL+'#serving')
+        pg.locator('#cameraCount').wait_for()
+        assert '31 ms' in pg.locator('#gpuResults').inner_text()
+        pg.locator('#burst').click()
+        assert '88 / 600' in pg.locator('#cameraCount').inner_text()
+        assert '504 ms' in pg.locator('#gpuResults').inner_text()
+        assert '2560건' in pg.locator('#gpuResults').inner_text()
+        if w==1380:
+            with pg.expect_download() as download:pg.locator('#exportGpu').click()
+            assert len(download.value.path().read_text().splitlines())==3001
+        pg.locator('#spread').click()
+        pg.locator('#half').click()
+        assert '1630건' in pg.locator('#gpuResults').inner_text()
+        change('#g-gpus',3)
+        assert '23 ms' in pg.locator('#gpuResults').inner_text()
+        pg.locator('#resetGpu').click()
+        assert pg.locator('#queueGraph svg').count()==1
+        fit('serving')
+        pg.goto(URL+'#training')
+        pg.locator('#gateCode').wait_for()
+        assert pg.locator('#gateCode').inner_text()=='REQUEST_REVIEW'
+        pg.locator('[data-preset="1"]').click()
+        assert 'REJECT' in pg.locator('#promote').inner_text()
+        change('#allowFP',3)
+        assert 'SHADOW_ONLY' in pg.locator('#promote').inner_text()
+        pg.locator('#newMiss').check()
+        assert 'REJECT' in pg.locator('#promote').inner_text()
+        pg.locator('#t-quality').uncheck()
+        assert pg.locator('#gateCode').inner_text()=='CHECK_INPUT'
+        pg.locator('#t-critical').check()
+        assert pg.locator('#gateCode').inner_text()=='REVIEW_CRITICAL'
+        fit('training')
+        pg.goto(URL+'#architecture')
+        for i in range(8):
+            pg.locator(f'[data-stage="{i}"]').click()
+            assert pg.locator('#station .file').count()==1
+            fit('architecture')
+        pg.locator('#nextStation').click()
+        pg.locator('#evidenceStep').click()
+        assert 'MCP' in pg.locator('#station').inner_text()
+        pg.goto(URL+'#faults')
+        for i,j in enumerate([1,2,3,0]):
+            pg.locator(f'[data-fault="{i}"]').click()
+            pg.locator(f'[data-recover="{(j+1)%4}"]').click()
+            assert '다시 확인' in pg.locator('#feedback').inner_text()
+            pg.locator(f'[data-recover="{j}"]').click()
+            assert '적절한' in pg.locator('#feedback').inner_text()
+            fit('faults')
+        pg.goto(URL+'#glossary')
+        pg.locator('#dictionary').wait_for()
+        assert pg.locator('#dictionary a').count()>=30
+        pg.locator('#filter').fill('PSI')
+        assert pg.locator('#dictionary a[href="#lesson/69"]').count()==1
+        fit('glossary')
+        pg.goto(URL+'#resources')
+        for slug in ('adr','benchmark','review','release'):
+            pg.locator(f'[data-doc="{slug}"]').click()
+            md=(ROOT/'platform/templates'/(slug+'.md')).read_text(encoding='utf-8')
+            assert pg.locator('#md-preview').text_content()==md
+            if w==1380:
+                with pg.expect_download() as download:pg.locator('#getDoc').click()
+                assert download.value.path().read_text(encoding='utf-8')==md
+            fit(slug)
+        pg.locator('a[href="platform/capacity.html"]').first.click()
+        pg.locator('#co').wait_for()
+        assert '90개 / 90개' in pg.locator('#co').inner_text()
+        pg.locator('#q').fill('240')
+        assert '8대' in pg.locator('#go').inner_text()
+        fit('planning')
+        print('Verified platform learning paths, simulations, map, glossary, templates and planning',w,flush=True)
         pg.goto(URL+'#code')
         pg.locator('.files').wait_for()
         fit('code')
@@ -153,7 +247,7 @@ with sync_playwright() as pw:
                 pg.locator('a[download]').click()
             assert hashlib.sha256(download.value.path().read_bytes()).hexdigest()==digest
             print('Verified the ZIP downloaded from the code page')
-        print(w,'px: 48 lessons, advanced labs, progress, quiz, replay, IoU, capacity, flow and code OK',flush=True)
+        print(w,'px: 80 lessons, advanced labs, progress, quiz, replay, IoU, capacity, flow and code OK',flush=True)
         assert not errors
         pg.close()
     br.close()
