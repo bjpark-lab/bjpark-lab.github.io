@@ -14,6 +14,110 @@ parser.add_argument("--public", action="store_true", help="wait for this ZIP on 
 public=parser.parse_args().public
 URL=(SITE+"?check="+os.environ.get("GITHUB_SHA","latest")) if public else (ROOT/"index.html").as_uri()
 
+def check_transfer(br):
+    """Two independent browser profiles simulate a phone and a desktop."""
+    import json
+    errors=[]
+    phone=br.new_page(viewport={'width':390,'height':844},locale='ko-KR',has_touch=True,is_mobile=True)
+    pc=br.new_page(viewport={'width':1380,'height':950},locale='ko-KR')
+    for pg in [phone,pc]:
+        pg.set_default_timeout(9000)
+        pg.on('pageerror',lambda err:errors.append(str(err)))
+
+    def move(pg,route):
+        pg.goto(URL+'#'+route)
+        pg.locator('#main h1').wait_for()
+    def stored(pg):
+        return pg.evaluate("JSON.parse(localStorage.getItem('vision-lab.learn.1'))")
+    def width_ok(pg):
+        assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+
+    move(phone,'lesson/1')
+    phone.locator('.choice[data-right="1"]').tap()
+    phone.locator('.notes summary').tap()
+    phone.locator('#memo').fill('phone-only')
+    phone.locator('#complete').tap()
+    move(phone,'lesson/2')
+    phone.locator('#complete').tap()
+    move(phone,'lesson/80')
+    phone.locator('#complete').tap()
+    phone.locator('.progress-local a').tap()
+    phone.locator('#copy-link').wait_for()
+    width_ok(phone)
+    phone.evaluate("""()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,
+        value:{writeText:async s=>{window.clip=s}}})}""")
+    phone.locator('#copy-link').tap()
+    link=phone.evaluate("window.clip")
+    assert link.startswith(SITE+'#progress/') and 'phone-only' not in link
+    assert phone.evaluate("parseCode(window.clip).notes")=={}
+    with phone.expect_download() as download:
+        phone.locator('#backup').click()
+    mobile_backup=download.value.path().read_bytes()
+    assert json.loads(mobile_backup)['notes']=={'1':'phone-only'}
+
+    move(pc,'lesson/1')
+    pc.locator('.notes summary').click()
+    pc.locator('#memo').fill('pc-only')
+    pc.locator('#complete').click()
+    move(pc,'lesson/3')
+    pc.locator('.choice[data-right="1"]').click()
+    pc.locator('#complete').click()
+    before=stored(pc)
+    assert before['done']==[1,3] and before['correct']==[3]
+    route=link.split('#')[1]
+    move(pc,route)
+    pc.locator('#review-progress').wait_for()
+    assert stored(pc)==before
+    assert pc.locator('.review-figures b').all_inner_texts()==['2강','+2강','4강']
+    pc.locator('#skip-progress').click()
+    assert stored(pc)==before
+    pc.locator('#receive-code').fill(link)
+    pc.locator('#receive-progress button').click()
+    pc.locator('#merge-progress').click()
+    pc.locator('#transfer-result').wait_for()
+    after=stored(pc)
+    assert set(after['done'])=={1,2,3,80}
+    assert set(after['correct'])=={1,3}
+    assert after['notes']=={'1':'pc-only'} and after['last']==80
+    assert pc.url.endswith('#progress')
+    pc.locator('#undo-progress').click()
+    assert stored(pc)==before
+
+    move(pc,route)
+    pc.locator('#merge-progress').click()
+    pc.reload()
+    pc.locator('#copy-link').wait_for()
+    assert stored(pc)==after
+    move(pc,route)
+    pc.locator('#merge-progress').click()
+    assert stored(pc)==after
+    move(pc,route[:-1]+'x')
+    pc.locator('#sync-warning').wait_for()
+    assert stored(pc)==after and pc.locator('#merge-progress').count()==0
+
+    move(pc,'study')
+    pc.locator('#file').set_input_files({'name':'vision-lab-progress.json','mimeType':'application/json','buffer':mobile_backup})
+    pc.locator('.note-pair summary').click()
+    assert pc.locator('[data-note]').input_value()=='local'
+    pc.locator('[data-note]').select_option('both')
+    pc.locator('#merge-progress').click()
+    assert stored(pc)['notes']=={'1':'pc-only\n\nphone-only'}
+
+    pc.locator("#send-again").click()
+    unified=pc.locator('#link-text').input_value()
+    move(phone,unified.split('#')[1])
+    phone.locator('#review-progress').wait_for()
+    width_ok(phone)
+    phone.locator('#merge-progress').tap()
+    width_ok(phone)
+    assert set(stored(phone)['done'])=={1,2,3,80}
+    assert stored(phone)['notes']=={'1':'phone-only'}
+    phone.close()
+    pc.close()
+    assert not errors,errors
+    print('Verified mobile to desktop progress transfer, merge, undo, invalid link, memo conflicts and return link',flush=True)
+
+
 if public:
     digest=hashlib.sha256((ROOT/"vision-ai-lab.zip").read_bytes()).hexdigest()
     for attempt in range(36):
@@ -250,4 +354,5 @@ with sync_playwright() as pw:
         print(w,'px: 80 lessons, advanced labs, progress, quiz, replay, IoU, capacity, flow and code OK',flush=True)
         assert not errors
         pg.close()
+    check_transfer(br)
     br.close()

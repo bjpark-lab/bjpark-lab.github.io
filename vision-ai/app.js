@@ -10,9 +10,8 @@ const lesson=window.LESSONS.concat(window.DEEP,window.PLATFORM), data=window.REP
 const nav=[['home','홈'],['study','커리큘럼'],['platform','플랫폼'],['flow','전체 흐름'],['lab','실험실'],['code','실습 코드']];
 const experiments=[['lab','경보 정책'],['iou','박스 IoU'],['capacity','처리 용량']];
 const valid=n=>Number.isInteger(n)&&n>=1&&n<=lesson.length;
-let state={done:[],last:1,notes:{},correct:[]}, step=0, toastTimer, active=0, storageOK=true;
-try{const s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.done))state={...state,...s}}catch{storageOK=false}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{storageOK=false;toast('브라우저 저장 공간을 사용할 수 없습니다. 진도 파일을 내려받으세요.')}}
+let state=emptyProgress(), step=0, toastTimer, active=0, storageOK=true;
+try{readProgress()}catch{storageOK=false}
 const done=n=>state.done.includes(n), next=()=>!done(state.last)?state.last:lesson.findIndex((v,i)=>!done(i+1))+1||1;
 function toast(s){const t=Q('#toast');t.textContent=s;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='',3000)}
 const block=s=>`<div class="terminal"><button class="copy">복사</button><pre><code>${esc(s)}</code></pre></div>`;
@@ -20,7 +19,7 @@ const href=(path,str,cl='')=>`<a class="${cl}" href="#${path}">${str}</a>`;
 const ext=(url,label,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 const src=f=>ext(base+f,f,'file');
 const sub=(k,t,d)=>`<div class="title"><small>${k}</small><h1>${t}</h1><p>${d}</p></div>`;
-const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80c" download>실습 자료 받기 ↓</a>`;
+const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80d" download>실습 자료 받기 ↓</a>`;
 const tabs=(list,p)=>`<div class="tabs">${list.map(([k,t])=>href(k,t,p===k?'sel':'')).join('')}</div>`;
 const bridge=n=>href('lesson/'+n,`${pad(n)}강　${lesson[n-1][0]} →`,'textlink');
 const progress=()=>`<div class="progress"><i style="width:${state.done.length/lesson.length*100}%"></i></div>`;
@@ -37,7 +36,7 @@ function grid(filter='',section='all'){
 function dashboard(){
  const n=next();
  return `<section class="hero"><div class="intro"><small>VISION LAB　/　01–80</small><h1>설비 이상 감지<br>실습 노트</h1><p>이송이 끝났는데 부품이 남아 있다면?<br>카메라 영상과 설비 로그로 이상을 찾고,<br class="onlybig"> 탐지 모델을 학습해 직접 배포해 봅니다.</p><div class="buttons">${href('lesson/'+n,!state.done.length&&n===1?'첫 수업 시작하기　→':'학습 이어가기　→','btn bright')}${href('lab','경보 실험 해보기','btn ghost')}</div></div><figure><img src="conveyor.svg" alt="카메라가 이송 구역의 부품을 찾는 실습 개념도"><figcaption><i></i> 합성 시나리오　 /　 A16　 /　 1,000 ms</figcaption></figure></section>
- <section class="resume"><div><small>MY PROGRESS</small><b>${state.done.length} <span>/ 80 강</span></b></div><div class="resumebody"><div><span>${state.done.length===lesson.length?'전체 학습 완료':`다음 수업　${pad(n)}　${lesson[n-1][0]}`}</span><strong>${Math.round(state.done.length/lesson.length*100)}%</strong></div>${progress()}</div>${href('study','진도 관리　↗','textlink')}</section>
+ <section class="resume"><div><small>MY PROGRESS</small><b>${state.done.length} <span>/ 80 강</span></b></div><div class="resumebody"><div><span>${state.done.length===lesson.length?'전체 학습 완료':`다음 수업　${pad(n)}　${lesson[n-1][0]}`}</span><strong>${Math.round(state.done.length/lesson.length*100)}%</strong></div>${progress()}</div><div class="progress-actions">${href('progress','기기 간 진도 옮기기 →','textlink')}${href('study','진도 관리','textlink')}</div></section>
  <div class="deep-entry p-entry"><div><small>PLATFORM　 /　 49–80</small><h2>비전 플랫폼 설계 실습</h2><p>카메라 요청이 한꺼번에 들어오면 어떤 일이 생길까요? 배치와 GPU 수를 바꾸며 판정 지연을 확인하세요.</p></div><div class="buttons">${href('platform','역할별 학습 경로 →','btn bright')}${href('serving','서빙 실험','btn ghost')}</div></div>
  <div class="deep-entry"><div><small>ADVANCED　 /　 25–48</small><h2>산업 사진으로 모델 검증하기</h2><p>작은 흠집을 찾고, 오탐을 추적하고, 센서가 고장 났을 때의 경보를 비교합니다.</p></div>${href('advanced','심화 과정 보기 →','btn')}</div>
  <div class="heading"><div><small>FOUNDATIONS　 /　 01–24</small><h2>기본 과정</h2></div><span>6개 파트　/　약 13시간</span></div>
@@ -60,7 +59,8 @@ function course(advanced=false){
    <div class="footerline"><div><h3>실습 환경</h3><p>합성 예제와 참조 결과가 들어 있습니다. 산업 사진과 가중치는 개인 실습 환경에서 별도로 받습니다.</p></div>${zip}</div>`;
  }
  return sub("COURSE　/　80 LESSONS","커리큘럼","회차를 순서대로 진행하거나 궁금한 도구부터 찾아보세요. 수업마다 예제, 실행 명령과 확인 문제가 있습니다.")+
- `<section class="manage"><div><b>완료 ${state.done.length} / 80　·　정답 ${state.correct.length} / 80</b>${progress()}</div><div class="buttons"><button id="backup" class="btn white">진도 내보내기</button><button class="btn white" id="restore">가져오기</button><input type="file" accept=".json,application/json" id="file" hidden></div></section>
+ `<section class="manage"><div><b>완료 ${state.done.length} / 80　·　정답 ${state.correct.length} / 80</b>${progress()}</div><div class="buttons">${href('progress','기기 간 진도 옮기기','btn')}${progressFiles()}</div></section>
+ <p class="progress-tip">이 브라우저에 저장된 진도입니다. 다른 기기에서는 진도 링크를 열어 합칠 수 있습니다. 메모까지 옮기려면 JSON 파일을 이용하세요.</p>
  <div class="deep-jump p-jumps">${href('platform','49~80강 플랫폼 과정과 역할별 경로 →','textlink')}${href('advanced','25~48강 심화 과정만 보기 →','textlink')}</div>
  <input id="filter" type="search" aria-label="수업 검색" placeholder="수업 검색　 예) Kafka, 검출, ROI, 시각 정렬">
  <div class="grid" id="catalog">${grid()}</div>`;
@@ -68,21 +68,11 @@ function course(advanced=false){
 function studyControls(deep=false){
  Q('#filter').oninput=e=>Q('#catalog').innerHTML=grid(e.target.value,deep?'deep':'all');
  if(deep)return;
- Q('#backup').onclick=()=>{
- const el=document.createElement('a'); el.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));el.download='vision-lab-progress.json';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),5000)};
- Q('#restore').onclick=()=>Q('#file').click();
- Q('#file').onchange=async e=>{
- try{
- const file=e.target.files[0];if(!file||file.size>1100000)throw Error();
- const s=JSON.parse(await file.text());
- if(!valid(s.last)||![s.done,s.correct].every(a=>Array.isArray(a)&&a.every(valid))||!s.notes||typeof s.notes!=='object')throw Error();
- if(!confirm('선택한 파일의 진도와 메모로 이 브라우저의 기록을 교체할까요?'))return;
- state={done:[...new Set(s.done)],last:s.last,notes:Object.fromEntries(Object.entries(s.notes).filter(([n,t])=>valid(+n)&&typeof t==='string').map(([k,t])=>[k,t.slice(0,3000)])),correct:[...new Set(s.correct)]};save();render();toast('진도와 메모를 불러왔습니다.')
- }catch{toast('진도 파일의 형식을 확인하세요.')}}
+ bindProgressFiles();
 }
 function reader(n){
  let [title,q,p1,p2,p3,task,cmd,expected,quiz,a,b,c,exp,file,url,kind,min]=lesson[n-1],group=Math.floor((n-1)/4);
- state.last=n;save();
+ changeProgress(s=>{s.last=n});
  let answers=[a,b,c],right=(7*n+1)%3;
  answers=answers.slice(3-right).concat(answers.slice(0,3-right));
  let other=kind==='code'?'실습 환경':kind==='flow'?'전체 흐름':experiments.find(x=>x[0]===kind)[1]+' 실험';
@@ -97,8 +87,9 @@ function reader(n){
  ${block(cmd)}<p class="ex"><b>확인할 결과</b>　${expected}</p>${src(file)}</div>
  ${n===10?trial():n>=49?platformLesson(n):n>=25?deepWidget(n):''}
  <div class="quiz"><small>CHECK　 /　01</small><h3>${quiz}</h3>${answers.map((v,i)=>`<button class="choice" data-right="${Number(i===right)}"><b>${'ABC'[i]}</b>${v}</button>`).join('')}<p id="answer" aria-live="polite">${state.correct.includes(n)?'지난번에 맞힌 문제입니다. 다시 풀어 보세요.':''}</p><template id="explain">${exp}</template></div>
- <details class="notes" ${state.notes[n]?'open':''}><summary>학습 메모　${state.notes[n]?'저장됨':''}</summary><textarea id="memo" maxlength="3000" aria-label="개인 학습 메모" placeholder="측정한 값과 다음에 확인할 점을 적어 보세요. 기밀 정보는 입력하지 마세요.">${esc(state.notes[n]||'')}</textarea><span>현재 브라우저에만 저장됩니다. 커리큘럼에서 내보낼 수 있습니다.</span></details>
- <div class="bottomnav">${href(n>1?'lesson/'+(n-1):'study',n>1?'← 이전':'목차','btn white')}<button class="btn" id="complete">${done(n)?'✓ 완료 해제':'학습 완료'}</button>${href(n<lesson.length?'lesson/'+(n+1):'study',n<lesson.length?'다음 →':'진도 보기','btn white')}</div></article></div>`;
+ <details class="notes" ${state.notes[n]?'open':''}><summary>학습 메모　${state.notes[n]?'저장됨':''}</summary><textarea id="memo" maxlength="3000" aria-label="개인 학습 메모" placeholder="측정한 값과 다음에 확인할 점을 적어 보세요. 기밀 정보는 입력하지 마세요.">${esc(state.notes[n]||'')}</textarea><span>메모는 이 브라우저에 저장됩니다. 다른 기기로 옮기려면 진도 파일을 내보내세요.</span></details>
+ <div class="bottomnav">${href(n>1?'lesson/'+(n-1):'study',n>1?'← 이전':'목차','btn white')}<button class="btn" id="complete">${done(n)?'✓ 완료 해제':'학습 완료'}</button>${href(n<lesson.length?'lesson/'+(n+1):'study',n<lesson.length?'다음 →':'진도 보기','btn white')}</div>
+ <div class="progress-local"><span>이 브라우저에 저장됩니다.</span>${href('progress','다른 기기로 진도 옮기기 →','textlink')}</div></article></div>`;
 }
 function trial(){
  return `<section class="panel trial"><small>YOLO11n　 /　합성 시험 결과</small>
@@ -121,14 +112,17 @@ function bindReader(n){
  QA('.choice').forEach(x=>x.classList.remove('no','yes'));
  el.classList.add(ok?'yes':'no');
  Q('#answer').textContent=(ok?'정답입니다. ':'다시 생각해 보세요. ')+Q('#explain').content.textContent;
- if(ok&&!state.correct.includes(n)){state.correct.push(n);save()}
+ if(ok)changeProgress(s=>{if(!s.correct.includes(n))s.correct.push(n)});
  });
- Q('#memo').oninput=e=>{state.notes[n]=e.target.value;save()};
+ Q('#memo').oninput=e=>changeProgress(s=>{s.notes[n]=e.target.value});
  Q('#complete').onclick=()=>{
- if(done(n)){state.done=state.done.filter(x=>x!==n)}
- else{state.done.push(n)}
- save();let y=window.scrollY;Q('#complete').textContent=done(n)?'✓ 완료 해제':'학습 완료';
- Q('aside p').textContent=state.done.length+' / 80강 완료';Q('aside .progress i').style.width=(state.done.length/lesson.length*100)+'%';Q('aside .selected span').textContent=done(n)?'✓':pad(n);window.scrollTo(0,y);toast(`${state.done.length}강 완료　/　80강`)
+ const mark=!done(n);
+ changeProgress(s=>{
+   if(mark&&!s.done.includes(n))s.done.push(n);
+   if(!mark)s.done=s.done.filter(x=>x!==n);
+ });
+ let y=window.scrollY;Q('#complete').textContent=done(n)?'✓ 완료 해제':'학습 완료';
+ Q('aside p').textContent=state.done.length+' / 80강 완료';Q('aside .progress i').style.width=(state.done.length/lesson.length*100)+'%';Q('aside .selected span').textContent=done(n)?'✓':pad(n);window.scrollTo(0,y);if(storageOK)toast(`${state.done.length}강 완료　/　80강`)
  }
 }
 const pathData=[
@@ -231,11 +225,12 @@ function codepage(){
  <div class="heading"><h2>파일별 소스</h2></div><section class="grid files">${files.map(([label,...items])=>`<div class="panel"><h3>${label}</h3>${items.map(src).join('')}</div>`).join('')}</section>`;
 }
 function render(){
- const id=location.hash.slice(1),[k,num]=id.split('/'), p=platformRoute(k)||nav.some(x=>x[0]===k)||['lab','iou','capacity','lesson','advanced'].includes(k)?k:'home';
- let n=valid(+num)?+num:1, route=platformRoute(p)||p==='lesson'&&n>=49?'platform':p==='lesson'||p==='advanced'?'study':['iou','capacity'].includes(p)?'lab':p;
+ const id=location.hash.slice(1),[k,num]=id.split('/'), p=platformRoute(k)||nav.some(x=>x[0]===k)||['lab','iou','capacity','lesson','advanced','progress'].includes(k)?k:'home';
+ let n=valid(+num)?+num:1, route=platformRoute(p)||p==='lesson'&&n>=49?'platform':p==='lesson'||p==='advanced'||p==='progress'?'study':['iou','capacity'].includes(p)?'lab':p;
  Q('#nav').innerHTML=nav.map(([s,v])=>href(s,v,s===route?'current':'')).join('');
  const main=Q('#main');
- main.innerHTML=(platformRoute(p)?platformPage(p):p==='home'?dashboard():p==='advanced'?course(true):p==='study'?course():p==='flow'?flow():p==='lesson'?reader(n):p==='code'?codepage():labs(p));
+ main.innerHTML=(p==='progress'?renderProgress():platformRoute(p)?platformPage(p):p==='home'?dashboard():p==='advanced'?course(true):p==='study'?course():p==='flow'?flow():p==='lesson'?reader(n):p==='code'?codepage():labs(p));
+ if(p==='progress')bindProgress();
  if(platformRoute(p))bindPlatform(p);
  if(p==='lesson')bindReader(n);
  if(p==='study'||p==='advanced')studyControls(p==='advanced');
@@ -261,5 +256,7 @@ document.addEventListener('click',async e=>{
  if(b.hasAttribute('data-tick')){Q('#tick').value=b.dataset.tick;paintReplay()}
 });
 addEventListener('hashchange',render);
+addEventListener('storage',e=>{if(e.key===key||e.key===null)onProgressChange()});
+addEventListener('pageshow',e=>{if(e.persisted)onProgressChange()});
 render();
 if(!storageOK)toast('진도를 저장하려면 브라우저 저장소 접근을 허용하세요.');
