@@ -5,12 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/vision-lab-check.yml'
-      - 'vision-ai/Dockerfile'
-      - 'vision-ai/compose.yml'
-      - 'vision-ai/ops/**'
-      - 'vision-ai/lab/**'
-      - 'vision-ai/vision-ai-lab.zip'
-      - 'vision-ai/tests/**'
+      - 'vision-ai/**'
 permissions:
   contents: read
 defaults:

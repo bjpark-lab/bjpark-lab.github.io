@@ -19,7 +19,7 @@ const href=(path,str,cl='')=>`<a class="${cl}" href="#${path}">${str}</a>`;
 const ext=(url,label,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 const src=f=>ext(base+f,f,'file');
 const sub=(k,t,d)=>`<div class="title"><small>${k}</small><h1>${t}</h1><p>${d}</p></div>`;
-const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80e" download>실습 자료 받기 ↓</a>`;
+const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80f" download>실습 자료 받기 ↓</a>`;
 const tabs=(list,p)=>`<div class="tabs">${list.map(([k,t])=>href(k,t,p===k?'sel':'')).join('')}</div>`;
 const bridge=n=>href('lesson/'+n,`${pad(n)}강　${lesson[n-1][0]} →`,'textlink');
 const progress=()=>`<div class="progress"><i style="width:${state.done.length/lesson.length*100}%"></i></div>`;
@@ -44,7 +44,7 @@ function dashboard(){
  <div class="heading"><div><small>ADVANCED　 /　 25–48</small><h2>심화 과정</h2></div><span>6개 파트　/　약 18시간</span></div>
  <div class="grid">${grid('','deep')}</div>
  <div class="heading"><div><small>PLATFORM　 /　 49–80</small><h2>플랫폼 과정</h2></div>${href('platform','학습 경로와 도구 →','textlink')}</div>
- <div class="grid">${grid('','platform')}</div>
+ <div class="grid platform-grid">${grid('','platform')}</div>
  <div class="footerline"><div><h3>로컬 실습 준비</h3><p>기본 과정은 Python과 CPU로 실행합니다. YOLO와 운영 도구는 필요한 수업에서 추가합니다.</p></div>${zip}</div>`;
 }
 function course(advanced=false){
@@ -70,13 +70,25 @@ function studyControls(deep=false){
  if(deep)return;
  bindProgressFiles();
 }
+// Keep the same order on every device, even when a lesson moves to another number.
+function quizChoices(question,correct,b,c){
+ let hash=0x811c9dc5;
+ for(const ch of 'vision-lab:'+question)hash=Math.imul(hash^ch.codePointAt(0),0x01000193)>>>0;
+ const answers=(hash&1)?[b,c]:[c,b],right=hash%3;
+ answers.splice(right,0,correct);
+ return {answers,right};
+}
 function reader(n){
  let [title,q,p1,p2,p3,task,cmd,expected,quiz,a,b,c,exp,file,url,kind,min]=lesson[n-1],group=Math.floor((n-1)/4);
  changeProgress(s=>{s.last=n});
- let answers=[a,b,c],right=(7*n+1)%3;
- answers=answers.slice(3-right).concat(answers.slice(0,3-right));
+ const {answers,right}=quizChoices(quiz,a,b,c);
  let other=kind==='code'?'실습 환경':kind==='flow'?'전체 흐름':experiments.find(x=>x[0]===kind)[1]+' 실험';
- return `<div class="reader"><aside>${href('study','←　전체 커리큘럼','textlink')}<p>${state.done.length} / 80강 완료</p>${progress()}${chapters.map((v,i)=>`<details ${i===group?'open':''}><summary>${pad(i+1)}　${modules[i]}</summary>${lesson.slice(i*4,i*4+4).map((r,j)=>{const idx=i*4+j+1;return href('lesson/'+idx,`<span>${done(idx)?'✓':pad(idx)}</span> ${r[0]}`,n===idx?'selected':'')}).join('')}</details>`).join('')}</aside>
+ return `<div class="reader"><aside aria-label="수업 목차">
+ <div class="toc-head">${href('study','← 전체 커리큘럼','textlink')}
+ <button type="button" id="toc-up" aria-label="목차 위로" aria-controls="toc-list" hidden>↑</button>
+ <button type="button" id="toc-down" aria-label="목차 아래로" aria-controls="toc-list" hidden>↓</button></div>
+ <p>${state.done.length} / 80강 완료</p>${progress()}
+ <div id="toc-list" class="toc-list" role="navigation" tabindex="0" aria-label="강의 목록">${chapters.map((v,i)=>`<details ${i===group?'open':''}><summary>${pad(i+1)}　${modules[i]}</summary>${lesson.slice(i*4,i*4+4).map((r,j)=>{const idx=i*4+j+1;return href('lesson/'+idx,`<span>${done(idx)?'✓':pad(idx)}</span> ${r[0]}`,n===idx?'selected':'')}).join('')}</details>`).join('')}</div></aside>
  <article class="article">
  <div class="breadcrumbs">${n>=49?href('platform','플랫폼 과정'):n>=25?href('advanced','심화 과정'):href('study','커리큘럼')} / ${chapters[group]}</div>
  <small>LESSON　${pad(n)}　 /　${min}분</small><h1>${title}</h1><div class="prompt">${q}</div>
@@ -103,11 +115,28 @@ function trial(){
  <p>단위는 ms입니다. 이송이 끝난 500 ms부터 5장을 의도적으로 누락시켰습니다. 수집된 사진만 평가하면 이 사각지대가 사라집니다. 사건 평가는 독립적으로 기록한 이상 6건을 모두 분모에 남깁니다.</p>
  <div class="inlinks">${href('lab','두 모델의 검증 점수 비교 →','textlink')}${src('results/yolo-cpu.json')}</div></section>`
 }
+let tocObserver;
+function bindContents(){
+ const cur=Q('aside .selected'),pane=Q('#toc-list'),up=Q('#toc-up'),down=Q('#toc-down');
+ function showArrows(){
+   const end=pane.scrollHeight-pane.clientHeight;
+   up.hidden=down.hidden=end<=1;
+   up.disabled=pane.scrollTop<=1;
+   down.disabled=pane.scrollTop>=end-1;
+ }
+ up.onclick=()=>pane.scrollBy(0,-pane.clientHeight*.8);
+ down.onclick=()=>pane.scrollBy(0,pane.clientHeight*.8);
+ pane.onscroll=showArrows;
+ pane.addEventListener('toggle',showArrows,true);
+ tocObserver=new ResizeObserver(showArrows);
+ tocObserver.observe(pane);
+ if(cur.offsetTop+cur.offsetHeight>pane.clientHeight)pane.scrollTop=Math.max(0,cur.offsetTop-pane.clientHeight*.55);
+ showArrows();
+}
 function bindReader(n){
  if(n>=13&&n<=16)cycleLessons.bind(n);
  if(n>=25&&n<=48)bindDeep(n);
- const cur=Q('aside .selected'),pane=Q('aside');
- if(cur.offsetTop+cur.offsetHeight>pane.clientHeight)pane.scrollTop=Math.max(0,cur.offsetTop-pane.clientHeight*.55);
+ bindContents();
  QA('.choice').forEach(el=>el.onclick=()=>{
  const ok=el.dataset.right==='1';
  QA('.choice').forEach(x=>x.classList.remove('no','yes'));
@@ -226,6 +255,8 @@ function codepage(){
  <div class="heading"><h2>파일별 소스</h2></div><section class="grid files">${files.map(([label,...items])=>`<div class="panel"><h3>${label}</h3>${items.map(src).join('')}</div>`).join('')}</section>`;
 }
 function render(){
+ tocObserver?.disconnect();
+ tocObserver=null;
  const id=location.hash.slice(1),[k,num]=id.split('/'), p=platformRoute(k)||nav.some(x=>x[0]===k)||['lab','iou','capacity','lesson','advanced','progress'].includes(k)?k:'home';
  let n=valid(+num)?+num:1, route=platformRoute(p)||p==='lesson'&&n>=49?'platform':p==='lesson'||p==='advanced'||p==='progress'?'study':['iou','capacity'].includes(p)?'lab':p;
  Q('#nav').innerHTML=nav.map(([s,v])=>href(s,v,s===route?'current':'')).join('');

@@ -10,7 +10,7 @@ import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 SITE="https://bjpark-lab.github.io/vision-ai/"
 parser=argparse.ArgumentParser()
-parser.add_argument("--public", action="store_true", help="wait for this ZIP on GitHub Pages and check the published course")
+parser.add_argument("--public", action="store_true", help="wait for the current ZIP and web assets on GitHub Pages and check the published course")
 public=parser.parse_args().public
 URL=(SITE+"?check="+os.environ.get("GITHUB_SHA","latest")) if public else (ROOT/"index.html").as_uri()
 
@@ -165,21 +165,37 @@ def check_event_walk(page, n, fit):
     assert page.locator('.choice.yes').count()==1
 
 
+def wait_for_release():
+    """The ZIP can be unchanged on a web-only push. Wait for the page assets too."""
+    package=ROOT/"vision-ai-lab.zip"
+    assets=sorted(p for p in ROOT.iterdir() if p.suffix in {".html",".js",".css",".svg"})
+    assets.append(ROOT/"platform"/"capacity.html")
+    deadline=time.monotonic()+300
+    for path in [package,*assets]:
+        name=path.relative_to(ROOT).as_posix()
+        digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        attempt=0
+        while time.monotonic()<deadline:
+            try:
+                with urllib.request.urlopen(f"{SITE}{name}?check={digest}-{attempt}",timeout=12) as resp:
+                    if hashlib.sha256(resp.read()).hexdigest()==digest:
+                        break
+            except OSError as error:
+                print(error,flush=True)
+            print("Waiting for GitHub Pages:",name,flush=True)
+            attempt+=1
+            time.sleep(8)
+        else:
+            raise RuntimeError(f"Published {name} did not match the checkout.")
+    print("Public ZIP and",len(assets),"web assets match checkout",flush=True)
+
+
 if public:
+    wait_for_release()
     digest=hashlib.sha256((ROOT/"vision-ai-lab.zip").read_bytes()).hexdigest()
-    for attempt in range(36):
-        try:
-            with urllib.request.urlopen(SITE+"vision-ai-lab.zip?check="+digest+"-"+str(attempt),timeout=12) as resp:
-                if hashlib.sha256(resp.read()).hexdigest()==digest:
-                    print("Public ZIP matches checkout",digest,flush=True)
-                    break
-        except OSError as error:
-            print("Waiting for GitHub Pages",error,flush=True)
-        time.sleep(8)
-    else:
-        raise RuntimeError("The published lab ZIP did not match this checkout.")
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path=os.environ.get('LAB_CHROME'),args=['--disable-gpu'])
+    quiz_orders=[]
     for w,h in [(1380,950),(390,844),(320,752)]:
         pg=br.new_page(viewport={'width':w,'height':h},locale='ko-KR')
         pg.set_default_timeout(15000)
@@ -262,10 +278,41 @@ with sync_playwright() as pw:
             pg.locator(selector).evaluate("(v,a)=>{v.value=a;v.dispatchEvent(new Event('input'))}",value)
         def numbers():
             return pg.locator('.d-numbers b').all_inner_texts()
+        orders=[]
+        slots=[]
+        questions=pg.evaluate("lesson.map(row=>row.slice(9,12))")
         for i in range(1,81):
             pg.goto(URL+'#lesson/'+str(i))
             pg.wait_for_function("n=>document.querySelector('article small')?.textContent.includes('LESSON　'+n)",arg=str(i).zfill(2))
-            assert pg.locator('.choice').count()==3
+            # Compare with the original correct answer, independently of data-right.
+            choices=pg.locator('.choice').evaluate_all(
+                "els=>els.map(el=>[el.textContent.slice(1),el.dataset.right])")
+            labels=[text for text,_ in choices]
+            assert sorted(labels)==sorted(questions[i-1]),(i,labels)
+            correct=questions[i-1][0]
+            assert [text for text,flag in choices if flag=='1']==[correct],i
+            orders.append(labels)
+            slots.append(labels.index(correct))
+            if i in (1,25,49):
+                wrong=pg.locator('.choice').nth((slots[-1]+1)%3)
+                wrong.click()
+                assert '다시 생각해 보세요' in pg.locator('#answer').inner_text()
+                pg.locator('.choice').nth(slots[-1]).click()
+                assert '정답입니다' in pg.locator('#answer').inner_text()
+                pg.reload()
+                assert pg.locator('.choice').evaluate_all(
+                    "els=>els.map(el=>el.textContent.slice(1))")==labels
+            if w==1380 and i==1:
+                assert pg.locator('#toc-up').is_disabled()
+                pg.locator('#toc-down').click()
+                pg.wait_for_function("document.querySelector('#toc-list').scrollTop>0")
+                pg.locator('#toc-up').click()
+                pg.wait_for_function("document.querySelector('#toc-list').scrollTop===0")
+            if w==1380 and i==80:
+                assert pg.locator('#toc-list .selected').evaluate("""el=>{
+                    const a=el.getBoundingClientRect(), b=el.closest('#toc-list').getBoundingClientRect()
+                    return a.top>=b.top-1 && a.bottom<=Math.min(innerHeight,b.bottom+1)
+                }""")
             if 13<=i<=16:
                 check_event_walk(pg,i,fit)
                 if i==16:
@@ -300,6 +347,13 @@ with sync_playwright() as pw:
                 pg.select_option('#dK','4')
                 assert '1500' in pg.locator('#deep-out').inner_text()
             fit(i)
+        if not quiz_orders:
+            quiz_orders=orders
+        assert orders==quiz_orders,"Quiz order changed across viewports"
+        assert set(slots)=={0,1,2}
+        for period in range(1,7):
+            assert slots[period:]!=slots[:-period],("repeating quiz slots",period)
+        print("Verified quiz answers and positions A/B/C",[slots.count(i) for i in range(3)],w,flush=True)
         # Finish the old 48 lessons and resume the platform track.
         pg.evaluate("""()=>localStorage.setItem('vision-lab.learn.1',JSON.stringify({
           done:Array.from({length:48},(_,i)=>i+1),last:48,notes:{48:'유지'},correct:[10]
@@ -318,6 +372,10 @@ with sync_playwright() as pw:
         pg.goto(URL+'#platform')
         pg.locator('#track').wait_for()
         assert pg.locator('#catalog .row').count()==32
+        columns=pg.locator('#catalog').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+        assert columns==(4 if w>=1200 else 2 if w>620 else 1),(w,columns)
+        assert pg.locator('#catalog .module').count()==8
+        assert pg.locator('#catalog .row em').first.evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")>=14
         for i in range(4):
             pg.locator(f'[data-track="{i}"]').click()
             assert pg.locator('.p-steps a').count()>=10

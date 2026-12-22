@@ -37,7 +37,7 @@ function platformHome(){
  ].map(([id,k,title,d])=>`<a href="${id==='planning'?'platform/capacity.html':'#'+id}"><small>${k}</small><b>${title} ↗</b><span>${d}</span></a>`).join('')}</div>
  <div class="heading"><h2>플랫폼 과정 전체</h2><span>8개 파트　/　약 32시간</span></div>
  <input type="search" id="filter" aria-label="플랫폼 수업 검색" placeholder="수업 검색　예) Triton, PatchCore, MCP">
- <div id="catalog" class="grid">${grid('','platform')}</div>
+ <div id="catalog" class="grid platform-grid">${grid('','platform')}</div>
  <div class="footerline"><div><h3>로컬에서 결과 재현하기</h3><p>과정별 설치 방법과 주의사항은 ${href('code','실습 코드','textlink')}에서 확인하세요.</p></div>${zip}</div>`;
 }
 function chooseTrack(i){
@@ -48,7 +48,7 @@ function chooseTrack(i){
  Q('#track').innerHTML=`<h2>${question}</h2><p>산출물　${out}</p><div class="p-steps">${sequence.map(n=>href('lesson/'+n,`<span>${done(n)?'✓ ':''}${pad(n)}</span> ${lesson[n-1][0]}`,done(n)?'passed':target===n?'now':'')).join('')}</div><div class="between"><b>경로 진도　${sequence.filter(done).length} / ${sequence.length}　·　남은 시간 ${Math.floor(duration/60)?Math.floor(duration/60)+"시간 ":""}${duration%60||duration===0?(duration%60)+"분":""}</b><div class="buttons">${href('lesson/'+(target||sequence[0]),target?target+'강 이어가기 →':'다시 보기 →','btn bright') }${href(tool,'실습 열기','btn ghost')}</div></div>`;
 }
 function platformNav(p){
- return `<div class="p-nav" aria-label="플랫폼 메뉴">${platformLinks.map(([id,t])=>href(id,t,id===p?'here':'')).join('')}${planLink('연간 계산기 ↗','')}</div>`
+ return `<div class="p-nav" aria-label="플랫폼 메뉴">${platformLinks.map(([id,t])=>href(id,t,id===p?'here':'')).join('')}${planLink('계산기 ↗','')}</div>`
 }
 function savePlatform(name,content,type='text/plain'){
  const el=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
