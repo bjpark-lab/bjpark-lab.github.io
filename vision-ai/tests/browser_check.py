@@ -165,6 +165,90 @@ def check_event_walk(page, n, fit):
     assert page.locator('.choice.yes').count()==1
 
 
+def check_operations(page, n, fit):
+    """Exercise the 40 guided steps and the independent what-if controls."""
+    assert page.locator('.ev-nav a[aria-current="page"]').get_attribute('href')==f'#lesson/{n}'
+    assert page.locator('.ev-nav a').count()==4
+    before=page.evaluate("localStorage.getItem('vision-lab.learn.1')")
+    page.locator('.ev-skip').click()
+    nxt,prev=page.locator('#ev-next'),page.locator('#ev-prev')
+    status=page.locator('#ev-status')
+    assert prev.is_disabled()
+    steps={
+        17:['784장|미확인|대기','784장|미확인|재시도','784장|미확인|경로 확인','784장|779장|대사 전','784장|779장|통과'],
+        18:['24건|0장|4 / 6','24건|5장|4 / 6','8건|5장|1 / 2','1건|5장|0 / 1','8건|0장|1 / 2'],
+        19:['준비 확인|200|0회','잘못된 입력|422|0회','A16_4|200|1회','A16_4|200|1회','A16_5|200|2회'],
+        20:['준비|준비|2개','준비|제외|1개','제외|제외|0개','준비|재시작|1개','준비|준비|2개'],
+        21:['779행|779장|모름','784행|779장|5장','779행|779장|0장','784행|779장|5장','5행|0장|1개 이송'],
+        22:['A16_6|박스|위치','정답 4칸|예측 3칸|겹침 2칸','합집합 5|IoU|0.40','A16_6|6 × 6|36칸','카메라 A|평균 거리|0.1129'],
+        23:['미확인|미확인|미확인','112장|미확인|미확인','112장|0 / 4|0건','112장|1 / 4|0건','112장|4 / 4|2건'],
+        24:['0.80|0.40|24건','4 / 6|6 / 6|+2건','미탐|1,250ms|B16','3 / 24|3 / 24|검토 부담','기준 유지|시험 후보|승격 보류']
+    }[n]
+    def tiles(panel,expected):
+        actual=panel.locator('.ev-tiles b').all_text_contents()
+        assert actual==expected.split('|'),(n,expected,actual)
+    for i,expected in enumerate(steps):
+        if i:
+            nxt.click()
+        assert status.locator('.ev-line span').inner_text()==f'{i+1} / 5'
+        tiles(status,expected)
+        fit((n,i))
+    prev.click()
+    tiles(status,steps[-2])
+    nxt.click()
+    nxt.click()
+    assert prev.is_disabled()
+    tiles(status,steps[0])
+
+    result=page.locator('#fl-result')
+    def choose(field,option):
+        button=page.locator(f'[data-fl-field="{field}"][data-fl-option="{option}"]')
+        button.click()
+        assert button.get_attribute('aria-pressed')=='true'
+        assert page.locator(f'[data-fl-field="{field}"][aria-pressed="true"]').count()==1
+        fit((n,field,option))
+    if n==22:
+        for k,frame,ref,score in [(0,'A16_6','B06_3','0.1129'),(1,'B16_5','B02_3','0.0680'),(2,'C16_5','A01_3','0.1214')]:
+            choose(0,k)
+            assert result.locator('img').count()==2
+            page.wait_for_function("Array.from(document.querySelectorAll('#fl-result img')).every(e=>e.naturalWidth===160)")
+            assert result.locator('.fl-heat i').count()==36
+            assert all(s in result.inner_text() for s in [frame,ref,score])
+    else:
+        # Each tuple switches one control, leaving the other control untouched.
+        cases={
+            17:[(0,1,'784|780|1'),(0,2,'784|778|0'),(0,3,'784|779|0'),(0,0,'784|779|0')],
+            18:[(0,1,'24건|5장|66.7%'),(1,3,'8건|5장|50.0%'),(1,2,'8건|0장|50.0%'),
+                (0,0,'8건|0장|0.0%'),(1,1,'8건|0장|100.0%'),(1,0,'24건|0장|66.7%')],
+            19:[(0,1,'422|없음|입력 거절'),(0,2,'413|없음|입력 거절'),(0,3,'200|0.966|성공'),(0,0,'200|0.899|성공')],
+            20:[(0,1,'1개|B|없음'),(1,1,'0개|없음|없음'),(1,2,'0개|없음|B'),(0,2,'0개|없음|A, B'),
+                (0,0,'1개|A|B'),(1,0,'2개|A, B|없음')],
+            21:[(0,0,'10장|4건|3건'),(0,1,'5장|2건|2건'),(1,1,'10장|4건|3건'),(1,0,'5장|2건|2건'),(0,2,'10장|4건|3건')],
+            23:[(0,1,'112장|1 / 4|0건'),(1,1,'112장|4 / 4|2건'),(0,0,'112장|2 / 4|0건'),(1,0,'112장|0 / 4|0건')],
+            24:[(0,1,'5 / 6|1건|3 / 24'),(0,2,'6 / 6|2건|4 / 24'),(0,0,'6 / 6|2건|3 / 24')]
+        }[n]
+        for field,option,expected in cases:
+            choose(field,option)
+            tiles(result,expected)
+            if n==17 and option==3:
+                assert '통과' in result.inner_text() and '누락 키' in result.inner_text()
+            if n==23 and expected.endswith('2건'):
+                assert 'D02, D09' in result.inner_text()
+            if n==24:
+                memo=result.locator('.fl-report pre').inner_text()
+                assert ['0.40','0.60','0.10'][option] in memo
+                hits,_,false=expected.replace(' ','').split('|')
+                assert f'적시 {hits} · 가성 {false}' in memo
+    tiles(status,steps[0])
+    page.locator('.ev-more summary').click()
+    assert page.locator('.ev-more[open] .ev-source').is_visible()
+    assert page.evaluate("localStorage.getItem('vision-lab.learn.1')")==before
+    fit(('details',n))
+    page.locator('.choice[data-right="1"]').click()
+    assert page.locator('.choice.yes').count()==1
+
+
+
 def wait_for_release():
     """The ZIP can be unchanged on a web-only push. Wait for the page assets too."""
     package=ROOT/"vision-ai-lab.zip"
@@ -317,6 +401,10 @@ with sync_playwright() as pw:
                 check_event_walk(pg,i,fit)
                 if i==16:
                     print('Verified A16 replay, SQL counts, review retention and TTL',w,flush=True)
+            if 17<=i<=24:
+                check_operations(pg,i,fit)
+                if i==24:
+                    print('Verified 40 steps and 8 interactive experiments for lessons 17–24',w,flush=True)
             if i >= 25:
                 assert pg.locator('.article .hint').count()==1
                 assert pg.locator('.article a.file').first.get_attribute('href').split('/')[-1].endswith('.py')

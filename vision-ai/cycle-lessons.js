@@ -272,5 +272,5 @@ const cycleLessons=(()=>{
       });
     }
   }
-  return {page,bind,keywords};
+  return {page,bind,keywords,ui:{section,pairs,note,more,tiles,fullCode}};
 })();

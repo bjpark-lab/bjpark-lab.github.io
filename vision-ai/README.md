@@ -12,8 +12,8 @@
 | [05~08](https://bjpark-lab.github.io/vision-ai/#lesson/5) | 영상과 로그 정렬, 모의 S3, ROI, 라벨 | FFmpeg, 선택 패키지 |
 | [09~12](https://bjpark-lab.github.io/vision-ai/#lesson/9) | CPU 모델, YOLO, AP, 경보 정책 | NumPy, Pillow, 선택 PyTorch |
 | [13~16](https://bjpark-lab.github.io/vision-ai/#lesson/13) | Kafka 오프셋과 재처리, PostgreSQL 판정 이력, MongoDB 검토 문서와 상태, Redis 중복 관찰 | 브라우저, 선택 실습은 Docker Compose v2 |
-| [17~20](https://bjpark-lab.github.io/vision-ai/#lesson/17) | Airflow, Grafana, FastAPI, Kubernetes | Docker, kind, kubectl |
-| [21~24](https://bjpark-lab.github.io/vision-ai/#lesson/21) | 검색과 집계, 정상 기반 비교, 드리프트, 종합 실험 | Python, 선택 분석 도구 |
+| [17~20](https://bjpark-lab.github.io/vision-ai/#lesson/17) | Airflow, Grafana, FastAPI, Kubernetes | 브라우저, 선택 실습은 Docker, kind, kubectl |
+| [21~24](https://bjpark-lab.github.io/vision-ai/#lesson/21) | 검색과 집계, 정상 기반 비교, 드리프트, 종합 실험 | 브라우저, 선택 실습은 Python과 분석 도구 |
 | [25~28](https://bjpark-lab.github.io/vision-ai/#lesson/25) | 색상, 미세 결함과 필터, 형태학, 좌표 복원 | OpenCV |
 | [29~32](https://bjpark-lab.github.io/vision-ai/#lesson/29) | CNN, 특징 피라미드, 박스 손실, NMS | PyTorch와 YOLO11n |
 | [33~36](https://bjpark-lab.github.io/vision-ai/#lesson/33) | 산업 사진 그룹 분리, 전이학습, 가성 조사 | KSDD와 ResNet18 |
@@ -207,6 +207,23 @@ docker compose exec redis redis-cli --scan --pattern 'seen:*'
 - PostgreSQL은 5439, MongoDB는 27019, Redis는 6381, Kafka는 9092 포트를 쓴다. 각 실습을 동시에 실행하려면 호스트 메모리를 확인한다.
 - .env는 최초 한 번 생성한다. 기존 DB 볼륨을 유지하면서 이 파일만 바꾸면 초기화 때 저장한 비밀번호와 달라진다.
 - [검색 쿼리](ops/search.json)는 camera, state, split을 keyword로 매핑한 OpenSearch용 예시다. 이 Compose에 검색 서버는 포함하지 않는다. [칼럼 집계](ops/analytics.sql)는 ClickHouse local용이다.
+
+### 17~24강 모의 실험
+
+각 강의에는 설치 없이 진행하는 5단계 모의 실험과 조건을 직접 바꾸는 연습이 있다. 재시작과 장애는 화면에서만 재현한다. 중간에 실험을 되돌려도 학습 완료 표시와 개인 메모는 유지된다. 로컬 실습은 수업 하단에서 선택할 수 있다.
+
+| 수업 | 직접 바꿔 볼 조건 | 확인할 결과 |
+|---|---|---|
+| [17강 Airflow로 수집 품질 대사](https://bjpark-lab.github.io/vision-ai/#lesson/17) | 원장 행을 복제하거나 누락 위치 교체 | 784개 키, 779개 유효 행, 중복 0개여도 누락 위치는 다를 수 있다. |
+| [18강 Grafana로 검출 결과 해석](https://bjpark-lab.github.io/vision-ai/#lesson/18) | val과 test, 카메라 B와 C 전환 | test의 B와 C는 각각 적시 1/2이지만 누락은 C에 5장이다. |
+| [19강 FastAPI와 Docker 서빙](https://bjpark-lab.github.io/vision-ai/#lesson/19) | A16 사진, 잘못된 본문, 크기 초과 | HTTP 200, 422, 413을 구별하고 중복 프레임을 확인한다. |
+| [20강 Kubernetes에서 추론 서비스 띄우기](https://bjpark-lab.github.io/vision-ai/#lesson/20) | 두 Pod의 준비와 생존 검사 상태 | 새 연결 대상과 재시작 대상은 다르다. |
+| [21강 검색 인덱스와 분석용 DB](https://bjpark-lab.github.io/vision-ai/#lesson/21) | 검색 카메라와 문턱 전환 | val의 A에서 0.80 이상인 END 사진 10장, 이송 4건, 경보 3건을 구분한다. |
+| [22강 세그멘테이션과 정상 기반 이상 감지](https://bjpark-lab.github.io/vision-ai/#lesson/22) | 카메라별 검사 영상과 정상 참조 비교 | 픽셀 마스크의 IoU와 6×6 RGB 거리 지도의 차이를 확인한다. |
+| [23강 드리프트, 재학습과 배포 검증](https://bjpark-lab.github.io/vision-ai/#lesson/23) | 신규 D의 위치와 밝기 각각 보정 | 적시 0·1·2·4건과 동시 보정에서 새로 생긴 가성 2건을 대조한다. |
+| [24강 종합 과제와 90일 적용 계획](https://bjpark-lab.github.io/vision-ai/#lesson/24) | 후보 정책의 문턱을 바꿔 검토 메모 작성 | 기본 비교에서 B16과 B20을 회복한다. 후보 모델과 서비스 지연은 미측정으로 남긴다. |
+
+수치는 기본 CPU 모델로 생성한 참조값이다. 3강 실습을 마친 뒤 `python lab/field_examples.py`를 실행하면 시험 이송별 결과, 정상 참조 사진과 6×6 거리, 신규 D 보정 결과가 `work/field-data.js`에 생성된다. D 보정은 합성 장면의 알려진 변화량을 이용한 사후 진단이다. 검증 데이터의 문턱 비교에는 기존 `replay.js`를 쓴다. 페이지는 이 정적 자료를 사용하며 내부망이나 카메라에 접속하지 않는다.
 
 ## 5. Airflow 수집 대사
 

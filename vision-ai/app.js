@@ -19,7 +19,7 @@ const href=(path,str,cl='')=>`<a class="${cl}" href="#${path}">${str}</a>`;
 const ext=(url,label,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 const src=f=>ext(base+f,f,'file');
 const sub=(k,t,d)=>`<div class="title"><small>${k}</small><h1>${t}</h1><p>${d}</p></div>`;
-const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80g" download>실습 자료 받기 ↓</a>`;
+const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80h" download>실습 자료 받기 ↓</a>`;
 const tabs=(list,p)=>`<div class="tabs">${list.map(([k,t])=>href(k,t,p===k?'sel':'')).join('')}</div>`;
 const bridge=n=>href('lesson/'+n,`${pad(n)}강　${lesson[n-1][0]} →`,'textlink');
 const progress=()=>`<div class="progress"><i style="width:${state.done.length/lesson.length*100}%"></i></div>`;
@@ -27,7 +27,7 @@ function grid(filter='',section='all'){
  let s='';
  chapters.forEach((name,i)=>{
  if(section==='platform'&&i<12||section==='deep'&&(i<6||i>=12)||section==='start'&&i>=6)return;
- const sub=lesson.slice(i*4,i*4+4).map((a,j)=>[a,i*4+j+1]).filter(([a,n])=>[name,modules[i],n+'강',...a,cycleLessons.keywords[n]||''].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
+ const sub=lesson.slice(i*4,i*4+4).map((a,j)=>[a,i*4+j+1]).filter(([a,n])=>[name,modules[i],n+'강',...a,cycleLessons.keywords[n]||fieldLessons.keywords[n]||''].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
  if(!sub.length)return;
  s+=`<article class="module"><div class="mhead"><small>PART ${pad(i+1)}</small><span>${lesson.slice(4*i,4*i+4).filter((_,j)=>done(i*4+j+1)).length} / 4</span></div><h3>${name}</h3>${sub.map(([a,n])=>href('lesson/'+n,`<b>${done(n)?'✓':pad(n)}</b><span>${a[0]}</span><em>${a[16]}분</em>`,'row '+(done(n)?'finished':''))).join('')}</article>`;
  });
@@ -78,6 +78,7 @@ function quizChoices(question,correct,b,c){
  answers.splice(right,0,correct);
  return {answers,right};
 }
+const guided=n=>n>=13&&n<=16?cycleLessons:n>=17&&n<=24?fieldLessons:null;
 function reader(n){
  let [title,q,p1,p2,p3,task,cmd,expected,quiz,a,b,c,exp,file,url,kind,min]=lesson[n-1],group=Math.floor((n-1)/4);
  changeProgress(s=>{s.last=n});
@@ -92,10 +93,10 @@ function reader(n){
  <article class="article">
  <div class="breadcrumbs">${n>=49?href('platform','플랫폼 과정'):n>=25?href('advanced','심화 과정'):href('study','커리큘럼')} / ${chapters[group]}</div>
  <small>LESSON　${pad(n)}　 /　${min}분</small><h1>${title}</h1><div class="prompt">${q}</div>
- ${n>=13&&n<=16?cycleLessons.page(n,[p1,p2,p3]):`<div class="words"><p>${p1}</p><p>${p2}</p><p>${p3}</p></div>`}
+ ${guided(n)?guided(n).page(n,[p1,p2,p3]):`<div class="words"><p>${p1}</p><p>${p2}</p><p>${p3}</p></div>`}
  <div class="inlinks">${href(kind,other+' 열기　↗','textlink')}${ext(url,'참고 자료','textlink')}</div>
- <div class="practice"><small>HANDS-ON</small><h2>${n>=13&&n<=16?"로컬에서 확인하기 · 선택":"직접 해보기"}</h2><p>${task}</p>
- <div class="where">${n>=49?platformEnv(n):n>=25?requirementsFor(n):n===1?'터미널 준비는 03강에서 진행합니다.':n===3?'압축을 푼 vision-ai 폴더에서 시작하세요.':n===13?'Docker Compose v2와 비어 있는 로컬 포트 9092가 필요합니다. vision-ai 폴더의 가상환경에서 호스트 Python으로 실행하세요.':n>=14&&n<=18?'Docker 실습은 13강의 초기 설정을 먼저 확인하세요.':'03강을 마친 뒤 vision-ai 폴더와 가상환경에서 실행하세요.'} ${href('code','설치 안내 ↗')}</div>
+ <div class="practice"><small>HANDS-ON</small><h2>${guided(n)?"로컬에서 확인하기 · 선택":"직접 해보기"}</h2><p>${task}</p>
+ <div class="where">${n>=49?platformEnv(n):n>=25?requirementsFor(n):n===1?'터미널 준비는 03강에서 진행합니다.':n===3?'압축을 푼 vision-ai 폴더에서 시작하세요.':n===13?'Docker Compose v2와 비어 있는 로컬 포트 9092가 필요합니다. vision-ai 폴더의 가상환경에서 호스트 Python으로 실행하세요.':n===17?'3강 합성 데이터와 Docker Compose v2가 필요합니다. Kafka와 DB를 먼저 띄울 필요는 없습니다.':n>=14&&n<=18?'Docker 실습은 13강의 초기 설정을 먼저 확인하세요.':'03강을 마친 뒤 vision-ai 폴더와 가상환경에서 실행하세요.'} ${href('code','설치 안내 ↗')}</div>
  ${block(cmd)}<p class="ex"><b>확인할 결과</b>　${expected}</p>${src(file)}</div>
  ${n===10?trial():n>=49?platformLesson(n):n>=25?deepWidget(n):''}
  <div class="quiz"><small>CHECK　 /　01</small><h3>${quiz}</h3>${answers.map((v,i)=>`<button class="choice" data-right="${Number(i===right)}"><b>${'ABC'[i]}</b>${v}</button>`).join('')}<p id="answer" aria-live="polite">${state.correct.includes(n)?'지난번에 맞힌 문제입니다. 다시 풀어 보세요.':''}</p><template id="explain">${exp}</template></div>
@@ -134,7 +135,7 @@ function bindContents(){
  showArrows();
 }
 function bindReader(n){
- if(n>=13&&n<=16)cycleLessons.bind(n);
+ guided(n)?.bind(n);
  if(n>=25&&n<=48)bindDeep(n);
  bindContents();
  QA('.choice').forEach(el=>el.onclick=()=>{
@@ -280,7 +281,7 @@ document.addEventListener('click',async e=>{
  let b=e.target.closest('button');if(!b)return;
  if(b.matches('.copy')){
  const code=b.parentNode.querySelector('code');
- try{await navigator.clipboard.writeText(code.textContent);toast('명령을 복사했습니다.')}
+ try{await navigator.clipboard.writeText(code.textContent);toast(b.closest('.fl-report')?'검토 메모를 복사했습니다.':'명령을 복사했습니다.')}
  catch{const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);toast('명령을 선택했습니다. 복사 단축키를 사용하세요.')}
  }
  if(b.hasAttribute('data-step')){showStage(+b.dataset.step);if(innerWidth<800)Q('#detail').scrollIntoView({block:'start'})}
