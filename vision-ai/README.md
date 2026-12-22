@@ -11,7 +11,7 @@
 | [01~04](https://bjpark-lab.github.io/vision-ai/#lesson/1) | 전체 흐름, 시간축, 첫 실행, 분모 | 브라우저, Python |
 | [05~08](https://bjpark-lab.github.io/vision-ai/#lesson/5) | 영상과 로그 정렬, 모의 S3, ROI, 라벨 | FFmpeg, 선택 패키지 |
 | [09~12](https://bjpark-lab.github.io/vision-ai/#lesson/9) | CPU 모델, YOLO, AP, 경보 정책 | NumPy, Pillow, 선택 PyTorch |
-| [13~16](https://bjpark-lab.github.io/vision-ai/#lesson/13) | Kafka, PostgreSQL, MongoDB, Redis | Docker Compose v2 |
+| [13~16](https://bjpark-lab.github.io/vision-ai/#lesson/13) | Kafka, PostgreSQL, MongoDB, Redis | 브라우저, 선택 실습은 Docker Compose v2 |
 | [17~20](https://bjpark-lab.github.io/vision-ai/#lesson/17) | Airflow, Grafana, FastAPI, Kubernetes | Docker, kind, kubectl |
 | [21~24](https://bjpark-lab.github.io/vision-ai/#lesson/21) | 검색과 집계, 정상 기반 비교, 드리프트, 종합 실험 | Python, 선택 분석 도구 |
 | [25~28](https://bjpark-lab.github.io/vision-ai/#lesson/25) | 색상, 미세 결함과 필터, 형태학, 좌표 복원 | OpenCV |
@@ -167,6 +167,17 @@ Ultralytics의 mAP는 검증·미래 시험의 전체 박스에 대해 계산했
 [경보 실험](https://bjpark-lab.github.io/vision-ai/#lab)에서 두 모델을 바꿔 본다. 같은 0.80, 연속 2회에서 적시 경보는 둘 다 4/6이다. 가성은 고정 창 3건, YOLO11n 1건이다. 점수를 0.50으로 내려 두 모델의 점수 분포와 경보 조건의 관계를 확인한다.
 
 ## 4. 이벤트 전달과 저장
+
+카메라 A의 이송 기록 A16을 네 강의에서 이어 본다. 휴대폰에서도 설치 없이 강의 상단의 **설치 없이 모의 실험부터 해보기**를 누르면 된다. 단계별 버튼은 실제 서버에 접속하지 않는다. 아래 로컬 실습은 같은 흐름을 Docker에서 확인할 때 사용한다.
+
+| 수업 | 직접 해볼 일 | 확인할 결과 |
+|---|---|---|
+| [13강 Kafka](https://bjpark-lab.github.io/vision-ai/#lesson/13) | SQL 저장 직후 중단하고 재시작 | 같은 오프셋을 다시 읽는 경우와 새로 발행한 중복 메시지를 구별한다. |
+| [14강 PostgreSQL](https://bjpark-lab.github.io/vision-ai/#lesson/14) | 동일한 파일을 두 번 처리하고 사례 4개를 선택 | 실행별로 24행이 남는다. 기본 설정에서 실제 잔류 6건 중 4건이 적시 경보다. |
+| [15강 MongoDB](https://bjpark-lab.github.io/vision-ai/#lesson/15) | 검토를 완료하고 A16을 다시 수신 | `$setOnInsert`로 초기화한 검토 상태는 `reviewed`로 유지된다. |
+| [16강 Redis](https://bjpark-lab.github.io/vision-ai/#lesson/16) | 가상 시계로 10분 넘기기 | 키가 만료된 뒤 `new`로 기록돼도 SQL에는 A16이 한 행만 남는다. |
+
+기준은 3강의 기본 검증 파일이다. 12강에서 문턱을 바꿨다면 현재 결과 파일을 보관한 뒤 `python lab/run.py eval --split val --threshold 0.8 --k 2`로 기본 설정을 복원할 수 있다. `run_id`는 파일 내용에 따라 달라진다.
 
 개인 개발 PC의 Docker Compose v2를 쓴다. 모든 공개 포트는 IPv4 루프백에만 바인딩한다. 로컬 Kafka, MongoDB, Redis는 간단한 실습 설정이며 외부에 노출하지 않는다. Python 생산자와 소비자는 Docker를 구동하는 호스트에서 실행한다.
 

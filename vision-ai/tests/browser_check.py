@@ -118,6 +118,53 @@ def check_transfer(br):
     print('Verified mobile to desktop progress transfer, merge, undo, invalid link, memo conflicts and return link',flush=True)
 
 
+def check_event_walk(page, n, fit):
+    """Verify each independent read-through, recovery step and case selector."""
+    assert page.locator('.ev-nav a[aria-current="page"]').get_attribute('href')==f'#lesson/{n}'
+    assert page.locator('.ev-nav a').count()==4
+    before=page.evaluate("localStorage.getItem('vision-lab.learn.1')")
+    page.locator('.ev-skip').click()
+    nxt,prev=page.locator('#ev-next'),page.locator('#ev-prev')
+    status=page.locator('#ev-status')
+    assert prev.is_disabled()
+    expected={
+        13:[['0행','0개','0개'],['0행','0개','0개'],['1행','0개','0개'],
+            ['1행','0개','0개'],['1행','1개','1개'],['1행','1개','1개']],
+        14:[['0개','기존 1행','1행'],['1개','+0행','1행'],['2개','+1행','2행'],
+            ['24개','+22행','24행'],['25개','+0행','24행'],['50개','+0행','24행']],
+        15:[['문서 없음']*2,['pending']*2,['reviewed']*2,['pending','reviewed']],
+        16:[['0초','-2','쓰기 전'],['0초','600초','new'],['60초','540초','repeat'],
+            ['600초','-2','만료'],['601초','600초','new']]
+    }[n]
+    for i,values in enumerate(expected):
+        if i:
+            nxt.click()
+        assert status.locator('.ev-tiles b').all_text_contents()==values,(n,i,values)
+        if n==13:
+            assert status.locator('.ev-head b').inner_text()==('A17' if i==5 else 'A16')
+        fit((n,i))
+    prev.click()
+    assert status.locator('.ev-tiles b').all_text_contents()==expected[-2]
+    nxt.click()
+    nxt.click()
+    assert prev.is_disabled()
+    assert status.locator('.ev-tiles b').all_text_contents()==expected[0]
+    if n==13:
+        page.wait_for_function("document.querySelector('.ev-frame img').naturalWidth===160")
+    if n==14:
+        assert page.locator('.ev-table tbody tr:last-child td').all_text_contents()==['24','6','4','3']
+        cases=[('B16','NULL','0 / 0'),('B20','1500ms','0 / 0'),('A23','1000ms','0 / 1'),('A16','1250ms','1 / 0')]
+        for cycle,alarm,counts in cases:
+            page.locator(f'[data-ev-row="{cycle}"]').click()
+            assert page.locator('#ev-record b').all_text_contents()[1:]==[alarm,counts]
+    page.locator('.ev-more summary').click()
+    assert page.locator('.ev-more[open] .ev-source').is_visible()
+    assert page.evaluate("localStorage.getItem('vision-lab.learn.1')")==before
+    fit(('details',n))
+    page.locator('.choice[data-right="1"]').click()
+    assert page.locator('.choice.yes').count()==1
+
+
 if public:
     digest=hashlib.sha256((ROOT/"vision-ai-lab.zip").read_bytes()).hexdigest()
     for attempt in range(36):
@@ -219,6 +266,10 @@ with sync_playwright() as pw:
             pg.goto(URL+'#lesson/'+str(i))
             pg.wait_for_function("n=>document.querySelector('article small')?.textContent.includes('LESSON　'+n)",arg=str(i).zfill(2))
             assert pg.locator('.choice').count()==3
+            if 13<=i<=16:
+                check_event_walk(pg,i,fit)
+                if i==16:
+                    print('Verified A16 replay, SQL counts, review retention and TTL',w,flush=True)
             if i >= 25:
                 assert pg.locator('.article .hint').count()==1
                 assert pg.locator('.article a.file').first.get_attribute('href').split('/')[-1].endswith('.py')
