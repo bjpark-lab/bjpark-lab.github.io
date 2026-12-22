@@ -11,7 +11,7 @@
 | [01~04](https://bjpark-lab.github.io/vision-ai/#lesson/1) | 전체 흐름, 시간축, 첫 실행, 분모 | 브라우저, Python |
 | [05~08](https://bjpark-lab.github.io/vision-ai/#lesson/5) | 영상과 로그 정렬, 모의 S3, ROI, 라벨 | FFmpeg, 선택 패키지 |
 | [09~12](https://bjpark-lab.github.io/vision-ai/#lesson/9) | CPU 모델, YOLO, AP, 경보 정책 | NumPy, Pillow, 선택 PyTorch |
-| [13~16](https://bjpark-lab.github.io/vision-ai/#lesson/13) | Kafka, PostgreSQL, MongoDB, Redis | 브라우저, 선택 실습은 Docker Compose v2 |
+| [13~16](https://bjpark-lab.github.io/vision-ai/#lesson/13) | Kafka 오프셋과 재처리, PostgreSQL 판정 이력, MongoDB 검토 문서와 상태, Redis 중복 관찰 | 브라우저, 선택 실습은 Docker Compose v2 |
 | [17~20](https://bjpark-lab.github.io/vision-ai/#lesson/17) | Airflow, Grafana, FastAPI, Kubernetes | Docker, kind, kubectl |
 | [21~24](https://bjpark-lab.github.io/vision-ai/#lesson/21) | 검색과 집계, 정상 기반 비교, 드리프트, 종합 실험 | Python, 선택 분석 도구 |
 | [25~28](https://bjpark-lab.github.io/vision-ai/#lesson/25) | 색상, 미세 결함과 필터, 형태학, 좌표 복원 | OpenCV |
@@ -170,12 +170,14 @@ Ultralytics의 mAP는 검증·미래 시험의 전체 박스에 대해 계산했
 
 카메라 A의 이송 기록 A16을 네 강의에서 이어 본다. 휴대폰에서도 설치 없이 강의 상단의 **설치 없이 모의 실험부터 해보기**를 누르면 된다. 단계별 버튼은 실제 서버에 접속하지 않는다. 아래 로컬 실습은 같은 흐름을 Docker에서 확인할 때 사용한다.
 
+이 실습에서 판정 이력의 정본은 PostgreSQL의 `inspection` 테이블이다. MongoDB의 `reviews` 컬렉션에는 검토용 문서와 검토 상태를 저장한다.
+
 | 수업 | 직접 해볼 일 | 확인할 결과 |
 |---|---|---|
-| [13강 Kafka](https://bjpark-lab.github.io/vision-ai/#lesson/13) | SQL 저장 직후 중단하고 재시작 | 같은 오프셋을 다시 읽는 경우와 새로 발행한 중복 메시지를 구별한다. |
-| [14강 PostgreSQL](https://bjpark-lab.github.io/vision-ai/#lesson/14) | 동일한 파일을 두 번 처리하고 사례 4개를 선택 | 실행별로 24행이 남는다. 기본 설정에서 실제 잔류 6건 중 4건이 적시 경보다. |
-| [15강 MongoDB](https://bjpark-lab.github.io/vision-ai/#lesson/15) | 검토를 완료하고 A16을 다시 수신 | `$setOnInsert`로 초기화한 검토 상태는 `reviewed`로 유지된다. |
-| [16강 Redis](https://bjpark-lab.github.io/vision-ai/#lesson/16) | 가상 시계로 10분 넘기기 | 키가 만료된 뒤 `new`로 기록돼도 SQL에는 A16이 한 행만 남는다. |
+| [13강 Kafka 오프셋과 재처리](https://bjpark-lab.github.io/vision-ai/#lesson/13) | SQL 저장 직후 소비자를 중단하고 재시작 | 오프셋을 커밋하기 전에 멈추면 같은 기록을 다시 읽는다. 같은 사건을 새로 발행하면 별도 오프셋이 생긴다. |
+| [14강 PostgreSQL로 결과 확정](https://bjpark-lab.github.io/vision-ai/#lesson/14) | 동일한 파일을 두 번 처리하고 사례 4개를 선택 | 판정 이력은 같은 `run_id`에 24행만 남는다. 기본 설정에서 실제 잔류 6건 중 4건이 적시 경보다. |
+| [15강 MongoDB 문서 저장과 검토 상태](https://bjpark-lab.github.io/vision-ai/#lesson/15) | 검토를 완료하고 A16을 다시 수신 | `$setOnInsert`는 새 문서에만 `pending`을 쓴다. 재처리해도 A16의 검토 상태는 `reviewed`로 유지된다. |
+| [16강 Redis와 중복 관찰](https://bjpark-lab.github.io/vision-ai/#lesson/16) | 가상 시계로 10분 넘기기 | 키가 만료된 뒤 `new`로 기록돼도 SQL에는 A16이 한 행만 남는다. |
 
 기준은 3강의 기본 검증 파일이다. 12강에서 문턱을 바꿨다면 현재 결과 파일을 보관한 뒤 `python lab/run.py eval --split val --threshold 0.8 --k 2`로 기본 설정을 복원할 수 있다. `run_id`는 파일 내용에 따라 달라진다.
 

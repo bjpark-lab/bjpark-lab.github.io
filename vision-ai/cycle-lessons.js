@@ -195,7 +195,7 @@ const cycleLessons=(()=>{
         ['payload','검사 프로그램이 보낸 원래 결과입니다. 예를 들어 첫 경보 시각을 읽을 때는 <code>payload.first_ms</code>를 봅니다.'],
         ['review','엔지니어가 검토를 끝냈는지 나타냅니다. <code>pending</code>은 대기, <code>reviewed</code>는 완료입니다.']
       ])}
-      <p>PostgreSQL에도 검토 상태를 담을 수 있습니다. 이 실습은 한쪽에 집계용 열을 두고 다른 쪽에 검토용 문서를 둬서, 성격이 다른 두 기록을 재처리할 때 생기는 문제를 보여줍니다.</p>
+      <p>A16의 첫 경보가 언제였는지 확인할 때는 PostgreSQL의 <code>inspection.first_ms</code>를 기준으로 삼습니다. 엔지니어가 검토를 마쳤는지는 MongoDB의 <code>reviews</code> 문서에서 <code>review</code>를 읽습니다. 검토를 완료해도 첫 경보 시각 1,250ms는 그대로입니다.</p>
       ${section('02','밤에 백필이 돌면 검토가 풀릴까?')}
       <p>${p[2]}</p>
       ${demo(15,'두 방식으로 같은 A16을 처리하는 가상 비교입니다. 실제 실습 코드는 오른쪽 방식을 사용합니다.')}
