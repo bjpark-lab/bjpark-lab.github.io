@@ -4,9 +4,11 @@
 
 합성 이송 장치에서 **동작이 끝났는데도 부품이 남아 있는지** 판단하는 한국어 실습 과정. 전체 80강이다. 기본 24강은 약 13시간, 심화 24강은 약 18시간, 플랫폼 32강은 약 32시간이다. 수업마다 개념, 실행 명령, 결과 읽기, 확인 문제와 개인 메모가 있다. 진도와 메모는 브라우저에 보관한다. 다른 기기에서 이어 보려면 [기기 간 진도 옮기기](https://bjpark-lab.github.io/vision-ai/#progress)를 이용한다.
 
+25~80강은 강의당 **5단계 모의 실험과 세 가지 조건 비교**로 시작한다. [25강 색 채널](https://bjpark-lab.github.io/vision-ai/#lesson/25), [49강 GPU 시간](https://bjpark-lab.github.io/vision-ai/#lesson/49)에서 바로 시작할 수 있다. 휴대폰에서는 설치 없이 ‘모의 실험부터 해보기’를 누른다. 표의 준비물은 하단의 선택 실습을 로컬에서 실행할 때 사용한다.
+
 기본 과정은 합성 영상과 로그를 쓴다. 심화 과정에서는 개인 학습용 공개 산업 사진도 사용한다. [실습 설치와 데이터 이용 조건](advanced/README.md)을 먼저 확인한다. 어떠한 실제 설비 제어나 메신저 발송도 수행하지 않는다.
 
-| 과정 | 내용 | 준비물 |
+| 과정 | 내용 | 로컬 실습 준비물 |
 |---|---|---|
 | [01~04](https://bjpark-lab.github.io/vision-ai/#lesson/1) | 전체 흐름, 시간축, 첫 실행, 분모 | 브라우저, Python |
 | [05~08](https://bjpark-lab.github.io/vision-ai/#lesson/5) | 영상과 로그 정렬, 모의 S3, ROI, 라벨 | FFmpeg, 선택 패키지 |
@@ -28,6 +30,24 @@
 | [69~72](https://bjpark-lab.github.io/vision-ai/#lesson/69) | 드리프트, 등록, 자동 학습, 승격 심사 | Python, MLflow, 선택 Airflow |
 | [73~76](https://bjpark-lab.github.io/vision-ai/#lesson/73) | GPU 할당, 관측, 과제별 할당량, 장애 대응 | Python, 브라우저 |
 | [77~80](https://bjpark-lab.github.io/vision-ai/#lesson/77) | 상태 판정, 읽기 전용 MCP, 승인 모의실험과 종합 검토 | Python, 선택 MCP |
+
+### 25~80강을 브라우저에서 실습하기
+
+심화 24강과 플랫폼 32강은 총 280단계다. 진행 버튼으로 한 단계씩 확인한 뒤, 조건을 바꿔 결과를 예측하고 ‘세 조건 한눈에 비교하기’를 연다. 다시 시작하거나 조건을 고르는 동작은 학습 완료나 개인 메모를 바꾸지 않는다. 강의를 나갔다가 돌아오면 실험은 초기 상태로 열린다.
+
+| 수업 | 직접 확인할 질문 | 결과의 근거 |
+|---|---|---|
+| [25~32](https://bjpark-lab.github.io/vision-ai/#lesson/25) | 박스가 32픽셀 밀릴 때, 두 후보가 하나로 줄 때 어느 단계부터 확인할까? | A16_4, OpenCV 처리 결과, 좌표 계산과 NMS 예시 |
+| [33~40](https://bjpark-lab.github.io/vision-ai/#lesson/33) | 오탐 한 장을 없애려다 진성도 놓치지 않을까? | 그룹 분리, 고정된 KSDD 검증 점수와 사진별 평가 |
+| [41~48](https://bjpark-lab.github.io/vision-ai/#lesson/41) | 배치 비용과 개별 지연, 미관측과 미탐은 어떻게 다를까? | 손계산, U-Net 검증표, 합성 추적과 센서 결합 |
+| [49~56](https://bjpark-lab.github.io/vision-ai/#lesson/49) | 같은 카메라 수에서 모델이 늘면 대기가 왜 길어질까? | 요청 계약과 시간축 예제, 모의 작업자별 재생 |
+| [57~64](https://bjpark-lab.github.io/vision-ai/#lesson/57) | 검사 간격 통계에서 사라지는 카메라는 몇 대일까? | 600대, 5주기 재생과 합성 표시등 실습 |
+| [65~72](https://bjpark-lab.github.io/vision-ai/#lesson/65) | 학습이 끝났는데 후보가 왜 탈락했을까? | 모델별 카드, 합성 판정 120건과 평가·복구 규칙 |
+| [73~80](https://bjpark-lab.github.io/vision-ai/#lesson/73) | 어느 부서가 기다렸고 어떤 근거의 검토가 유효할까? | 가상 장애, S01~S05 사건, 읽기 전용 조사와 모의 검토 |
+
+54~56, 59~60, 74강의 요청이 있는 조건은 서빙 실험실의 계산기로 다시 재생한다. 한 배치의 가정은 고정 3ms와 장당 1ms, 최대 대기 8ms, 판정 기한 80ms다. 장치 독립성과 도착 패턴을 단순화했으므로 실제 GPU 사양이나 구매 수량을 결정하는 측정값으로 쓰지 않는다. 80강의 과제 수는 커버리지 계산 예시다.
+
+본문의 모의 사례와 질문은 [case-notes.js](case-notes.js), 표시와 계산은 [case-labs.js](case-labs.js)에 있다. 손계산용 가정, 저장된 실습 수치, 현재 브라우저에서 재생한 결과는 각 사례 설명에서 구별한다. 실습은 외부로 영상을 업로드하지 않으며 모델 배포나 설비 제어를 실행하지 않는다.
 
 [플랫폼 실행 안내](platform/README.md) · [서빙 실험](https://bjpark-lab.github.io/vision-ai/#serving) · [자동 학습 심사](https://bjpark-lab.github.io/vision-ai/#training) · [설계 문서 4종](platform/templates) · [연간 계획 계산기](https://bjpark-lab.github.io/vision-ai/platform/capacity.html)
 
@@ -285,7 +305,7 @@ kind delete cluster --name vision-study
 
 YOLO는 별도의 CPU 학습 실습이다. Kubernetes에서 제공하는 모델은 고정 창 분류기다. 실습용 단일 브로커와 단일 노드의 시험 범위에 상용 인프라의 부하, 고가용성, GPU 추론은 포함되지 않는다.
 
-공개 과정 검사는 배포한 ZIP의 SHA-256을 저장소와 대조한다. Chromium의 1,380, 390, 320 px 화면에서 80개 수업과 기존 24강 및 48강 기록 유지, 심화 실험, 역할별 경로, 서빙과 자동 학습, 장애 훈련, 설계 문서, 개인 메모, 진도 저장, 퀴즈, 경보 정책, IoU, 처리 용량, 전체 흐름을 확인한다. 로컬에서 같은 화면을 검사하려면 Playwright를 설치하고 아래 명령을 실행한다.
+공개 과정 검사는 배포한 ZIP의 SHA-256을 저장소와 대조한다. Chromium의 1,380, 390, 320 px 화면에서 80개 수업과 기존 24강 및 48강 기록 유지, 25~80강의 단계별 상태 280개와 조건 선택 168개, 심화 실험, 역할별 경로, 서빙과 자동 학습, 장애 훈련, 설계 문서, 개인 메모, 진도 저장, 퀴즈, 경보 정책, IoU, 처리 용량, 전체 흐름을 확인한다. 로컬에서 같은 화면을 검사하려면 Playwright를 설치하고 아래 명령을 실행한다.
 
 ```bash
 python -m pip install playwright

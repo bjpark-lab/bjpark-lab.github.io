@@ -19,7 +19,7 @@ const href=(path,str,cl='')=>`<a class="${cl}" href="#${path}">${str}</a>`;
 const ext=(url,label,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
 const src=f=>ext(base+f,f,'file');
 const sub=(k,t,d)=>`<div class="title"><small>${k}</small><h1>${t}</h1><p>${d}</p></div>`;
-const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80h" download>실습 자료 받기 ↓</a>`;
+const zip=`<a class="btn" href="${location.protocol==='file:'?'https://bjpark-lab.github.io/vision-ai/':''}vision-ai-lab.zip?v=80i" download>실습 자료 받기 ↓</a>`;
 const tabs=(list,p)=>`<div class="tabs">${list.map(([k,t])=>href(k,t,p===k?'sel':'')).join('')}</div>`;
 const bridge=n=>href('lesson/'+n,`${pad(n)}강　${lesson[n-1][0]} →`,'textlink');
 const progress=()=>`<div class="progress"><i style="width:${state.done.length/lesson.length*100}%"></i></div>`;
@@ -27,7 +27,7 @@ function grid(filter='',section='all'){
  let s='';
  chapters.forEach((name,i)=>{
  if(section==='platform'&&i<12||section==='deep'&&(i<6||i>=12)||section==='start'&&i>=6)return;
- const sub=lesson.slice(i*4,i*4+4).map((a,j)=>[a,i*4+j+1]).filter(([a,n])=>[name,modules[i],n+'강',...a,cycleLessons.keywords[n]||fieldLessons.keywords[n]||''].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
+ const sub=lesson.slice(i*4,i*4+4).map((a,j)=>[a,i*4+j+1]).filter(([a,n])=>[name,modules[i],n+'강',...a,cycleLessons.keywords[n]||fieldLessons.keywords[n]||caseLessons.keywords[n]||''].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
  if(!sub.length)return;
  s+=`<article class="module"><div class="mhead"><small>PART ${pad(i+1)}</small><span>${lesson.slice(4*i,4*i+4).filter((_,j)=>done(i*4+j+1)).length} / 4</span></div><h3>${name}</h3>${sub.map(([a,n])=>href('lesson/'+n,`<b>${done(n)?'✓':pad(n)}</b><span>${a[0]}</span><em>${a[16]}분</em>`,'row '+(done(n)?'finished':''))).join('')}</article>`;
  });
@@ -78,7 +78,7 @@ function quizChoices(question,correct,b,c){
  answers.splice(right,0,correct);
  return {answers,right};
 }
-const guided=n=>n>=13&&n<=16?cycleLessons:n>=17&&n<=24?fieldLessons:null;
+const guided=n=>n>=13&&n<=16?cycleLessons:n>=17&&n<=24?fieldLessons:n>=25&&n<=80?caseLessons:null;
 function reader(n){
  let [title,q,p1,p2,p3,task,cmd,expected,quiz,a,b,c,exp,file,url,kind,min]=lesson[n-1],group=Math.floor((n-1)/4);
  changeProgress(s=>{s.last=n});
@@ -95,10 +95,11 @@ function reader(n){
  <small>LESSON　${pad(n)}　 /　${min}분</small><h1>${title}</h1><div class="prompt">${q}</div>
  ${guided(n)?guided(n).page(n,[p1,p2,p3]):`<div class="words"><p>${p1}</p><p>${p2}</p><p>${p3}</p></div>`}
  <div class="inlinks">${href(kind,other+' 열기　↗','textlink')}${ext(url,'참고 자료','textlink')}</div>
+ ${n>=49?platformLesson(n):n>=25?deepWidget(n):""}
  <div class="practice"><small>HANDS-ON</small><h2>${guided(n)?"로컬에서 확인하기 · 선택":"직접 해보기"}</h2><p>${task}</p>
  <div class="where">${n>=49?platformEnv(n):n>=25?requirementsFor(n):n===1?'터미널 준비는 03강에서 진행합니다.':n===3?'압축을 푼 vision-ai 폴더에서 시작하세요.':n===13?'Docker Compose v2와 비어 있는 로컬 포트 9092가 필요합니다. vision-ai 폴더의 가상환경에서 호스트 Python으로 실행하세요.':n===17?'3강 합성 데이터와 Docker Compose v2가 필요합니다. Kafka와 DB를 먼저 띄울 필요는 없습니다.':n>=14&&n<=18?'Docker 실습은 13강의 초기 설정을 먼저 확인하세요.':'03강을 마친 뒤 vision-ai 폴더와 가상환경에서 실행하세요.'} ${href('code','설치 안내 ↗')}</div>
  ${block(cmd)}<p class="ex"><b>확인할 결과</b>　${expected}</p>${src(file)}</div>
- ${n===10?trial():n>=49?platformLesson(n):n>=25?deepWidget(n):''}
+ ${n===10?trial():''}
  <div class="quiz"><small>CHECK　 /　01</small><h3>${quiz}</h3>${answers.map((v,i)=>`<button class="choice" data-right="${Number(i===right)}"><b>${'ABC'[i]}</b>${v}</button>`).join('')}<p id="answer" aria-live="polite">${state.correct.includes(n)?'지난번에 맞힌 문제입니다. 다시 풀어 보세요.':''}</p><template id="explain">${exp}</template></div>
  <details class="notes" ${state.notes[n]?'open':''}><summary>학습 메모　${state.notes[n]?'저장됨':''}</summary><textarea id="memo" maxlength="3000" aria-label="개인 학습 메모" placeholder="측정한 값과 다음에 확인할 점을 적어 보세요. 기밀 정보는 입력하지 마세요.">${esc(state.notes[n]||'')}</textarea><span>메모는 이 브라우저에 저장됩니다. 다른 기기로 옮기려면 진도 파일을 내보내세요.</span></details>
  <div class="bottomnav">${href(n>1?'lesson/'+(n-1):'study',n>1?'← 이전':'목차','btn white')}<button class="btn" id="complete">${done(n)?'✓ 완료 해제':'학습 완료'}</button>${href(n<lesson.length?'lesson/'+(n+1):'study',n<lesson.length?'다음 →':'진도 보기','btn white')}</div>

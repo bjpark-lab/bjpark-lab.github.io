@@ -249,6 +249,97 @@ def check_operations(page, n, fit):
 
 
 
+
+# Fixed expectations for the three tiles. Five screens, then three independent inputs.
+def load_cases():
+    cases={}
+    for line in (ROOT/"tests/case-values.txt").read_text(encoding="utf-8").splitlines():
+        n,*triples=line.split(';')
+        rows=[row.split('|') for row in triples]
+        assert len(rows)==8 and all(len(t)==3 for t in rows)
+        cases[int(n)]=rows
+    assert sorted(cases)==list(range(25,81))
+    return cases
+
+CASES=load_cases()
+
+
+def check_guided_case(page,n,fit):
+    """Check all stage and preset readings without depending on the site's source data."""
+    before=page.evaluate("localStorage.getItem('vision-lab.learn.1')")
+    nav=page.locator('.cs-course .ev-nav')
+    assert nav.locator('a[aria-current="page"]').get_attribute('href')==f'#lesson/{n}'
+    assert nav.locator('a').count()==4
+    # Also check the real pointer targets for one lesson from each group.
+    if n%4==1:
+        page.locator('.ev-skip').click()
+        assert page.locator('#ev-demo').evaluate('el=>el===document.activeElement')
+        page.locator('#ev-next').click()
+        page.locator('#ev-prev').click()
+    # One browser round trip per lesson for the full sweep on all three viewports.
+    rows=page.evaluate("""() => {
+      const get=s=>document.querySelector(s);
+      const prev=get('#ev-prev'), next=get('#ev-next');
+      const check=(condition,reason)=>{if(!condition)throw Error(location.hash+' '+reason)};
+      const readings=scope=>{
+        const panel=get(scope);
+        check(panel.querySelector('p').textContent.trim().length>10,'missing explanation');
+        check(document.documentElement.scrollWidth<=innerWidth+1,'horizontal overflow');
+        for(const el of panel.querySelectorAll('.ev-tiles div, .ev-actions button, .ev-select button')){
+          check(el.clientWidth+1>=el.scrollWidth,'clipped '+el.textContent);
+        }
+        return [...panel.querySelectorAll('.ev-tiles b')].map(el=>el.textContent);
+      };
+      const out=[],stories=new Set();
+      for(let i=0;i<5;i++){
+        check(prev.disabled===(i===0),'prev '+i);
+        check(get('.ev-line span').textContent===(i+1)+' / 5','step count');
+        stories.add(get('#ev-status h3').textContent);
+        out.push(readings('#ev-demo'));
+        if(i<4)next.click();
+      }
+      check(stories.size===5,'duplicate title');
+      prev.click();
+      check(String(readings('#ev-demo'))===String(out[3]),'previous');
+      next.click();next.click();
+      check(prev.disabled&&String(readings('#ev-demo'))===String(out[0]),'restart');
+      const buttons=[...document.querySelectorAll('[data-cs-option]')];
+      check(buttons.length===3,'choices');
+      const notes=new Set();
+      for(const b of buttons){
+        b.click();
+        check(b.getAttribute('aria-pressed')==='true'&&buttons.filter(x=>x.getAttribute('aria-pressed')==='true').length===1,'selection');
+        notes.add(get('#fl-result p').textContent);
+        out.push(readings('.fl-explore'));
+      }
+      check(notes.size===3,'duplicate feedback');
+      check(String(readings('#ev-demo'))===String(out[0]),'controls moved reader');
+      get('.cs-compare summary').click();
+      get('.ev-more summary').click();
+      return out;
+    }""")
+    assert rows==CASES[n],(n,[(i,a,b) for i,(a,b) in enumerate(zip(rows,CASES[n])) if a!=b])
+    page.locator('.cs-compare tbody').wait_for()
+    table=page.locator('.cs-compare tbody tr').evaluate_all(
+        "rows=>rows.map(row=>[...row.querySelectorAll('td')].map(el=>el.textContent))")
+    assert table==CASES[n][5:],(n,table)
+    assert page.locator('.ev-more[open] .ev-source').is_visible()
+    if n in [26,27,28]:
+        page.wait_for_function("document.querySelector('#fl-result img').naturalWidth>0")
+    if n==59:
+        assert '660 / 3,000' in page.locator('#fl-result').inner_text()
+    if n==69:
+        assert 'REVIEW_CRITICAL' in page.locator('#fl-result').inner_text()
+    if n in [25,47,54,60,71,79,80]:
+        page.locator('[data-cs-option="1"]').click()
+        assert page.locator('#fl-result .ev-tiles b').all_text_contents()==CASES[n][6]
+    assert page.evaluate("localStorage.getItem('vision-lab.learn.1')")==before
+    fit(('conditions',n))
+    page.locator('.cs-compare summary').evaluate('el=>el.click()')
+    page.locator('.ev-more summary').evaluate('el=>el.click()')
+
+
+
 def wait_for_release():
     """The ZIP can be unchanged on a web-only push. Wait for the page assets too."""
     package=ROOT/"vision-ai-lab.zip"
@@ -406,6 +497,9 @@ with sync_playwright() as pw:
                 if i==24:
                     print('Verified 40 steps and 8 interactive experiments for lessons 17–24',w,flush=True)
             if i >= 25:
+                check_guided_case(pg,i,fit)
+                if i==80:
+                    print('Verified 280 steps, 168 conditions and 56 comparison tables',w,flush=True)
                 assert pg.locator('.article .hint').count()==1
                 assert pg.locator('.article a.file').first.get_attribute('href').split('/')[-1].endswith('.py')
             if i in [25,26,27,28,29,30,44]:

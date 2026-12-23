@@ -1,0 +1,56 @@
+/* Guided cases inherit the A16 reader typography and controls. */
+.cs-course .ev-select button{font:inherit;font-size:var(--meta);font-weight:700;line-height:1.45;overflow-wrap:anywhere;min-height:46px}
+.cs-course .ev-tiles b,.cs-course .ev-tiles span,.cs-course .ev-nav a,.cs-course td,.cs-course th{overflow-wrap:anywhere}
+.cs-course .ev-tiles b{font-size:var(--body)}
+.cs-course .ev-tiles span{letter-spacing:-.04em}
+.cs-course .ev-actions #ev-prev{flex-shrink:0}
+.cs-course .ev-actions #ev-next{min-width:0;overflow-wrap:anywhere}
+.cs-course .ev-demo p{min-height:3.56em}
+.cs-course .ev-demo .ev-line{flex-wrap:wrap}
+.cs-course .ev-nav a{line-height:1.45}
+.cs-course .ev-caption,.cs-course .ev-nav span{word-break:keep-all;overflow-wrap:anywhere}
+.cs-course .ev-demo .ev-track{margin:12px 0 16px}
+.cs-compare{margin-top:15px;border-top:1px solid #d5e3db}
+.cs-compare summary{color:var(--green);font-size:var(--meta);font-weight:700;padding:12px 0 3px;cursor:pointer}
+.cs-course .cs-compare table{font-size:var(--meta);margin:10px 0 0;width:100%}
+.cs-compare .ev-table td,.cs-compare .ev-table th{padding:9px 3px;letter-spacing:-.03em}
+.cs-compare caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.cs-course button:focus-visible,.cs-course summary:focus-visible{outline:3px solid #ba6900;outline-offset:2px}
+.cs-measure{display:grid;grid-template-columns:auto minmax(16px,1fr) auto;gap:10px;color:#264941;align-items:center;font-size:var(--meta);line-height:1.55;margin:9px 0}
+.cs-measure b{font-variant-numeric:tabular-nums}
+.cs-meter{display:block;height:10px;border-radius:5px;overflow:hidden;background:#dbe7e1}
+.cs-meter i{display:block;height:100%;background:#09816b}
+.cs-palette,.cs-swatch,.cs-lamps{display:flex;align-items:center;justify-content:center;gap:14px;color:#264941;font-size:var(--meta);font-weight:650}
+.cs-palette,.cs-lamps{margin:16px 0;flex-wrap:wrap}
+.cs-swatch{gap:7px;flex-direction:column}
+.cs-swatch i{display:block;width:80px;height:46px;border-radius:8px}
+.cs-lamps{background:#182c31;color:#fff;border-radius:10px;padding:16px 8px;gap:12px}
+.cs-lamps i{display:block;width:30px;height:30px;border-radius:50%;background:#eb4a2a;box-shadow:0 0 0 4px #0a171b}
+.cs-image,.cs-mask{display:block;width:100%;height:auto}
+.cs-mask{max-width:244px;margin:14px auto;background:#ecf2ef;border-radius:10px}
+.cs-crop,.cs-roi{overflow:hidden;width:min(100%,264px);position:relative;border-radius:10px;margin:18px auto 12px}
+.cs-roi{aspect-ratio:5/3}
+.cs-roi i{position:absolute;left:58.125%;width:17.5%;height:29.16667%;border:2px solid #ffdc60}
+.cs-roi i.cs-true{border:2px dashed white;top:35.41667%}
+.cs-crop .cs-image{width:calc(100% * var(--cols));margin-left:calc(-100% * var(--col));max-width:none;image-rendering:pixelated}
+.cs-pixels,.cs-queue{display:flex;gap:3px;margin:18px 0;justify-content:center}
+.cs-pixels i,.cs-queue b{aspect-ratio:1;flex:1;max-width:36px;border-radius:4px;background:#d2dfd9}
+.cs-queue b{display:grid;place-items:center;font-size:var(--meta);color:#fff}
+.cs-pixels .on,.cs-queue .cs-A{background:#086c59}
+.cs-queue .cs-B{background:#5357a2}
+@media(max-width:480px){
+  .cs-course .ev-tiles b{font-size:var(--meta)}
+  .cs-course .ev-tiles>div{padding:10px 2px}
+  .cs-course .ev-demo p{min-height:0}
+  .cs-course .ev-nav a span{letter-spacing:-.04em}
+  .cs-measure{gap:5px;letter-spacing:-.04em}
+  .cs-course .ev-select button{padding:9px 3px}
+}
+@media(max-width:380px){
+  .cs-course .ev-tiles>div{gap:5px}
+  .cs-course .ev-tiles b{letter-spacing:-.04em}
+  .cs-course .ev-nav a{padding:10px 7px}
+  .cs-course .ev-tiles,.cs-course .ev-select{gap:4px}
+  .cs-course .ev-tiles b,.cs-course .ev-tiles span{line-height:1.4}
+  .cs-compare .ev-table{line-height:1.45}
+}
