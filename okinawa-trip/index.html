@@ -1364,7 +1364,7 @@ footer a { color: var(--faint); }
     function cl(d,n){var c=Object.assign({},d);c.id="d"+n;c.tab="Day "+n;return c;}
     var TK=[["todo","항공편 확인"]];
     E_D1.items=E_D1.items.map(function(it){return it.id==="flight-out"?Object.assign({},it,{badges:TK,desc:it.desc+" · 편도 항공권(가는 편·오는 편 규정 따로)"}):it;});
-    var d6=cl(D5_NAHA,6); d6.items=d6.items.map(function(it){return it.id==="flight-back"?Object.assign({},it,{badges:TK}):it;});
+    var d6=cl(D5_NAHA,6); d6.items=d6.items.map(function(it){return it.id==="slow-morning5"?Object.assign({},it,{time:"07:00",title:"아침 — 아사톤 식당 이즈미자키점",desc:"죽, 고등어 정식, 돼지고기 된장국 같은 오키나와식 아침 정식. 1인 약 1,500엔. 6:00 문 열고 재료가 떨어지면 일찍 닫아요. 8시쯤엔 줄이 길다는 후기가 있어 7시 전후로 가요. 주차장이 없어 차는 호텔에 두고 걸어가요(이즈미자키, 숙소에서 가까움). 위치는 가기 전에 지도로 확인. <a href=\"https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%95%E3%81%A8%E3%82%93%E9%A3%9F%E5%A0%82%20%E6%B3%89%E5%B4%8E%E5%BA%97\" target=\"_blank\" rel=\"noopener\">구글 지도</a>"}):it.id==="flight-back"?Object.assign({},it,{badges:TK}):it;});
     // Return location depends on the rental company.
 
     var d4=cl(PLANS.C[2],4); d4.items=d4.items.reduce(function(a,it){a.push(it); if(it.id==="to-naha3") a.push({id:"rycom4",time:"12:30",title:"(선택) 이온몰 라이카무 · 점심·구경 (EIBUN 대신)",desc:"나하 가는 길 중간(기타나카구스쿠), 온나노에키에서 차로 약 45분. 12:30~14:30 몰 안 식당가·푸드코트에서 점심 겸 구경하고 14:30 출발, 15:15쯤 체크인합니다. 이 옵션을 고르면 EIBUN 점심은 생략. 다음 날 파르코시티 쇼핑이 있으니 가볍게 둘러보기만. "+link("구글 지도","AEON Mall Okinawa Rycom"),badges:[["","선택 옵션"]]}); return a;},[]);
