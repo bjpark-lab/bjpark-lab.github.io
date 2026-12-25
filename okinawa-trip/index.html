@@ -1364,16 +1364,16 @@ footer a { color: var(--faint); }
     function cl(d,n){var c=Object.assign({},d);c.id="d"+n;c.tab="Day "+n;return c;}
     var TK=[["todo","항공편 확인"]];
     E_D1.items=E_D1.items.map(function(it){return it.id==="flight-out"?Object.assign({},it,{badges:TK,desc:it.desc+" · 편도 항공권(가는 편·오는 편 규정 따로)"}):it;});
-    var d6=cl(D5_NAHA,6); d6.items=d6.items.map(function(it){return it.id==="slow-morning5"?Object.assign({},it,{time:"07:00",title:"아침 — 아사톤 식당 이즈미자키점",desc:"죽, 고등어 정식, 돼지고기 된장국 같은 오키나와식 아침 정식. 1인 약 1,500엔. 6:00 문 열고 재료가 떨어지면 일찍 닫아요. 8시쯤엔 줄이 길다는 후기가 있어 7시 전후로 가요. 주차장이 없어 차는 호텔에 두고 걸어가요(이즈미자키, 숙소에서 가까움). 위치는 가기 전에 지도로 확인. <a href=\"https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%95%E3%81%A8%E3%82%93%E9%A3%9F%E5%A0%82%20%E6%B3%89%E5%B4%8E%E5%BA%97\" target=\"_blank\" rel=\"noopener\">구글 지도</a>"}):it.id==="flight-back"?Object.assign({},it,{badges:TK}):it;});
+    var d6=cl(D5_NAHA,6); d6.items=d6.items.map(function(it){return it.id==="slow-morning5"?Object.assign({},it,{time:"07:00",title:"아침 — 아사톤 식당 이즈미자키점",desc:"죽, 고등어 정식, 돼지고기 된장국 같은 오키나와식 아침 정식. 1인 약 1,500엔. 월요일 6:00~13:30, 재료가 떨어지면 일찍 닫아요. 8시쯤엔 줄이 길다는 후기가 있어 7시 전후로 가요. 주차장이 없어 차는 호텔에 두고 걸어가요(이즈미자키 1-22-1, 숙소에서 걸어서 약 3분). 타베로그 3.31. 임시 휴업한 적이 있어 전날 영업 여부를 다시 확인해요. <a href=\"https://tabelog.com/okinawa/A4701/A470101/47032846/\" target=\"_blank\" rel=\"noopener\">타베로그</a> · <a href=\"https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%95%E3%81%A8%E3%82%93%E9%A3%9F%E5%A0%82%20%E6%B3%89%E5%B4%8E%E5%BA%97\" target=\"_blank\" rel=\"noopener\">구글 지도</a>"}):it.id==="flight-back"?Object.assign({},it,{badges:TK}):it;});
     // Return location depends on the rental company.
 
     var d4=cl(PLANS.C[2],4); d4.items=d4.items.reduce(function(a,it){a.push(it); if(it.id==="to-naha3") a.push({id:"rycom4",time:"12:30",title:"(선택) 이온몰 라이카무 · 점심·구경 (EIBUN 대신)",desc:"나하 가는 길 중간(기타나카구스쿠), 온나노에키에서 차로 약 45분. 12:30~14:30 몰 안 식당가·푸드코트에서 점심 겸 구경하고 14:30 출발, 15:15쯤 체크인합니다. 이 옵션을 고르면 EIBUN 점심은 생략. 다음 날 파르코시티 쇼핑이 있으니 가볍게 둘러보기만. "+link("구글 지도","AEON Mall Okinawa Rycom"),badges:[["","선택 옵션"]]}); return a;},[]);
     d4.map=(d4.map||[]).reduce(function(a,p){a.push(p); if(p[1]==="Onna no Eki Nakayukui Market") a.push(["(선택) 이온몰 라이카무","AEON Mall Okinawa Rycom"]); return a;},[]);
-    var d5=cl(PLANS.C[3],5); d5.items=d5.items.reduce(function(a,it){
+    var d5=cl(PLANS.C[3],5); d5.items=d5.items.map(function(it){return it.id==="breakfast4"?Object.assign({},it,{time:"08:30"}):it.id==="to-shuri"?Object.assign({},it,{time:"10:00",title:"유이레일로 슈리성 이동 (차는 숙소에)",desc:"아사히바시역 → 슈리역 약 20분(추정), 슈리역에서 봉신문 검표소까지 걸어서 약 15분. 슈리성 공원과 주변 주차장이 계속 만차라 1시간 넘게 기다릴 수 있다는 <a href=\"https://oki-park.jp/shurijo/information/detail/11611\" target=\"_blank\" rel=\"noopener\">공식 공지</a>가 있어 차를 두고 갑니다."}):it.id==="akachan4"?Object.assign({},it,{time:"14:40",title:"아카짱혼포 우라소에 PARCO CITY · 육아용품 (숙소에서 약 25분)"}):it;}).reduce(function(a,it){
       a.push(it);
-      if(it.id==="lunch4") a.push({id:"shikina5",time:"13:40",title:"(선택) 시키나엔 · 류큐 왕가 정원 (차 약 8분)",desc:"연못 주변을 둘러보는 데 약 40분. 입장료와 휴원일을 확인하고, 점심 뒤나 쇼핑 전에 여유가 있을 때 들르세요. "+link("구글 지도","Shikinaen Garden Naha"),badges:[["","선택 옵션"]]});
+      if(it.id==="lunch4") a.push({id:"back-hotel5",time:"13:30",title:"유이레일로 숙소 복귀 · 차 찾기",desc:"미사토우둔 → 슈리역 걸어서 약 15분(추정), 슈리역 → 아사히바시역 약 20분. 14:10쯤 숙소에서 차를 받아 쇼핑하러 갑니다."},{id:"shikina5",time:"14:20",title:"(선택) 시키나엔 · 류큐 왕가 정원 (숙소에서 차 약 15분)",desc:"연못 주변을 둘러보는 데 약 40분. 입장료와 휴원일을 확인하고, 들르면 쇼핑을 조금 줄이세요. "+link("구글 지도","Shikinaen Garden Naha"),badges:[["","선택 옵션"]]});
       return a;
-    },[]);
+    },[]); d5.route=(d5.route||[]).reduce(function(a,r){a.push(r); if(r==="미사토우둔") a.push("나하 숙소 (차 찾기)"); return a;},[]); d5.map=(d5.map||[]).reduce(function(a,p){a.push(p); if(/Misato Udun/.test(p[1]||"")) a.push(["나하 숙소 (차 찾기)","RIHGA Royal Gran Okinawa"]); return a;},[]);
     PLANS.E=[E_D1,E_D2,cl(PLANS.C[1],3),d4,d5,d6];
   }
   function syncFlight(){
