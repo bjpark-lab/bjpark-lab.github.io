@@ -8,6 +8,12 @@ order: 1
 
 ## AI Engineering
 
+### Vision Lab · 설비 이상 감지
+
+설비 이상 감지를 배우는 80강 실습입니다. 기본과 심화 과정에서 영상 수집, YOLO 학습, 산업 사진 분석과 경보 검증을 다룹니다. 플랫폼 과정(49~80강)에서는 카메라 요청을 재생하고 GPU 대기열과 자동 학습, 배포 심사, 장애 대응을 연습합니다.
+
+[설비 Vision AI 실습 열기](/vision-ai/){: .btn .btn-primary }
+
 ### We Must Pace the Frontier
 
 Dario Amodei의 frontier pacing 논지, capability checkpoint, 그리고 Amodei · Altman · Hassabis의 접근을 11장 슬라이드로 정리했습니다.

@@ -1,0 +1,165 @@
+{
+  "dataset": "Synthetic carrier v1",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "ultralytics": "8.4.241",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "opencv-python": "5.1.0.95"
+  },
+  "model": "yolo11n.yaml",
+  "device": "cpu",
+  "epochs": 8,
+  "seed": 73,
+  "images": 336,
+  "parameters": {
+    "imgsz": 160,
+    "batch": 8,
+    "gate": "END",
+    "first_ms_min": 500,
+    "first_ms_max": 1250,
+    "threshold": 0.5,
+    "k": 2
+  },
+  "splits": {
+    "val": {
+      "frames": 168,
+      "usable": 168,
+      "all_boxes": {
+        "mAP50": 0.9825192228181504,
+        "mAP50_95": 0.7569873969149726
+      },
+      "top1_boxes": {
+        "gt": 78,
+        "tp": 78,
+        "fp": 9,
+        "fn": 0,
+        "precision": 0.8966,
+        "recall": 1.0,
+        "AP50_all_points": 0.981
+      },
+      "events": {
+        "cycles": 24,
+        "timely": 6,
+        "positive": 6,
+        "miss_or_late": 0,
+        "false": 3,
+        "per_1000": 125.0
+      },
+      "missed": [],
+      "false_alerts": [
+        "A23",
+        "B23",
+        "C23"
+      ]
+    },
+    "test": {
+      "frames": 168,
+      "usable": 163,
+      "all_boxes": {
+        "mAP50": 0.9731491962961808,
+        "mAP50_95": 0.7721591187949225
+      },
+      "top1_boxes": {
+        "gt": 73,
+        "tp": 73,
+        "fp": 11,
+        "fn": 0,
+        "precision": 0.869,
+        "recall": 1.0,
+        "AP50_all_points": 0.9678
+      },
+      "events": {
+        "cycles": 24,
+        "timely": 5,
+        "positive": 6,
+        "miss_or_late": 1,
+        "false": 3,
+        "per_1000": 125.0
+      },
+      "missed": [
+        "C24"
+      ],
+      "false_alerts": [
+        "A30",
+        "B30",
+        "C30"
+      ]
+    },
+    "unseen": {
+      "frames": 112,
+      "usable": 112,
+      "all_boxes": null,
+      "top1_boxes": {
+        "gt": 52,
+        "tp": 52,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.8814,
+        "recall": 1.0,
+        "AP50_all_points": 0.9917
+      },
+      "events": {
+        "cycles": 16,
+        "timely": 4,
+        "positive": 4,
+        "miss_or_late": 0,
+        "false": 2,
+        "per_1000": 125.0
+      },
+      "missed": [],
+      "false_alerts": [
+        "D02",
+        "D09"
+      ]
+    }
+  },
+  "weights_sha256": "c54610f16046e3f6608c1cd0fbd96ed0a662de09113a45132712e1b4cb633c27",
+  "all_boxes_note": "Ultralytics validation on val and test. Camera D (unseen) uses top-1 and event evaluation only.",
+  "C24": [
+    {
+      "ts": 0,
+      "state": "MOVE",
+      "valid": true,
+      "score": 0.9416996836662292
+    },
+    {
+      "ts": 250,
+      "state": "MOVE",
+      "valid": true,
+      "score": 0.857741117477417
+    },
+    {
+      "ts": 500,
+      "state": "MOVE",
+      "valid": false,
+      "score": null
+    },
+    {
+      "ts": 750,
+      "state": "MOVE",
+      "valid": false,
+      "score": null
+    },
+    {
+      "ts": 1000,
+      "state": "END",
+      "valid": false,
+      "score": null
+    },
+    {
+      "ts": 1250,
+      "state": "END",
+      "valid": false,
+      "score": null
+    },
+    {
+      "ts": 1500,
+      "state": "END",
+      "valid": false,
+      "score": null
+    }
+  ]
+}

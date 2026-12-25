@@ -1,0 +1,12 @@
+{
+  "size": 10,
+  "_source": ["cycle", "ts", "camera", "score", "state"],
+  "query": {
+    "bool": {"filter": [
+      {"term": {"camera": "A"}},
+      {"term": {"split": "val"}},
+      {"term": {"state": "END"}},
+      {"range": {"score": {"gte": 0.8}}}
+    ]}
+  }
+}

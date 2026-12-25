@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a28">
+<meta name="description" content="Basketball Playbooks: SSIT 사내 농구팀 및 MORE 농구팀 전술 라이브러리">
+<title>Basketball Playbooks | SSIT · MORE</title>
+<script>if(new URLSearchParams(location.search).has('play'))location.replace('/basketball/ssit/'+location.search+location.hash);</script>
+<style>
+:root{color-scheme:dark;--bg:#0a1720;--fg:#eff6f9;--muted:#9aabb5;--line:#344654;--gold:#e7b675}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;background:radial-gradient(ellipse at 70% -12%,#293d4f 0,transparent 55%),var(--bg)}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #edca8f;outline-offset:4px}
+.wrap{max-width:1060px;margin:auto;padding:clamp(26px,5vw,58px) 23px 65px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:24px;gap:15px}
+.brand{font-weight:900;letter-spacing:.1em;font-size:17px}.brand b{color:var(--gold)}.meta{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.eyebrow{font-size:12px;letter-spacing:.15em;color:var(--gold);font-weight:850;margin:68px 0 10px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.12;letter-spacing:-.06em;margin:0 0 18px;font-weight:900}
+.subtitle{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 35px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.team{display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:308px;border:1px solid var(--line);border-radius:20px;padding:27px 28px;background:linear-gradient(155deg,#192c3d,#111e2b);transition:transform .18s,border-color .18s}
+.team:hover{border-color:#c6a36d;transform:translateY(-3px)}
+.team.more{background:linear-gradient(155deg,#273333,#142629)}
+.flag{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.13em}
+.team h2{margin:9px 0 12px;font-size:clamp(34px,5vw,52px);letter-spacing:-.07em;line-height:1.04}
+.team p{font-size:13px;color:#b7c6cf;line-height:1.75;margin:0;max-width:300px}
+.bottom{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;border-top:1px solid #445560;padding-top:20px;color:#e6d0ae}
+footer{margin-top:35px;color:#778f9c;font-size:11px;text-align:center}
+@media(max-width:650px){.wrap{padding:23px 16px 40px}.meta{display:none}.eyebrow{margin-top:42px}.grid{grid-template-columns:1fr}.team{min-height:245px;gap:28px;padding:24px}.subtitle{font-size:13px}.team h2{font-size:43px}}
+@media(prefers-reduced-motion:reduce){.team{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><a class="brand" href="/basketball/">BASKETBALL <b>PLAYBOOKS</b></a><span class="meta">TEAM PLAYBOOK LIBRARY</span></header>
+<p class="eyebrow">CHOOSE YOUR TEAM</p>
+<h1>우리 팀의 플레이를<br>한곳에서.</h1>
+<p class="subtitle">팀별 전술을 따로 관리합니다. 소속 팀을 선택해 전술을 확인하세요.</p>
+<section class="grid" aria-label="농구팀 선택">
+<a class="team" href="./ssit/"><div><span class="flag">COMPANY BASKETBALL TEAM</span><h2>SSIT</h2><p>사내 농구팀 전술 라이브러리. 혼즈, 포스트, 스크린, 5-Out 등 팀 공격 패턴과 단계별 전술판.</p></div><div class="bottom"><span>SSIT 전술 보기</span><span>↗</span></div></a>
+<a class="team more" href="./more/"><div><span class="flag">MORE BASKETBALL TEAM</span><h2>MORE</h2><p>모어 농구팀 전술노트. 스크린 기초부터 사이드·엔드라인 인바운드, 댄 헐리 공격 패턴까지.</p></div><div class="bottom"><span>MORE 전술 보기</span><span>↗</span></div></a>
+</section>
+<footer>Basketball Playbooks · SSIT & MORE</footer>
+</main>
+</body>
+</html>

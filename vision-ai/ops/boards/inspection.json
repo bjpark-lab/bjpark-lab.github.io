@@ -1,0 +1,73 @@
+{
+  "uid": "carrier-lab",
+  "title": "이송 검사 · 합성 리플레이",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "카메라별 검증 결과",
+      "datasource": {
+        "type": "postgres",
+        "uid": "inspection-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT run_id, camera, cycles, missing, positives, timely, false_alerts FROM by_camera ORDER BY run_id, camera",
+          "datasource": {
+            "type": "postgres",
+            "uid": "inspection-pg"
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "실행별 가성 경보와 적시 경보율",
+      "datasource": {
+        "type": "postgres",
+        "uid": "inspection-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 24,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT run_id, sum(cycles) AS cycles, round(1000.0*sum(false_alerts)/nullif(sum(cycles),0),2) AS false_per_1000, round(100.0*sum(timely)/nullif(sum(positives),0),1) AS timely_pct, sum(missing) AS missing FROM by_camera GROUP BY run_id ORDER BY run_id",
+          "datasource": {
+            "type": "postgres",
+            "uid": "inspection-pg"
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

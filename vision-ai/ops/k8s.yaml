@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carrier-detector
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: carrier-detector}
+  template:
+    metadata:
+      labels: {app: carrier-detector}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: detector
+          image: vision-lab:1
+          imagePullPolicy: Never
+          ports: [{containerPort: 8000}]
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+          readinessProbe:
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /live, port: 8000}
+            initialDelaySeconds: 15
+            periodSeconds: 15
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: carrier-detector
+spec:
+  type: ClusterIP
+  selector: {app: carrier-detector}
+  ports:
+    - port: 80
+      targetPort: 8000

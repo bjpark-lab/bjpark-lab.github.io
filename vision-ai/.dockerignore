@@ -1,0 +1,5 @@
+*
+!lab/
+!lab/*.py
+!lab/requirements.txt
+lab/__pycache__/
