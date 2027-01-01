@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>주절주절...부대찌개 이야기 · 원문 요약</title>
+  <style>
+    :root { --paper:#f4efe5; --card:#fffdf8; --ink:#171612; --muted:#6d685e; --line:#d9d0c0; --accent:#167457; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+    .article { width:min(820px,calc(100% - 32px)); margin:auto; padding:clamp(40px,8vw,92px) 0; }
+    .article-head { border-top:7px solid var(--accent); border-bottom:2px solid var(--ink); padding:clamp(28px,6vw,58px) 0 clamp(26px,5vw,46px); }
+    .eyebrow { margin:0 0 18px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1,h2 { font-family:Georgia,"Noto Serif KR","Batang",serif; text-wrap:balance; }
+    h1 { margin:0; font-size:clamp(34px,6vw,64px); line-height:1.14; letter-spacing:-.045em; }
+    h2 { margin:0; font-size:clamp(27px,4vw,42px); line-height:1.2; letter-spacing:-.035em; }
+    .date { margin:22px 0 0; color:var(--muted); font-size:14px; }
+    .hero,.gallery-image { margin:0; background:#eee8dc; }
+    .hero { margin-top:30px; }
+    img { display:block; width:100%; height:auto; aspect-ratio:16 / 10; object-fit:contain; }
+    .summary { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:1px solid var(--line); box-shadow:0 18px 50px rgba(47,39,26,.10); }
+    .summary-label { margin:0 0 12px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    .summary-note { margin:16px 0 0; color:var(--muted); font-size:14px; }
+    .summary-note.ai-label { margin:0 0 18px; color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.02em; }
+    .summary-paragraph { margin:0; padding:22px 0; border-top:1px solid var(--line); font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .summary-paragraph:first-of-type { margin-top:28px; }
+    .tabs { display:flex; gap:8px; margin:0; }
+    .tab-button { appearance:none; border:1px solid var(--line); background:var(--paper); color:var(--muted); padding:10px 18px; font:inherit; font-weight:800; font-size:14px; cursor:pointer; min-height:44px; }
+    .tab-button[aria-selected="true"] { background:var(--accent); border-color:var(--accent); color:white; }
+    .tab-button:focus-visible { outline:3px solid #ef9f38; outline-offset:2px; }
+    .tab-panel[hidden] { display:none; }
+    .gallery { display:grid; gap:18px; margin-top:36px; }
+    .final-comment { margin-top:46px; padding:clamp(24px,5vw,44px); background:var(--card); border:2px solid var(--accent); }
+    .final-comment p:last-child { margin:20px 0 0; font-size:clamp(16px,2.2vw,20px); line-height:1.8; word-break:keep-all; overflow-wrap:anywhere; }
+    .source { margin-top:46px; padding-top:28px; border-top:2px solid var(--ink); }
+    .source p { color:var(--muted); line-height:1.65; }
+    .source-link { display:inline-flex; min-height:48px; align-items:center; padding:0 20px; color:white; background:var(--accent); text-decoration:none; font-weight:800; }
+    .source-link:visited { background:#115841; }
+    .source-link:focus-visible { outline:3px solid #ef9f38; outline-offset:3px; }
+    @media print { body { background:white; } .article { width:auto; padding:0; } .summary { box-shadow:none; } .tabs { display:none; } .tab-panel[hidden] { display:block; } .source-link { color:var(--ink); background:none; border:1px solid var(--ink); } }
+  </style>
+</head>
+<body>
+  <main class="article">
+    <header class="article-head">
+      <p class="eyebrow">메르의 블로그 · 건강/의학/맛집/일상/역사등</p>
+      <h1>주절주절...부대찌개 이야기</h1>
+      <p class="date">2027.01.01 11:00</p>
+      <figure class="hero"><img loading="eager" fetchpriority="high" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfNTcg/MDAxNzk4NzYyOTU2NzM4.uD1yvdygWbceYNfIo3tyYlpNGmsiWuOTR2hR2wpQ8Tgg.HRDsLxkHHY91TpGzkxmuB9Dnz9r5Op98Ps6lCXInC5Eg.PNG/image.png?type=w800" alt="원문 대표 이미지"></figure>
+    </header>
+    <section class="summary" aria-labelledby="summary-title">
+      <p class="summary-label">SUMMARY</p>
+      <h2 id="summary-title">요약</h2>
+      <div class="tabs" role="tablist" aria-label="요약 방식 선택">
+        <button type="button" class="tab-button" data-tab="summary" role="tab" aria-selected="true" aria-controls="panel-summary" id="tab-summary">핵심 요약</button>
+        <button type="button" class="tab-button" data-tab="paragraphs" role="tab" aria-selected="false" aria-controls="panel-paragraphs" id="tab-paragraphs">원문 요약</button>
+      </div>
+      <div class="tab-panel" data-tab="summary" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary">
+        <p class="summary-note ai-label">원문 추출 요약 · Gemini 설정 필요 또는 요청 실패</p>
+        <p class="summary-paragraph">휴일이라 가벼운 내용입니다.</p><p class="summary-paragraph">냉장고가 귀하던 시절이라 이 중에서도 특히 쓸모가 많은 물건이 스팸(SPAM)이었음.</p><p class="summary-paragraph">미군부대에서 나온 소시지와 햄을 몇 번 구워 먹는 것까지는 좋은데, 한국 사람들의 식성에는 느끼해서 계속 먹을 음식은 아니었음.</p><p class="summary-paragraph">꿀꿀이죽은 실제로 존재했던 음식임.</p><p class="summary-paragraph">꿀꿀이죽이 세월이 흐르면서 부대찌개로 발전했다는 이야기가 여기에서 나오게 됨.</p><p class="summary-paragraph">1960년, 허기숙 할머니가 의정부 미군부대 근처에서 오뎅을 팔기 시작함.</p><p class="summary-paragraph">술안주로는 괜찮은데, 단골들이 밥과 함께 먹을 음식을 찾다 보니 볶음에 육수를 넣고 끓이게 되었다고 함.</p><p class="summary-paragraph">토마토소스에 콩을 넣고 익힌 베이크드 빈스(Baked Beans)임.</p><p class="summary-paragraph">이곳에도 오산공군기지등 미군부대가 있는데, 여기서 흘러나온 햄과 소시지를 이용해서 부대찌개를 만들어 팔았음.</p><p class="summary-paragraph">서울에도 용산에 미군부대가 자리 잡고 있었음.</p>
+      </div>
+      <div class="tab-panel" data-tab="paragraphs" role="tabpanel" id="panel-paragraphs" aria-labelledby="tab-paragraphs" hidden>
+        <p class="summary-paragraph">휴일이라 가벼운 내용입니다. 1953년 7월 27일, 한국전쟁 정전협정이 체결되었고, 상당수 미군은 미국으로 돌아가지 않고 한국에 남게 됨. 미군들이 한국에 남는다는 것은 미군들이 매일 먹을 음식도 한국으로 들어와야 한다는 말임. 명절에나 고기를 구경하는 집들이 많았는데, 미군부대에는 햄과 소시지, 다진 소고기, 치즈, 버터, 통조림 콩 등이 들어오고 있었음.</p><p class="summary-paragraph">냉장고가 귀하던 시절이라 이 중에서도 특히 쓸모가 많은 물건이 스팸(SPAM)이었음. 돼지고기를 장기간 보관할 수 있고, 냉장시설이 없어도 운반이 가능하다는 장점이 있어서 스팸이 많이 들어온 것임. 미군부대에서 근무하는 한국인들과 부대 주변의 상인 등을 통해 이런 식재료들이 부대 밖으로 흘러나오기 시작함. 당시에는 이런 물건들을 미제라고 불렀고, 미군부대에서 나온 물건을 전문적으로 취급하는 시장과 상점들도 생겨나게 됨.</p><p class="summary-paragraph">미군부대에서 나온 소시지와 햄을 몇 번 구워 먹는 것까지는 좋은데, 한국 사람들의 식성에는 느끼해서 계속 먹을 음식은 아니었음. 김치와 고추장, 고춧가루, 마늘 등을 넣고 찌개를 끓이기 시작함. 미군부대에서 나온 재료로 끓인 찌개라고 해서 부대찌개라는 이름이 붙게 됨. 부대찌개가 꿀꿀이죽에서 시작되었다는 이야기를 들어본 분들이 있을 것임.</p><p class="summary-paragraph">꿀꿀이죽은 실제로 존재했던 음식임. 미군들이 식사를 마치고 나면 상당한 양의 잔반이 나왔음. 잔반을 수거해서 커다란 드럼통이나 솥에 넣고 물을 부어 끓여 팔던게 꿀꿀이죽이었음. 돼지에게 주던 음식물 찌꺼기를 사람이 먹는다고 해서 붙은 이름임.</p><p class="summary-paragraph">꿀꿀이죽이 세월이 흐르면서 부대찌개로 발전했다는 이야기가 여기에서 나오게 됨. 미군들이 먹다 남긴 음식을 수거해서 끓이는 것과 미군부대에서 흘러나온 햄과 소시지를 구해서 요리하는 것은 차이가 있음. 부대찌개의 원조로 꼽히는 경기도 의정부의 오뎅식당이 그런 경우임. 경기도 의정부에는 미 2사단 사령부가 있던 캠프 레드클라우드를 비롯해서 캠프 스탠리, 캠프 라과디아 등 미군부대가 많이 있었음.</p><p class="summary-paragraph">1960년, 허기숙 할머니가 의정부 미군부대 근처에서 오뎅을 팔기 시작함. 미군부대 식당에서 일하던 한국인들이 햄과 소시지등을 몰래 가지고 나오는 경우가 많았음. 허 할머니가 미군부대 식당에서 나오는 햄과 소시지에 김치와 양념을 넣고 볶아서 팔기 시작함. 처음에 부대찌개는 국물이 거의 없는 부대볶음에 가까웠던 것임.</p><p class="summary-paragraph">술안주로는 괜찮은데, 단골들이 밥과 함께 먹을 음식을 찾다 보니 볶음에 육수를 넣고 끓이게 되었다고 함. 원래 오뎅을 팔던 집이라, 식당 이름이 오뎅식당으로 남게 된 것임. 의정부 부대찌개의 특징은 국물이 깔끔하다는 점임. 부대찌개에 들어가는 재료 중에 호불호가 상당히 갈리는 것이 하나 있음.</p><p class="summary-paragraph">토마토소스에 콩을 넣고 익힌 베이크드 빈스(Baked Beans)임. 이 콩이 들어가면 국물이 조금 달아지는데, 오뎅식당은 콩을 넣지 않음. 경기도에는 송탄시라는 도시가 있었음. 1995년, 평택시와 송탄시, 평택군이 통합되면서 송탄시는 사라졌지만, 부대찌개에는 송탄이 남아있음.</p><p class="summary-paragraph">이곳에도 오산공군기지등 미군부대가 있는데, 여기서 흘러나온 햄과 소시지를 이용해서 부대찌개를 만들어 팔았음. 송탄 부대찌개는 의정부 부대찌개보다 상당히 묵직한 편임. 사골을 우린 육수를 사용하는 집들이 많고, 다진 소고기와 햄, 소시지가 푸짐하게 들어가고, 치즈까지 한 장 올라가니 국물이 묵직함. 송탄의 김네집 같은 곳은 부대찌개가 끓기 시작하면 다진 마늘을 이래도 되나 싶을 정도로 넣어버려서 느끼한 국물맛을 잡아줌.</p><p class="summary-paragraph">서울에도 용산에 미군부대가 자리 잡고 있었음. 용산 미군기지를 사이에 두고 서쪽에는 남영동이 있고, 동쪽에는 이태원이 있음. 남영동에 가끔 가는 부대찌개 식당은 1979년에 문을 연 은성집임. 이 집은 부대찌개에 들어가는 소고기가 조금 특이함.</p><p class="summary-paragraph">보통 부대찌개에는 다진 소고기를 넣는데, 이 집은 한우 앞다리살을 직접 썰어서 넣는 것임. 용산 미군기지 반대편인 이태원에는 은성집보다 조금 먼저 문을 연 바다식당이 있음. 바다식당의 대표 메뉴는 존슨탕임. 1966년 10월 31일, 존슨 대통령이 한국을 방문했는데, 이때부터 부대찌개에 존슨탕이라는 이름이 붙었다는 설이 있음.</p><p class="summary-paragraph">그런데 실제는 존슨 대통령이 아니라 미군부대에서 햄과 소시지를 빼주던 미군 병사의 이름이 존슨이었다고 함. 바다식당의 존슨탕은 양배추와 감자가 많이 들어가 있고, 소시지와 고기 위에 치즈가 올라가 있음. 양배추와 감자가 푹 익고 치즈까지 녹아들면 국물이 상당히 걸쭉해짐. 개인적으로 의정부 부대찌개는 김치찌개에 가까운 맛이고, 존슨탕은 서양식 스튜에 고춧가루를 풀어놓은 것 같은 맛임.</p><p class="summary-paragraph">부산에도 하야리아부대(Camp Hialeah)라는 미군부대가 있었음. 부산 서면의 부전시장 뒤쪽으로 가면 부산시민공원이라는 큰 공원이 하나 있음. 부전시장에서 이것저것 먹고 나서 산책하기 좋은 위치라 개인적으로도 서면 쪽에 숙박을 하면 가는 곳임. 부산시민공원이 과거 하야리아부대가 있던 자리임.</p><p class="summary-paragraph">1930년대만 해도 이 자리에는 말들이 달리는 경마장이 있었음. 태평양전쟁이 시작되자 일본군이 이곳을 군사시설로 사용하기 시작했고, 일본이 패전하면서 미군이 들어오게 됨. 미국 플로리다주 마이애미 인근의 하이얼리어(Hialeah)에 상당히 유명한 경마장이 있음. 경마장 자리를 인수한 미군들이 미국의 경마장 이름을 가져다가 부대 이름으로 사용했다는 이야기가 전해지고 있음.</p><p class="summary-paragraph">한국전쟁이 터지면서 하야리아부대는 상당히 바쁜 곳이 됨. 미국에서 배를 타고 부산항으로 들어오는 미군 병력과 각종 군수물자를 받아서 전국으로 보내는 역할을 하게 된 것임. 부산 남포동에서 국제시장을 지나 조금 더 들어가면 부평깡통시장이라는 시장이 나옴. 부평시장으로 미군부대에서 흘러나온 물건들이 들어오기 시작했는데, 구경하기 힘들었던 초콜릿과 커피, 분유, 과자 등이었음.</p><p class="summary-paragraph">이런 물건들 중에 유난히 많은게 통조림 깡통이었음. 햄과 소시지뿐만 아니라 과일과 생선까지 깡통에 담겨서 들어온 것임. 통조림들이 잔뜩 쌓여있는 시장이라고 해서 사람들이 깡통시장이라고 부르기 시작함. 원래 이름은 부평시장이었는데, 사람들이 하도 깡통시장이라고 부르다 보니 아예 부평깡통시장이라는 이름이 되어버린 것임.</p><p class="summary-paragraph">당시 부산항으로 들어오는 미국 물건 중에 통조림보다 훨씬 부피가 큰 물건이 있었음. 밀가루 포대였음. 함경도 사람들은 감자전분 등으로 면을 뽑아 먹는 국수를 즐겨 먹었음. 한국전쟁 당시 함경도에서 부산으로 내려온 피란민들이 고향에서 먹던 국수를 만들어 팔기 시작함.</p><p class="summary-paragraph">미국의 원조 등으로 밀가루가 상대적으로 저렴하게 공급되기 시작하자, 비싼 전분에 밀가루를 섞어서 면을 뽑는 방법이 등장함. 부산 남구 우암동에 내호냉면이라는 오래된 냉면집이 있음. 함경도 내호라는 고향의 지명을 식당 이름으로 가져온 곳으로, 부산 밀면의 원조로 자주 거론되는 집임. 1959년, 내호냉면의 2대 주인인 정한금 여사가 밀면을 만들어 팔기 시작했다고 함.</p><p class="summary-paragraph">내호냉면의 냉면과 밀면은 소고기 사골과 사태 등을 넣고 끓여낸 육수가 같고, 면 위에 올라가는 양념에 무친 가오리 고명도 같음. 고구마전분 100%로 면을 뽑으면 냉면으로 팔고, 밀가루 7 고구마전분 3으로 면을 뽑으면 밀면으로 판다고 함. 부산에서 밀면은 개금밀면을 주로 갔었는데, 요즘은 가지 않게 됨. 가게를 크게 확장하고 시스템을 구내식당식으로 바꾸다 보니 예전의 노포 분위기가 나지 않아서 그럼.</p><p class="summary-paragraph">요즘은 대청동에 있는 일미밀면을 가고 있음. 한 줄 코멘트. 가끔은 건강하게 먹어야겠다는 생각을 잠깐 내려놓고 싶을 때가 있음. 그럴 때 부대찌개를 먹는 것 같음.. 요 며칠 부산에서 해물을 많이 먹어서 그런것 같기도 함. PS) 블로그 이웃 젠네님이 그동안 글에서 언급했던 식당들을 모아주고 있음. 106개였는데, 이번 글로 조금 더 늘어날 것 같음. 메르의 식당 106개 모음 업데이트ing..... : 네이버블로그</p>
+        <p class="summary-note">번호가 붙은 원문 항목을 순서대로 문단으로 묶었습니다. 전체 맥락은 원문에서 확인하세요.</p>
+      </div>
+    </section>
+    <section class="gallery" aria-label="원문 이미지"><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfOTgg/MDAxNzk4NzYzMDk4MTc5.jv1aJw2z9gHJwZqgZBApNWmi312JhnqnReyRCH1vxIcg.CQ4nntXYPU2Icby17hCiWiVwvo70ySDWllvD1ianMdcg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMjU2/MDAxNzk4NzY2NjAyNzUx.93RGHVowvPnaiOuMUllSydSm3_TJ6QoY4JrLXPyOE-8g.Q5jKjJn75KCBwABpL3JVC_UiithhZDf1p2dB1ljHokUg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMjE3/MDAxNzk4NzY2NzQ4MzEz.sctVbtz-icrjFL_7szNiCqN2bFYjA_MiBGFrcvtLJkQg.2f1mpXwj8K6uh0CplAO0jAD6nzdSv9FFIielvCsefBgg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfNTQg/MDAxNzk4NzY2NDE3OTk5.Yzfc11PATdGou_8HMubhRrYEhfD9Vap7dMAQYrTOLjYg.5d6cQENJ0zUWG9e2K85nyqOmMpm8lGn66aYW2rAzH00g.JPEG/kujyhvuv.jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfOTIg/MDAxNzk4NzY2NDc1MzUw.COFGfZRKd0b1Xpf2uADvcxJJRt0GHxava7LN-BIfN5cg.iu_v3bsh2snpPM20i7QMwA8gNjWurQiHRfTXQJxvTLEg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMjMg/MDAxNzk4NzY2Mzk5NTcy.PniNvnCTB3lhzxH18G4Uy9bOgeBSJH9xr6YP7r186ggg.deat8Jpw6cUZ8VV2uXPyKgs-5xhDxqlsS6jam3SKT3Eg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMTky/MDAxNzk4NzY0NzgzOTg5.dk5ET6pEf3UnajsSqKfeYehTbhsyservnaaeEkZMV7Ug.VSlEra2Fvn26tXvziHmq-CmbzgHXuf_ufNUxI3oIEqIg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMTk1/MDAxNzk4NzY0NzE2NzQ4.24E89hfcuo_Iu61vCeiI-MVdQC0H_7gUJSigmUxjXRUg._Vn5xxmMZgiiW31XT33K-hmKQIwGY--rIfAD07z4GDYg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMjk0/MDAxNzk4NzY1MTY0NzQ0.jnW0Gv6TJO8h0Dr1tUrvz6cWzwVQ8VApNpX47-Eo7tcg.ZhgMqlxUpzUCxDlsWPzgEBCrzDajfv1pNHwrghz2axog.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfNDEg/MDAxNzk4NzY1OTc2MjYw.qpz30k2405n23ME6Kk92Ms1PLqBj_4tNyudWnJCCu_4g.B-ud-snMckIAx6_N2J-wggH74jZGEVakfRbNuckH9GYg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMzAw/MDAxNzk4NzY1NzkyNDI0.Y1MbM_UtmXGX3o_HdjbLPVDzVQ8cXtqNM9nWX72GJPIg.yOlWPShPi4Goi8_lpqmoxrkF4X2RE4_86ThYPEwAhtUg.JPEG/IMG_2543_(1).jpg?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMzAw/MDAxNzk4NzY1MDcyMzg4.HN_ZaAz-tPKGPoz1ITkxm6wnpAevr5dyvOEdnHJv_Kcg.edKJkMGsOZK5KewXrai6CAcIJoKBt164ZZQOqAzSxGEg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfOSAg/MDAxNzk4NzY0ODc5MDkz.2XCOXZHWu1n3w7q29Z7olQo2PvzhNg4WPKJrL0ghc4Eg.FujJgHfqNdjIxzm0h-Ef1EjjUH8E3_aZlwf6Whpahgcg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfMTAy/MDAxNzk4NzY0OTE1NzI3.DQtFEc5gmd1cPnRW83lIvWWOnAot5ZVr3tfvLfEP09Yg.ES5SNba6Gg1NB64ndFRTGEvu9wZnfB_VQSmjJ6q9LOQg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://mblogthumb-phinf.pstatic.net/MjAyNzAxMDFfNzMg/MDAxNzk4NzY0OTk0MjUz.IDdDM1FFdYEK2N6lZv7nX8lTt2rkx2wIFvogHoPtg14g.F93GAKtvN7tL98XI0cEfzbkrTZdnF7Hq5sPWmdZT_FIg.PNG/image.png?type=w800" alt="원문 이미지"></figure><figure class="gallery-image"><img loading="lazy" referrerpolicy="no-referrer" src="https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fblogthumb.pstatic.net%2FMjAyNjExMTlfMTk0%2FMDAxNzk1MDU4ODE3NzE4.U1kBYk1wjEXVptZ1p3UmfYfqt1qVJZInNJdg6XwLBpwg.WMhr2H8M2dKwSTIHM1p9bxMMpXCvFDPOLj_9DzGepmMg.PNG%2Fimage.png%3Ftype%3Dw2%22&amp;type=ff500_300" alt="원문 이미지"></figure></section>
+    
+    <footer class="source">
+      <h2>원문에서 계속 읽기</h2>
+      <p>글 전체 내용과 댓글은 네이버 원문에서 확인할 수 있습니다.</p>
+      <a class="source-link" href="https://blog.naver.com/ranto28/224539108306" target="_blank" rel="noopener">네이버 원문 열기 ↗</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.tab-button').forEach(function(button){
+      button.addEventListener('click', function(){
+        var target = button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(function(other){ other.setAttribute('aria-selected', String(other === button)); });
+        document.querySelectorAll('.tab-panel').forEach(function(panel){ panel.hidden = panel.dataset.tab !== target; });
+      });
+    });
+  </script>
+</body>
+</html>
